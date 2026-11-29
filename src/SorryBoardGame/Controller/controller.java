@@ -4,7 +4,6 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Cards.Card;
 import SorryBoardGame.Model.Deck;
 import SorryBoardGame.Model.Player;
-import SorryBoardGame.View.Components.PlayBoard;
 import SorryBoardGame.View.GameWindow;
 
 import static SorryBoardGame.Model.Resources.*;
@@ -28,6 +27,13 @@ public class controller {
         players[1] = new Player("Player2", RED, myBoard);
         gameGUI = new GameWindow(this);
     }
+
+    /**
+     * Accessor method of {@code controller} Class.<br>
+     * <b>Post-Condition:</b> Returns the array of the two players
+     * @class controller
+     */
+    public Player[] getPlayers() {return players;}
 
     /**
      * Observer method of class {@code controller}.<br>
