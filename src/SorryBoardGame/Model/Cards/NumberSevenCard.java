@@ -4,7 +4,7 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
 public class NumberSevenCard extends NumberCard{
-    private String card = "src/SorryBoardGame/Assets/cards/card7.png";
+    private final String card = "src/SorryBoardGame/Assets/cards/card7.png";
 
     /**
      * Constructor of {@code NumberSevenCard} Class.<br>
@@ -18,9 +18,18 @@ public class NumberSevenCard extends NumberCard{
      * <b>Post-Condition:</b> Returns a path to the image of the front of the card.
      * @class NumberSevenCard
      */
+    @Override
     public String getCard() {return card;}
 
-    //Add details about how this movePawn should work according to the instructions of the game
+    /**
+     * Transformer method of {@code NumberSevenCard} Class.<br>
+     * <b>Pre-Condition:</b> The pawn given must be a currently active pawn.<br>
+     * <b>Post-Condition:</b> Moves the pawn 7 squares forward or is split between two pawns
+     * (for example: 4 and 3, 2 and 5, 1 and 6).
+     * @class NumberSevenCard
+     * @param p the pawn about to be moved
+     * @param b the board in which the pawn is moved in
+     */
     @Override
     public void movePawn(Pawn p, Board b) {}
 }

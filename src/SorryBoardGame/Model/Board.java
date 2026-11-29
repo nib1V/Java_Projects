@@ -1,7 +1,6 @@
 package SorryBoardGame.Model;
 
 import SorryBoardGame.Model.Square.*;
-import SorryBoardGame.View.PlayBoard;
 
 import static SorryBoardGame.Model.Resources.*;
 
@@ -15,7 +14,7 @@ public class Board {
     private final HomeSquare yellowHomeSquare;
     private final HomeSquare redHomeSquare;
 
-    private final Square[][] squares = new Square[16][16];
+    private final Square[][] squares = new Square[BOARD_WIDTH][BOARD_HEIGHT];
 
     /**
      * Constructor of {@code Board} Class.<br>
@@ -40,8 +39,8 @@ public class Board {
 
     void InitializeSliders(){
         //Initializing the border of the board with all simple squares
-        for (int i = 0; i < 16; i++) {
-            for (int j = 0; j < 16; j++) {
+        for (int i = 0; i < BOARD_WIDTH; i++) {
+            for (int j = 0; j < BOARD_HEIGHT; j++) {
                 squares[i][j] = new SimpleSquare();
             }
         }
@@ -91,6 +90,13 @@ public class Board {
         squares[12][15] = new InternalSlideSquare(BLUE);
         squares[13][15] = new EndSlideSquare(BLUE);
     }
+
+    /**
+     * Accessor method of {@code Board} Class.<br>
+     * <b>Post-Condition:</b> Returns the array of squares of the board.
+     * @class Board
+     */
+    public Square[][] getSquares(){return squares;}
 
     /**
      * Accessor method of {@code Board} Class.<br>

@@ -20,6 +20,7 @@ public class InternalSlideSquare extends SlideSquare{
      * <b>Post-Condition:</b> Returns a String with the path to the icon of the slide part according to its color.
      * @class InternalSlideSquare
      */
+    @Override
     public String getIcon(){return "SorryBoardGame/Assets/slides/" + getIconColor() + "SlideMedium.png";}
 
     /**

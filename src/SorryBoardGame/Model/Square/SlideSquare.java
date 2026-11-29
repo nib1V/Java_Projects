@@ -18,6 +18,13 @@ public abstract class SlideSquare extends Square{
 
     /**
      * Accessor method of {@code SlideSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns a String with the path to the icon of the slide part according to its color.
+     * @class SlideSquare
+     */
+    public abstract String getIcon();
+
+    /**
+     * Accessor method of {@code SlideSquare} Class.<br>
      * <b>Post-Condition:</b> Returns the SlideSquares' color in string form to be
      * used in order to generate the source of the .png file containing the slide in its given
      * color.
@@ -38,8 +45,6 @@ public abstract class SlideSquare extends Square{
             case RED:
                 s = "red";
                 break;
-            default:
-                return "";
         }
         return s;
     }

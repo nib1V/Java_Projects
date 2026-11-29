@@ -18,9 +18,18 @@ public class NumberFiveCard extends NumberCard{
      * <b>Post-Condition:</b> Returns a path to the image of the front of the card.
      * @class NumberFiveCard
      */
+    @Override
     public String getCard() {return card;}
 
-    //Add details about how this movePawn should work according to the instructions of the game
+    /**
+     * Transformer method of {@code NumberFiveCard} Class.<br>
+     * <b>Pre-Condition:</b> The pawn given must be a currently active pawn.<br>
+     * <b>Post-Condition:</b> Moves all of the Players' Pawns five squares or move just one Pawn five
+     * squares forward if it's not possible to move all of them.
+     * @class NumberFiveCard
+     * @param p the pawn about to be moved
+     * @param b the board in which the pawn is moved in
+     */
     @Override
     public void movePawn(Pawn p, Board b) {}
 }

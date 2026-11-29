@@ -6,6 +6,7 @@ public class Pawn {
     private boolean isActive;
     private int color;
     private Square currSquare;
+    private final String name;
 
     /**
      * Constructor of {@code Pawn} Class.<br>
@@ -15,9 +16,10 @@ public class Pawn {
      * @param start
      * @class Pawn
      */
-    public Pawn(int color, Square start){
+    public Pawn(int color, Square start, String name){
         this.color = color;
         this.currSquare = start;
+        this.name = name;
         this.isActive = false;
     }
 
@@ -29,7 +31,7 @@ public class Pawn {
      * @class Pawn
      * @param square
      */
-    public void setCurrSquare(Square square) {}
+    public void setCurrSquare(Square square) {this.currSquare = square;}
 
     /**
      * Accessor Method of {@code Pawn} Class.<br>
@@ -53,6 +55,13 @@ public class Pawn {
      * @class Pawn
      */
     public int getColor() {return color;}
+
+    /**
+     * Accessor Method of {@code Pawn} Class.<br>
+     * <b>Post-Condition:</b> Returns the name of the {@code Pawn}.
+     * @class Pawn
+     */
+    public String getName(){return name;}
 
     /**
      * Transformer Method of {@code Pawn} Class.<br>

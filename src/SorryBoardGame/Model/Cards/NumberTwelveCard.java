@@ -18,9 +18,17 @@ public class NumberTwelveCard extends NumberCard{
      * <b>Post-Condition:</b> Returns a path to the image of the front of the card.
      * @class NumberTwelveCard
      */
+    @Override
     public String getCard() {return card;}
 
-    //Add details about how this movePawn should work according to the instructions of the game
+    /**
+     * Transformer method of {@code NumberTwelveCard} Class.<br>
+     * <b>Pre-Condition:</b> The pawn given must be a currently active pawn.<br>
+     * <b>Post-Condition:</b> Moves the pawn 12 squares forward or makes the player draw one card.
+     * @class NumberTwelveCard
+     * @param p the pawn about to be moved
+     * @param b the board in which the pawn is moved in
+     */
     @Override
     public void movePawn(Pawn p, Board b) {}
 }

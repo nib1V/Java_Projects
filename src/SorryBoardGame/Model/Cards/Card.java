@@ -4,7 +4,6 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
 public abstract class Card {
-    private String backcard = "src/SorryBoardGame/Assets/cards/backCard.png";
 
     /**
      * Abstract Transformer method of {@code Card} Class.<br>
@@ -19,8 +18,8 @@ public abstract class Card {
 
     /**
      * Accessor method of {@code Card} Class.<br>
-     * <b>Post-Condition:</b> Returns a String containing the path to the image of the back on every Card.
+     * <b>Post-Condition:</b> Returns a path to the image of the front of the card.
      * @class Card
      */
-    public String getBackcard() {return backcard;}
+    public abstract String getCard();
 }

@@ -4,7 +4,8 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Cards.Card;
 import SorryBoardGame.Model.Deck;
 import SorryBoardGame.Model.Player;
-import SorryBoardGame.View.PlayBoard;
+import SorryBoardGame.View.Components.PlayBoard;
+import SorryBoardGame.View.GameWindow;
 
 import static SorryBoardGame.Model.Resources.*;
 
@@ -13,7 +14,7 @@ public class controller {
     private Board myBoard;
     private Deck myDeck;
     private Player[] players = new Player[2];
-    private PlayBoard gameGUI;
+    private GameWindow gameGUI;
     private Card currCard;
     /**
      * Constructor of class {@code controller}.<br>
@@ -22,10 +23,10 @@ public class controller {
      */
     public controller(){
         myDeck = new Deck();
+        myBoard = new Board(players[0], players[1]);
         players[0] = new Player("Player1", YELLOW, myBoard);
         players[1] = new Player("Player2", RED, myBoard);
-        myBoard = new Board(players[0], players[1]);
-        gameGUI = new PlayBoard(this);
+        gameGUI = new GameWindow(this);
     }
 
     /**
