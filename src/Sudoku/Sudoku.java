@@ -115,7 +115,7 @@ public class Sudoku {
         return solver.solve(board);
     }
 
-    private int[][] EmptyBoard(int x){
+    public int[][] EmptyBoard(int x){
         int[][] board = new int[BOARD_SIZE][BOARD_SIZE];
         for (int row = BOARD_START_INDEX; row < BOARD_SIZE; row++){
             for(int column = BOARD_START_INDEX; column < BOARD_SIZE; column++){
