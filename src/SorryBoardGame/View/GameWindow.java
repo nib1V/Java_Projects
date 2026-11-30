@@ -17,18 +17,18 @@ public class GameWindow extends JFrame {
 
     /**
      * Constructor of {@code GameWindow}
-     * <b>Pre-Condition:</b> The controller of the Game has been initialized.<br>
+     * <b>Pre-Condition:</b> The controller of the Game must be correct.<br>
      * <b>Post-Condition:</b> Initializes a window for the game
      * @class GameWindow
      */
     public GameWindow(controller controller) {
-        this.textBox = new TextBox();
-        this.playBoard = new PlayBoard(getSquares(controller.getBoard().getSquares()),
-                                       getStartSquares(), getHomeSquares(), getPawns());
-        this.cardButton = new CardButton();
-        this.deckButton = new DeckButton();
-        this.foldButton = new FoldButton();
         this.controller = controller;
+        this.textBox = new TextBox(controller);
+        this.playBoard = new PlayBoard(controller, getSquares(), getStartSquares(),
+                                       getHomeSquares(), getSafetyZone(), getPawns());
+        this.cardButton = new CardButton(controller);
+        this.deckButton = new DeckButton(controller);
+        this.foldButton = new FoldButton(controller);
 
         setTitle("Sorry Game!");
         setIconImage(new ImageIcon("SorryBoardGame/Assets/sorryImage.png").getImage());
@@ -41,6 +41,13 @@ public class GameWindow extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setVisible(true);
     }
+
+    /**
+     * Transformer method of {@code GmaeWindow} Class.<br>
+     * <b>Post-Condition:</b> Repaints and Revalidates the window after
+     * removing and adding the essential components from the change.
+     */
+    public void updateWindow(){}
 
     /**
      * Transformer method of {@code GameWindow} Class.<br>
@@ -77,9 +84,9 @@ public class GameWindow extends JFrame {
      * <b>Pre-Condition:</b> The Array of Squares given is from the Board.<br>
      * <b>Post-Condition:</b> Initializes an array of the squares of the board.
      * @class GameWindow
-     * @param squares the squares of the board
      */
-    public WSquare[][] getSquares(Square[][] squares){
+    public WSquare[][] getSquares(){
+        Square[][] squares = controller.getBoard().getSquares();
         WSquare[][] sq = new WSquare[Board.BOARD_WIDTH][Board.BOARD_HEIGHT];
         for (int i = 0; i < Board.BOARD_WIDTH; i++) {
             for (int j = 0; j < Board.BOARD_HEIGHT; j++) {
@@ -113,6 +120,24 @@ public class GameWindow extends JFrame {
         homeSquares[0] = new WHomeSquare(controller.getPlayers()[0].getColor());
         homeSquares[1] = new WHomeSquare(controller.getPlayers()[1].getColor());
         return homeSquares;
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Initializes an array of the safetyZone squares of the board.
+     * @class GameWindow
+     */
+    public WSafetyZoneSquare[] getSafetyZone(){
+        WSafetyZoneSquare[] safeties = new WSafetyZoneSquare[10];
+        for (int i = 0; i < 10; i++){
+            int Color;
+            if(i < 5)
+                Color = controller.getPlayers()[0].getColor();
+            else
+                Color =  controller.getPlayers()[1].getColor();
+            safeties[i] = new WSafetyZoneSquare(Color);
+        }
+        return safeties;
     }
 
     /**

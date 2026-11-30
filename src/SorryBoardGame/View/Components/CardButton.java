@@ -1,5 +1,6 @@
 package SorryBoardGame.View.Components;
 
+import SorryBoardGame.Controller.controller;
 import SorryBoardGame.Model.Cards.Card;
 
 import javax.swing.*;
@@ -7,14 +8,15 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class CardButton extends JButton implements ActionListener {
-
+    private final controller controller;
     /**
      * Constructor of {@code CardButton} Class.<br>
      * <b>Post-Condition:</b> Creates a button with the image of the front of the drawn card.
      * @class CardButton
      */
-    public CardButton(){
+    public CardButton(controller controller){
         super();
+        this.controller = controller;
         setVisible(false);
     }
 
@@ -38,7 +40,5 @@ public class CardButton extends JButton implements ActionListener {
      * @class CardButton
      */
     @Override
-    public void actionPerformed(ActionEvent e) {
-
-    }
+    public void actionPerformed(ActionEvent e) {}
 }

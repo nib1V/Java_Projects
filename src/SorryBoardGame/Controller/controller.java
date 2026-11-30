@@ -131,8 +131,6 @@ public class controller {
         if (turn == 0) turn = 1;
         else turn = 1;
     }
-    //You will need an action listener in order to listen to the fold button getting
-    //pressed and then use ChangeTurn
 
     public static void main(String[] args){
         controller Game = new controller();

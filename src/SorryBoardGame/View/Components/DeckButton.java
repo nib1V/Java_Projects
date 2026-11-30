@@ -1,18 +1,21 @@
 package SorryBoardGame.View.Components;
 
+import SorryBoardGame.Controller.controller;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class DeckButton extends JButton implements ActionListener {
-
+    private final controller controller;
     /**
      * Constructor of {@code DeckButton} Class.<br>
      * <b>Post-Condition:</b> Creates a button with the image of the back of every card.
      * @class DeckButton
      */
-    public DeckButton(){
+    public DeckButton(controller controller){
         super(new ImageIcon("SorryBoardGame/Assets/cards/backCard.png"));
+        this.controller = controller;
     }
 
     /**
