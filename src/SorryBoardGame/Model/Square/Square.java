@@ -53,7 +53,7 @@ public abstract class Square {
     public void setColor(int color) {this.color = color;}
 
     /**
-     * Observer method of {@code Square} Class.<br>
+     * Accessor method of {@code Square} Class.<br>
      * <b>Post-Condition:</b> Returns the color of the square.
      * @class Square
      */
@@ -65,7 +65,7 @@ public abstract class Square {
      * the game and the square actually has a {@code Pawn} in it.<br>
      * <b>Post-Condition:</b> The {@code hasPawn} data member of Square gets updated.
      * @class Square
-     * @param val
+     * @param val the new value of hasPawn
      */
     public void setHasPawn(boolean val){hasPawn = val;}
 

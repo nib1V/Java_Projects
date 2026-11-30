@@ -3,7 +3,7 @@ package SorryBoardGame.Model.Cards;
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
-public abstract class Card {
+public interface Card {
 
     /**
      * Abstract Transformer method of {@code Card} Class.<br>
@@ -14,12 +14,12 @@ public abstract class Card {
      * @param p the pawn that the move will be applied to.
      * @param b the board that the pawn exists on.
      */
-    public abstract void movePawn(Pawn p, Board b);
+    void movePawn(Pawn p, Board b);
 
     /**
      * Accessor method of {@code Card} Class.<br>
      * <b>Post-Condition:</b> Returns a path to the image of the front of the card.
      * @class Card
      */
-    public abstract String getCard();
+    String getCard();
 }

@@ -32,9 +32,9 @@ public class HomeSquare extends Square{
 
     /**
      * Accessor method of {@code HomeSquare} Class.<br>
-     * <b>Pre-Condition:</b> The HomeSquare must not be empty
+     * <b>Pre-Condition:</b> The HomeSquare must not be empty<br>
      * <b>Post-Condition:</b> Returns the pawn in the HomeSquare or the first one
-     * if there are two pawns in there.<br>
+     * if there are two pawns in there.
      * @class HomeSquare
      */
     @Override

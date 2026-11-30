@@ -25,7 +25,7 @@ public class NumberTwoCard extends NumberCard{
      * Transformer method of {@code NumberTwoCard} Class.<br>
      * <b>Pre-Condition:</b> The pawn given must be a currently active pawn.<br>
      * <b>Post-Condition:</b> Moves the pawn 2 squares forward, or it moves a Pawn out
-     * of the Start Square and at the end the Player plays again.
+     * of the Start Square and at the end of the round the Player plays again.
      * @class NumberTwoCard
      * @param p the pawn about to be moved
      * @param b the board in which the pawn is moved in

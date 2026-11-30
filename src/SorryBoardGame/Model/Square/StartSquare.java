@@ -25,9 +25,9 @@ public class StartSquare extends Square{
 
     /**
      * Transformer method of {@code StartSquare} Class.<br>
-     * <b>Pre-Condition:</b> The StartSquare must not be empty
+     * <b>Pre-Condition:</b> The StartSquare must not be empty.<br>
      * <b>Post-Condition:</b> Removes the pawn in the StartSquare or the first one
-     * if there are two pawns in there.<br>
+     * if there are two pawns in there.
      * @class StartSquare
      */
     public Pawn removePawn(){
@@ -50,9 +50,9 @@ public class StartSquare extends Square{
 
     /**
      * Accessor method of {@code StartSquare} Class.<br>
-     * <b>Pre-Condition:</b> The StartSquare must not be empty
+     * <b>Pre-Condition:</b> The StartSquare must not be empty.<br>
      * <b>Post-Condition:</b> Returns the pawn in the StartSquare or the first one
-     * if there are two pawns in there.<br>
+     * if there are two pawns in there.
      * @class StartSquare
      */
     @Override

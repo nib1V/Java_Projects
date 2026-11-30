@@ -25,7 +25,7 @@ public abstract class SlideSquare extends Square{
 
     /**
      * Accessor method of {@code SlideSquare} Class.<br>
-     * <b>Post-Condition:</b> Returns the SlideSquares' color in string form to be
+     * <b>Post-Condition:</b> Returns the SlideSquare's color in string form to be
      * used in order to generate the source of the .png file containing the slide in its given
      * color.
      * @class SlideSquare

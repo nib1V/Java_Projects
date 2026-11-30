@@ -24,7 +24,7 @@ public class NumberFiveCard extends NumberCard{
     /**
      * Transformer method of {@code NumberFiveCard} Class.<br>
      * <b>Pre-Condition:</b> The pawn given must be a currently active pawn.<br>
-     * <b>Post-Condition:</b> Moves all of the Players' Pawns five squares or move just one Pawn five
+     * <b>Post-Condition:</b> Moves all of the Player's Pawns five squares or moves just one Pawn five
      * squares forward if it's not possible to move all of them.
      * @class NumberFiveCard
      * @param p the pawn about to be moved

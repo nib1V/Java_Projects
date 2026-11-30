@@ -3,7 +3,7 @@ package SorryBoardGame.Model.Cards;
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
-public class SorryCard extends Card{
+public class SorryCard implements Card{
     private String card = "src/SorryBoardGame/Assets/cards/cardSorry.png";
 
     /**
