@@ -7,24 +7,19 @@ import javax.swing.border.LineBorder;
 import java.awt.*;
 
 public class view extends JFrame {
-    private final controller controller;
+    private JPanel panel;
 
     public view(int[][] board, controller controller){
-        this.controller = controller;
-        viewInit(board);
-    }
-
-    private void viewInit(int[][] board){
         setTitle("Sudoku");
         setBounds(400,300,600,500);
         setLayout(new BorderLayout());
         addLabels(board);
-        Button Solve = new Button("Solve");
+        JButton Solve = new JButton("Solve");
         Solve.addActionListener(e -> controller.solve());
         Solve.setLocation(450, 300);
         Solve.setSize(new Dimension(40, 30));
 
-        Button Reset = new Button("Reset");
+        JButton Reset = new JButton("Reset");
         Reset.addActionListener(e -> controller.reset());
         Reset.setLocation(450, 260);
         Reset.setSize(new Dimension(40, 30));
@@ -38,13 +33,14 @@ public class view extends JFrame {
     }
 
     public void updateview(int[][] board){
-        this.dispose();
-        viewInit(board);
+        remove(panel);
         addLabels(board);
+        revalidate();
+        repaint();
     }
 
     private void addLabels(int[][] board) {
-        JPanel panel = new JPanel(new GridLayout(9,9, 3, 3));
+        panel = new JPanel(new GridLayout(9,9, 3, 3));
         for (int i = 0; i < 9; i++){
             for(int j = 0; j < 9; j++){
                 JLabel label;
