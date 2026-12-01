@@ -37,7 +37,12 @@ public class Board {
         InitializeSliders();
     }
 
-    void InitializeSliders(){
+    /**
+     * Transformer method of {@code Board} Class.<br>
+     * <b>Post-Condition:</b> Used to Initialize the sliders of the Board's Border in the constructor.
+     * @class Board
+     */
+    private void InitializeSliders(){
         //Initializing the border of the board with all simple squares
         for (int i = 0; i < BOARD_WIDTH; i++) {
             for (int j = 0; j < BOARD_HEIGHT; j++) {
