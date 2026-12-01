@@ -3,6 +3,8 @@ package SudokuApplication.Controller;
 import SudokuApplication.Model.SudokuBoard;
 import SudokuApplication.View.view;
 
+import javax.swing.*;
+
 public class controller {
     private final SudokuBoard brd;
     private int[][] board;
@@ -15,8 +17,33 @@ public class controller {
     }
 
     public void solve(){
-        brd.solve(board);
-        v.updateview(board);
+        int[][] oldBoard = brd.CopyBoard(board);
+        brd.solve(oldBoard);
+        v.updateLabels(board);
+        if (!v.hasallfilled(board)){
+            JOptionPane.showMessageDialog(null,
+                    "Remainder: fill the whole board!",
+                    "Sudoku Message",
+                    JOptionPane.WARNING_MESSAGE);
+        }
+        else{
+            if (!brd.solve(board)){
+                JOptionPane.showMessageDialog(null,
+                        "Sorry: the board you filled wasn't valid!\n" +
+                                "The correct board will appear once this popup is closed.",
+                        "Sudoku Message",
+                        JOptionPane.ERROR_MESSAGE);
+                v.updateview(oldBoard);
+            }
+            else {
+                JOptionPane.showMessageDialog(null,
+                        "Nicely Done!",
+                        "Correct Sudoku Board",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+
+        }
+
     }
 
     public void reset(){
