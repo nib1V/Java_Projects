@@ -80,7 +80,7 @@ public class GameWindow extends JFrame {
 
     //This method may be removed and the Squares of the board may be initialized in another way
     /**
-     * Transformer method of {@code GameWindow} Class.<br>
+     * Accessor method of {@code GameWindow} Class.<br>
      * <b>Pre-Condition:</b> The Array of Squares given is from the Board.<br>
      * <b>Post-Condition:</b> Initializes an array of the squares of the board.
      * @class GameWindow
@@ -97,7 +97,7 @@ public class GameWindow extends JFrame {
     }
 
     /**
-     * Transformer method of {@code GameWindow} Class.<br>
+     * Accessor method of {@code GameWindow} Class.<br>
      * <b>Post-Condition:</b> Initializes an array of the start squares of the board.
      * @class GameWindow
      */
@@ -110,7 +110,7 @@ public class GameWindow extends JFrame {
     }
 
     /**
-     * Transformer method of {@code GameWindow} Class.<br>
+     * Accessor method of {@code GameWindow} Class.<br>
      * <b>Post-Condition:</b> Initializes an array of the home squares of the board.
      * @class GameWindow
      */
@@ -123,7 +123,7 @@ public class GameWindow extends JFrame {
     }
 
     /**
-     * Transformer method of {@code GameWindow} Class.<br>
+     * Accessor method of {@code GameWindow} Class.<br>
      * <b>Post-Condition:</b> Initializes an array of the safetyZone squares of the board.
      * @class GameWindow
      */
@@ -141,7 +141,7 @@ public class GameWindow extends JFrame {
     }
 
     /**
-     * Transformer method of {@code GameWindow} Class.<br>
+     * Accessor method of {@code GameWindow} Class.<br>
      * <b>Post-Condition:</b> Initializes an array of the pawns of the board.
      * @class GameWindow
      */

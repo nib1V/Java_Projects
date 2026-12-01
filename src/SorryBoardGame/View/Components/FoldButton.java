@@ -11,7 +11,7 @@ public class FoldButton extends JButton implements ActionListener {
     private final controller controller;
     /**
      * Constructor of {@code FoldButton} Class.<br>
-     * <b>Post-Condition:</b> Returns a Red Fold Button.
+     * <b>Post-Condition:</b> Creates a Red Fold Button.
      * @class FoldButton
      */
     public FoldButton(controller controller){

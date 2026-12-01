@@ -19,6 +19,7 @@ public class TextBox extends JTextArea {
         this.controller = controller;
         setBorder(new LineBorder(Color.BLACK));
         setText("Info Box");
+        setEditable(false);
         //The rest of the data will be added by the view every time the controller changes the data from the model.
     }
 
