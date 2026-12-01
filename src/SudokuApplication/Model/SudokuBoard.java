@@ -12,6 +12,16 @@ public class SudokuBoard {
     private static final int MIN_VALUE = 1;
     private static final int MAX_VALUE = 9;
 
+    public int[][] CopyBoard(int[][] board){
+        int[][] newbrd = new int[9][9];
+        for (int row = BOARD_START_INDEX; row < BOARD_SIZE; row++) {
+            for (int column = BOARD_START_INDEX; column < BOARD_SIZE; column++) {
+                newbrd[row][column] = board[row][column];
+            }
+        }
+        return newbrd;
+    }
+
     public boolean isValidBoard(int[][] brd){
         //Checking Rows
         for (int row = BOARD_START_INDEX; row < BOARD_SIZE; row++){

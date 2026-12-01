@@ -13,6 +13,12 @@ public class view extends JFrame {
     private final JTextArea[][] textbox = new JTextArea[9][9];
 
     public view(int[][] board, controller controller){
+        JOptionPane.showMessageDialog(null,
+                "Welcome: to Play just fill the missing squares\n" +
+                        "until the whole board is filled, after that press Solve and\n" +
+                        "see if you got it right, if you want to reset\n" +
+                        "just do so by pressing the Reset button.\n\n Have fun!",
+                "Sudoku Game", JOptionPane.INFORMATION_MESSAGE);
         setTitle("Sudoku");
         setBounds(400,300,600,500);
         setLayout(new BorderLayout());
@@ -35,7 +41,7 @@ public class view extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
-    public void updateview(int[][] board, int flag){
+    public void updateview(int[][] board){
         remove(panel);
         addLabels(board);
         revalidate();

@@ -17,21 +17,23 @@ public class controller {
     }
 
     public void solve(){
+        int[][] oldBoard = brd.CopyBoard(board);
+        brd.solve(oldBoard);
         v.updateLabels(board);
         if (!v.hasallfilled(board)){
             JOptionPane.showMessageDialog(null,
                     "Remainder: fill the whole board!",
                     "Sudoku Message",
                     JOptionPane.WARNING_MESSAGE);
-
         }
         else{
             if (!brd.solve(board)){
                 JOptionPane.showMessageDialog(null,
-                        "Sorry: the board you filled wasn't valid!",
+                        "Sorry: the board you filled wasn't valid!\n" +
+                                "The correct board will appear once this popup is closed.",
                         "Sudoku Message",
                         JOptionPane.ERROR_MESSAGE);
-                System.exit(0);
+                v.updateview(oldBoard);
             }
             else {
                 JOptionPane.showMessageDialog(null,
@@ -39,14 +41,15 @@ public class controller {
                         "Correct Sudoku Board",
                         JOptionPane.INFORMATION_MESSAGE);
             }
+
         }
-        v.updateview(board, 1);
+
     }
 
     public void reset(){
         do board = brd.EmptyBoard(65);
         while (!brd.isValidBoard(board));
-        v.updateview(board, 0);
+        v.updateview(board);
     }
 
     public static void main(String[] args){
