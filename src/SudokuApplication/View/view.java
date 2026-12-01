@@ -5,8 +5,6 @@ import SudokuApplication.Controller.controller;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
-import java.awt.event.ContainerEvent;
-import java.awt.event.ContainerListener;
 
 public class view extends JFrame {
     private JPanel panel;
