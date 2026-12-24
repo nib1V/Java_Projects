@@ -33,8 +33,8 @@ public class controller {
         else{
             if (!brd.solve(board)){
                 String path = "src/SudokuApplication/Sounds/Extremely loud Buzzer sound effect-edited.mid";
-                MusicThread m = new MusicThread(path);
-                m.start();
+//                MusicThread m = new MusicThread(path);
+//                m.start();
                 JOptionPane.showMessageDialog(null,
                         "Sorry: the board you filled wasn't valid!\n" +
                                 "The correct board will appear once this popup is closed.",
@@ -44,8 +44,8 @@ public class controller {
             }
             else {
                 String path = "src/SudokuApplication/Sounds/correct-ding-sound-effect-hd_8d5UMtqt-edited.mid";
-                MusicThread m = new MusicThread(path);
-                m.start();
+//                MusicThread m = new MusicThread(path);
+//                m.start();
                 JOptionPane.showMessageDialog(null,
                         "Nicely Done!",
                         "Correct Sudoku Board",

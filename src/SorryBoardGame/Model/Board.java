@@ -16,13 +16,18 @@ public class Board {
 
     private final Square[][] squares = new Square[BOARD_WIDTH][BOARD_HEIGHT];
 
+    private Player[] players = new Player[2];
     /**
      * Constructor of {@code Board} Class.<br>
      * <b>Post-Condition:</b> Creates the Board with all the needed squares.
      * @class Board
      */
-    public Board(Player p1, Player p2){
+    public Board(){
         //Initializing Starting Squares for the two players
+        Player p1 = new Player("Player1", YELLOW, this);
+        Player p2 = new Player("Player2", RED, this);
+        players[0] = p1;
+        players[1] = p2;
         yellowStart = new StartSquare(YELLOW, p1);
         redStart = new StartSquare(RED, p2);
 
@@ -156,4 +161,8 @@ public class Board {
         if (player.getColor() == YELLOW) return getYellowStart();
         else return getRedStart();
     }
+
+    public Player[] getPlayers() {return players;}
+
+    public void setPlayers(Player[] players) {this.players = players;}
 }

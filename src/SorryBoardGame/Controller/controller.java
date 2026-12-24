@@ -22,9 +22,8 @@ public class controller {
      */
     public controller(){
         myDeck = new Deck();
-        myBoard = new Board(players[0], players[1]);
-        players[0] = new Player("Player1", YELLOW, myBoard);
-        players[1] = new Player("Player2", RED, myBoard);
+        myBoard = new Board();
+        players = myBoard.getPlayers();
         gameGUI = new GameWindow(this);
     }
 
