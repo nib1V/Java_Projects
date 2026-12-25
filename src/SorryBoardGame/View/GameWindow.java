@@ -19,6 +19,7 @@ public class GameWindow extends JFrame {
     private final JLayeredPane layeredPane;
     private final ClassLoader cldr;
     private final WPawn[] pawns;
+    private final JPanel front;
 
     /**
      * Constructor of {@code GameWindow}
@@ -31,10 +32,11 @@ public class GameWindow extends JFrame {
         this.controller = controller;
         this.textBox = new TextBox(controller);
         this.pawns = getPawns();
+
         this.playBoard = new PlayBoard(controller, getSquares(), getStartSquares(),
-                                       getHomeSquares(), getSafetyZone(), pawns);
+                                       getHomeSquares(), getSafetyZone(), pawns, cldr);
         this.cardButton = new CardButton(controller);
-        this.deckButton = new DeckButton(controller);
+        this.deckButton = new DeckButton(controller, cldr);
         this.foldButton = new FoldButton(controller);
         this.layeredPane = new JLayeredPane();
         layeredPane.setPreferredSize(new Dimension(1024, 768));
@@ -44,12 +46,12 @@ public class GameWindow extends JFrame {
         URL imageURL = cldr.getResource("SorryBoardGame/Assets/background.png");
         assert imageURL != null;
         Image image = new ImageIcon(imageURL).getImage();
-        JLabel label = new JLabel(new ImageIcon(imageURL));
+        JLabel label = new JLabel(new ImageIcon(image));
         back.add(label);
         back.setBounds(0, 0, 1024, 768);
 
         //Setting the GUI of the window
-        JPanel front = new JPanel(null);
+        front = new JPanel(null);
         front.setOpaque(false);
         front.setBounds(700, 0, 300, 768);
 
@@ -71,14 +73,6 @@ public class GameWindow extends JFrame {
         front.add(foldButton);
         front.add(textBox);
 
-        URL logoImageURL = cldr.getResource("SorryBoardGame/Assets/sorryImage.png");
-        assert logoImageURL != null;
-        Image logoImage = new ImageIcon(logoImageURL).getImage();
-        JLabel logo = new JLabel(new ImageIcon(logoImage));
-        logo.setBackground(Color.CYAN);
-        logo.setBounds(0, 5, 700, 740);
-        layeredPane.add(logo, JLayeredPane.PALETTE_LAYER);
-
         setTitle("Sorry Game!");
         setIconImage(new ImageIcon("SorryBoardGame/Assets/sorryImage.png").getImage());
         setBounds(200, 100, 1024, 768);
@@ -92,19 +86,17 @@ public class GameWindow extends JFrame {
     }
 
     public void updateCard(Card c) {
-        URL imageURL = cldr.getResource(c.getCard()); //image
+        URL imageURL = cldr.getResource(c.getCard());
         assert imageURL != null;
         Image image = new ImageIcon(imageURL).getImage();
         image = image.getScaledInstance(120, 190, java.awt.Image.SCALE_SMOOTH);
         cardButton.setIcon(new ImageIcon(image));
+        cardButton.setVisible(true);
+        front.revalidate();
+        front.repaint();
+        layeredPane.revalidate();
         layeredPane.repaint();
     }
-
-//    public void updatePawn(int position) {
-//        pawn.setBounds(5, 5,50, 60);
-//        positions[position].add(pawn, 0);
-//        basic_panel.repaint();
-//    }
 
     /**
      * Transformer method of {@code GameWindow} Class.<br>
@@ -125,11 +117,7 @@ public class GameWindow extends JFrame {
      * @param foldButton the Button that changes the turn
      */
     public void updateButtons(DeckButton deckButton, CardButton cardButton, FoldButton foldButton) {
-        URL imageURL = cldr.getResource("SorryBoardGame/Assets/cards/backCard.png");
-        assert imageURL != null;
-        Image image = new ImageIcon(imageURL).getImage();
-        image = image.getScaledInstance(120, 190, java.awt.Image.SCALE_SMOOTH);
-        deckButton.setIcon(new ImageIcon(image));
+
     }
 
     /**
@@ -166,7 +154,7 @@ public class GameWindow extends JFrame {
         WSquare[][] sq = new WSquare[Board.BOARD_WIDTH][Board.BOARD_HEIGHT];
         for (int i = 0; i < Board.BOARD_WIDTH; i++) {
             for (int j = 0; j < Board.BOARD_HEIGHT; j++) {
-                sq[i][j] = new WSquare(squares[i][j]);
+                sq[i][j] = new WSquare(squares[i][j], cldr);
                 if (i != 0 && j != 0 && j != 15 && i != 15)
                     sq[i][j].setVisible(false);
             }
@@ -226,10 +214,10 @@ public class GameWindow extends JFrame {
     public WPawn[] getPawns() {
         WPawn[] pawns = new WPawn[4];
         assert controller != null;
-        pawns[0] = new WPawn(controller.getPlayers()[0].getPawn(0));
-        pawns[1] = new WPawn(controller.getPlayers()[0].getPawn(1));
-        pawns[2] = new WPawn(controller.getPlayers()[1].getPawn(0));
-        pawns[3] = new WPawn(controller.getPlayers()[1].getPawn(1));
+        pawns[0] = new WPawn(controller.getPlayers()[0].getPawn(0), cldr);
+        pawns[1] = new WPawn(controller.getPlayers()[0].getPawn(1), cldr);
+        pawns[2] = new WPawn(controller.getPlayers()[1].getPawn(0), cldr);
+        pawns[3] = new WPawn(controller.getPlayers()[1].getPawn(1), cldr);
         return pawns;
     }
 

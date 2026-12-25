@@ -2,6 +2,7 @@ package SorryBoardGame.View.Components;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
+import java.awt.*;
 
 import static SorryBoardGame.Model.Resources.RED;
 
@@ -16,9 +17,15 @@ public class WStartSquare extends JLabel {
      */
     public WStartSquare(int Color){
         super("Start");
+        setVerticalTextPosition(JLabel.TOP);
+        setHorizontalTextPosition(JLabel.CENTER);
+        setFont(new Font("Arial Black", Font.BOLD, 16));
+        setSize(95, 85);
+        setOpaque(true);
+        setBackground(java.awt.Color.WHITE);
         if (Color == RED)
-            setBorder(new LineBorder(java.awt.Color.RED, 2));
+            setBorder(BorderFactory.createLineBorder(java.awt.Color.RED, 5));
         else
-            setBorder(new LineBorder(java.awt.Color.YELLOW, 2));
+            setBorder(BorderFactory.createLineBorder(java.awt.Color.YELLOW, 5));
     }
 }

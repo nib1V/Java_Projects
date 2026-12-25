@@ -6,22 +6,28 @@ import SorryBoardGame.Model.Square.Square;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
+import java.net.URL;
 
 public class WSquare extends JLabel {
-
+    private final ClassLoader cldr;
     /**
      * Constructor of {@code WSquare} Class.<br>
      * <b>Post-Condition:</b> Creates a Square with a Black Border
      * used to represent the squares of the board.
      * @class WSquare
      */
-    public WSquare(Square square){
+    public WSquare(Square square, ClassLoader cldr){
         super();
-        setSize(50, 50);
+        this.cldr = cldr;
+        setSize(45, 50);
         setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+        setOpaque(true);
         setBackground(Color.WHITE);
         if (square instanceof SlideSquare){
-            setIcon(new ImageIcon(((SlideSquare) square).getIcon()));
+            URL ImageURL = cldr.getResource(((SlideSquare) square).getIcon());
+            assert ImageURL != null;
+            Image Image = new ImageIcon(ImageURL).getImage();
+            setIcon(new ImageIcon(Image));
         }
     }
 }

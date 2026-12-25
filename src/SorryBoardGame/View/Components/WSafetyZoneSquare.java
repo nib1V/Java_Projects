@@ -2,6 +2,8 @@ package SorryBoardGame.View.Components;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
+import java.awt.*;
+
 import static SorryBoardGame.Model.Resources.YELLOW;
 
 public class WSafetyZoneSquare extends JLabel {
@@ -16,10 +18,12 @@ public class WSafetyZoneSquare extends JLabel {
      */
     public WSafetyZoneSquare(int Color){
         super();
+        setSize(45, 50);
+        setOpaque(true);
         if (Color == YELLOW)
             setBackground(java.awt.Color.YELLOW);
         else
             setBackground(java.awt.Color.RED);
-        setBorder(new LineBorder(java.awt.Color.BLACK));
+        setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK, 2));
     }
 }

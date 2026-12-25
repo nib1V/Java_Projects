@@ -13,6 +13,7 @@ public class controller {
     private Player[] players;
     private GameWindow gameGUI;
     private Card currCard;
+    private boolean cardTaken = false;
 
     /**
      * Constructor of class {@code controller}.<br>
@@ -128,6 +129,19 @@ public class controller {
     public void ChangeTurn(){
         if (turn == 0) turn = 1;
         else turn = 1;
+    }
+
+    public boolean isCardTaken() {return cardTaken;}
+
+    public void setCardTaken(boolean cardTaken) {this.cardTaken = cardTaken;}
+
+    public void updateCard(){
+        if (!isCardTaken()){
+            setCard();
+            System.out.println(currCard);
+            gameGUI.updateCard(currCard);
+            setCardTaken(true);
+        }
     }
 
     public static void main(String[] args){

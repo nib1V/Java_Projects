@@ -67,27 +67,27 @@ public class Board {
         squares[0][12] = new InternalSlideSquare(RED);
         squares[0][13] = new EndSlideSquare(RED);
 
-        squares[2][0] = new StartSlideSquare(GREEN);
+        squares[2][0] = new EndSlideSquare(GREEN);
         squares[3][0] = new InternalSlideSquare(GREEN);
         squares[4][0] = new InternalSlideSquare(GREEN);
         squares[5][0] = new InternalSlideSquare(GREEN);
-        squares[6][0] = new EndSlideSquare(GREEN);
+        squares[6][0] = new StartSlideSquare(GREEN);
 
-        squares[11][0] = new StartSlideSquare(GREEN);
+        squares[11][0] = new EndSlideSquare(GREEN);
         squares[12][0] = new InternalSlideSquare(GREEN);
         squares[13][0] = new InternalSlideSquare(GREEN);
-        squares[14][0] = new EndSlideSquare(GREEN);
+        squares[14][0] = new StartSlideSquare(GREEN);
 
-        squares[15][2] = new StartSlideSquare(YELLOW);
+        squares[15][2] = new EndSlideSquare(YELLOW);
         squares[15][3] = new InternalSlideSquare(YELLOW);
         squares[15][4] = new InternalSlideSquare(YELLOW);
         squares[15][5] = new InternalSlideSquare(YELLOW);
-        squares[15][6] = new EndSlideSquare(YELLOW);
+        squares[15][6] = new StartSlideSquare(YELLOW);
 
-        squares[15][11] = new StartSlideSquare(YELLOW);
+        squares[15][11] = new EndSlideSquare(YELLOW);
         squares[15][12] = new InternalSlideSquare(YELLOW);
         squares[15][13] = new InternalSlideSquare(YELLOW);
-        squares[15][14] = new EndSlideSquare(YELLOW);
+        squares[15][14] = new StartSlideSquare(YELLOW);
 
         squares[1][15] = new StartSlideSquare(BLUE);
         squares[2][15] = new InternalSlideSquare(BLUE);

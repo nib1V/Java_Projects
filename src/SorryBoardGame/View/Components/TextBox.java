@@ -21,7 +21,7 @@ public class TextBox extends JTextArea {
         setBounds(30, 450, 250, 100);
         setText("Info Box");
         setEditable(false);
-        addText("Turn: Player1(Red)", "Cards Left: 44");
+        addText("Turn: Player1(YELLOW)", "Cards Left: 44");
         //The rest of the data will be added by the view every time the controller changes the data from the model.
     }
 
