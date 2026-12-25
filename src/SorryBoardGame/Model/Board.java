@@ -22,10 +22,10 @@ public class Board {
      * <b>Post-Condition:</b> Creates the Board with all the needed squares.
      * @class Board
      */
-    public Board(){
+    public Board(String name1, String name2){
         //Initializing Starting Squares for the two players
-        Player p1 = new Player("Player1", YELLOW, this);
-        Player p2 = new Player("Player2", RED, this);
+        Player p1 = new Player(name1, YELLOW, this);
+        Player p2 = new Player(name2, RED, this);
         players[0] = p1;
         players[1] = p2;
         yellowStart = new StartSquare(YELLOW, p1);

@@ -25,7 +25,9 @@ public class controller {
      */
     public controller(){
         myDeck = new Deck();
-        myBoard = new Board();
+        String name1 = JOptionPane.showInputDialog(null, "Enter the name of the 1st Player:");
+        String name2 = JOptionPane.showInputDialog(null, "Enter the name of the 2nd Player:");
+        myBoard = new Board(name1, name2);
         players = myBoard.getPlayers();
         gameGUI = new GameWindow(this);
     }
@@ -51,7 +53,7 @@ public class controller {
      * @class controller
      */
     public void gameEnd(){
-        String s = "";
+        String s;
         if (turn == 1) s = "Player1";
         else s = "Player2";
         JOptionPane.showMessageDialog(null, "Congratulations you won: " + s);
@@ -116,8 +118,8 @@ public class controller {
 
     public void updateTextBox(){
         String turnString = "";
-        if (turn == 0) turnString = "Turn: Player1(Yellow)";
-        else turnString = "Turn: Player2(Red)";
+        if (turn == 0) turnString = "Turn: " + getPlayer().getName() + "(Yellow)";
+        else turnString = "Turn: " + getPlayer().getName() + "(Red)";
         gameGUI.updateText(turnString, "Cards Left: " + getCardsRemaining());
     }
 
