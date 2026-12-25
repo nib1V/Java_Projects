@@ -35,7 +35,7 @@ public class GameWindow extends JFrame {
 
         this.playBoard = new PlayBoard(controller, getSquares(), getStartSquares(),
                                        getHomeSquares(), getSafetyZone(), pawns, cldr);
-        this.cardButton = new CardButton(controller);
+        this.cardButton = new CardButton(controller, cldr);
         this.deckButton = new DeckButton(controller, cldr);
         this.foldButton = new FoldButton(controller);
         this.layeredPane = new JLayeredPane();
@@ -93,16 +93,15 @@ public class GameWindow extends JFrame {
     }
 
     public void updateCard(Card c) {
-        URL imageURL = cldr.getResource(c.getCard());
-        assert imageURL != null;
-        Image image = new ImageIcon(imageURL).getImage();
-        image = image.getScaledInstance(120, 190, java.awt.Image.SCALE_SMOOTH);
-        cardButton.setIcon(new ImageIcon(image));
-        cardButton.setVisible(true);
+        cardButton.setCard(c);
         front.revalidate();
         front.repaint();
         layeredPane.revalidate();
         layeredPane.repaint();
+    }
+
+    public void disposeCard(){
+        cardButton.setVisible(false);
     }
 
     /**
@@ -111,7 +110,10 @@ public class GameWindow extends JFrame {
      * removing and adding the essential components from the change.
      */
     public void updateWindow(){
-
+        front.revalidate();
+        front.repaint();
+        layeredPane.revalidate();
+        layeredPane.repaint();
     }
 
     /**

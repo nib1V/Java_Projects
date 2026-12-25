@@ -5,17 +5,19 @@ import SorryBoardGame.Model.Cards.Card;
 import SorryBoardGame.Model.Deck;
 import SorryBoardGame.Model.Player;
 import SorryBoardGame.View.GameWindow;
+import javax.swing.*;
 
 public class controller {
     private int turn = 0;
-    private Board myBoard;
-    private Deck myDeck;
-    private Player[] players;
-    private GameWindow gameGUI;
+    private final Board myBoard;
+    private final Deck myDeck;
+    private final Player[] players;
+    private final GameWindow gameGUI;
     private Card currCard;
     private boolean cardTaken = false;
     private int cardsRemaining = 44;
-
+    private boolean hasPlayedCard = false;
+    private boolean hasGameFinished = false;
     /**
      * Constructor of class {@code controller}.<br>
      * <b>Post-Condition:</b> Creates and initializes the game
@@ -48,7 +50,13 @@ public class controller {
      * <b>Post-Condition:</b> Terminates the Program.
      * @class controller
      */
-    public void gameEnd(){System.exit(0);}
+    public void gameEnd(){
+        String s = "";
+        if (turn == 1) s = "Player1";
+        else s = "Player2";
+        JOptionPane.showMessageDialog(null, "Congratulations you won: " + s);
+        System.exit(0);
+    }
 
     /**
      * Accessor method of {@code controller} class.<br>
@@ -69,7 +77,26 @@ public class controller {
      * let the user know what his legal moves are based on the Card he drew.
      * @class controller
      */
-    public void getMoves(){}
+    public void getMoves(){
+        //Have if-statements according to the type of square the pawn is on and then if it doesn't matter calculate the possible moves for each pawn of the player
+        //Then show a dialog message that tells him what pawns he can move or if none then tells him to press the fold button
+        //After getting the specific pawn then call makeMove to do that and there check if the square you land on is a slideStart if so move along the slide
+        //Handle making moves and moving inside the safety zone squares and to the home squares
+
+        //Test for the Dialog Box
+        Object[] options = { "Pawn1", "Pawn2" };
+        int selectedValue = JOptionPane.showOptionDialog(null, "Choose The Pawn you want to apply this move on", "Choice Window",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,
+                null, options, options[0]);
+        if (selectedValue == 0) System.out.println("Pawn1");
+        else if (selectedValue == 1) System.out.println("Pawn2");
+
+        //Still have to add functionality to the getMoves function and makeMove function
+        //=================================================
+        gameGUI.disposeCard();
+        setHasPlayedCard(true);
+        updateWindow();
+    }
 
     /**
      * Observer method of {@code controller} Class.<br>
@@ -77,7 +104,22 @@ public class controller {
      * <b>Post-Condition:</b> Returns a boolean value that corresponds if the player can
      * fold or not.
      */
-    //public boolean hasPlayerFold(){}
+    public boolean hasPlayerFold(){
+        //Make it so you can't press fold unless you have no moves, or you have a card that can make you do that if there is such
+        return isHasPlayedCard();
+        //Maybe some more cases here
+    }
+
+    public void updateWindow(){
+        gameGUI.updateWindow();
+    }
+
+    public void updateTextBox(){
+        String turnString = "";
+        if (turn == 0) turnString = "Turn: Player1(Yellow)";
+        else turnString = "Turn: Player2(Red)";
+        gameGUI.updateText(turnString, "Cards Left: " + getCardsRemaining());
+    }
 
     /**
      * Transformer method of {@code controller} Class.<br>
@@ -87,7 +129,10 @@ public class controller {
      * Player Playing according to the card drawn using {@code setCard} method.
      * @class controller
      */
-    public void makeMove(){}
+    public void makeMove(){
+        //Handle making the move on the designated pawn the player chose
+        //Always check at the end if the game has finished and if so then call gameEnd()
+    }
 
     /**
      * Accessor method of {@code controller} class.<br>
@@ -129,7 +174,7 @@ public class controller {
      */
     public void ChangeTurn(){
         if (turn == 0) turn = 1;
-        else turn = 1;
+        else turn = 0;
     }
 
     public boolean isCardTaken() {return cardTaken;}
@@ -142,10 +187,8 @@ public class controller {
             gameGUI.updateCard(currCard);
             setCardTaken(true);
             setCardsRemaining(cardsRemaining - 1);
-            String turnString = "";
-            if (turn == 0) turnString = "Turn: Player1(Yellow)";
-            else turnString = "Turn: Player2(Red)";
-            gameGUI.updateText(turnString, "Cards Left: " + getCardsRemaining());
+            setHasPlayedCard(false);
+            updateTextBox();
         }
     }
 
@@ -155,6 +198,14 @@ public class controller {
         if (cardsRemaining == -1) this.cardsRemaining = 44;
         else this.cardsRemaining = cardsRemaining;
     }
+
+    public boolean isHasPlayedCard() {return hasPlayedCard;}
+
+    public void setHasPlayedCard(boolean hasPlayedCard) {this.hasPlayedCard = hasPlayedCard;}
+
+    public boolean isHasGameFinished() {return hasGameFinished;}
+
+    public void setHasGameFinished(boolean hasGameFinished) {this.hasGameFinished = hasGameFinished;}
 
     public static void main(String[] args){
         controller Game = new controller();

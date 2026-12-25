@@ -4,10 +4,8 @@ import SorryBoardGame.Controller.controller;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
-public class FoldButton extends JButton implements ActionListener {
+public class FoldButton extends JButton{
     private final controller controller;
     /**
      * Constructor of {@code FoldButton} Class.<br>
@@ -21,18 +19,14 @@ public class FoldButton extends JButton implements ActionListener {
         setBounds(30, 390, 250, 50);
         setFont(new Font("Arial Black", Font.BOLD, 14));
         setVisible(true);
-    }
-
-    /**
-     * Transformer method of {@code FoldButton} Class.<br>
-     * <b>Pre-Condition:</b> The Player must have no other move to FOLD.<br>
-     * <b>Post-Condition:</b> Pressing the fold button causes the game to change the turn
-     * to the other player via the method changeTurn of the controller.
-     * @class FoldButton
-     * @param e the fold button being pressed
-     */
-    @Override
-    public void actionPerformed(ActionEvent e) {
-
+        addActionListener(e -> {
+            if (controller.hasPlayerFold()){
+                controller.ChangeTurn();
+                controller.setHasPlayedCard(false);
+                controller.setCardTaken(false);
+                controller.updateTextBox();
+                controller.updateWindow();
+            }
+        });
     }
 }
