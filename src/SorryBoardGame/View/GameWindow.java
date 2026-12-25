@@ -116,26 +116,18 @@ public class GameWindow extends JFrame {
 
     /**
      * Transformer method of {@code GameWindow} Class.<br>
-     * <b>Pre-Condition:</b> The given buttons are correct.<br>
-     * <b>Post-Condition:</b> Adds all the given JButtons to correct spots on the window.
-     * @class GameWindow
-     * @param deckButton the Deck of the Game
-     * @param cardButton the Card that was most recently drawn
-     * @param foldButton the Button that changes the turn
-     */
-    public void updateButtons(DeckButton deckButton, CardButton cardButton, FoldButton foldButton) {
-
-    }
-
-    /**
-     * Transformer method of {@code GameWindow} Class.<br>
      * <b>Pre-Condition:</b> The given textBox is correct.<br>
      * <b>Post-Condition:</b> Adds the textBox to the correct spot on the window.
      * @class GameWindow
-     * @param textBox the textBox of the game
+     * @param turn the turn of a given player
+     * @param cardsRemaining the cardsRemaining on the Deck
      */
-    public void updateText(TextBox textBox) {
-
+    public void updateText(String turn, String cardsRemaining) {
+        textBox.addText(turn, cardsRemaining);
+        front.revalidate();
+        front.repaint();
+        layeredPane.revalidate();
+        layeredPane.repaint();
     }
 
     /**

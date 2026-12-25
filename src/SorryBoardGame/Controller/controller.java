@@ -14,6 +14,7 @@ public class controller {
     private GameWindow gameGUI;
     private Card currCard;
     private boolean cardTaken = false;
+    private int cardsRemaining = 44;
 
     /**
      * Constructor of class {@code controller}.<br>
@@ -140,7 +141,19 @@ public class controller {
             setCard();
             gameGUI.updateCard(currCard);
             setCardTaken(true);
+            setCardsRemaining(cardsRemaining - 1);
+            String turnString = "";
+            if (turn == 0) turnString = "Turn: Player1(Yellow)";
+            else turnString = "Turn: Player2(Red)";
+            gameGUI.updateText(turnString, "Cards Left: " + getCardsRemaining());
         }
+    }
+
+    public int getCardsRemaining() {return cardsRemaining;}
+
+    public void setCardsRemaining(int cardsRemaining) {
+        if (cardsRemaining == -1) this.cardsRemaining = 44;
+        else this.cardsRemaining = cardsRemaining;
     }
 
     public static void main(String[] args){
