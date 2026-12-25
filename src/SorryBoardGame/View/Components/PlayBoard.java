@@ -33,7 +33,7 @@ public class PlayBoard extends JLayeredPane{
         addSquares();
         addStarts();
         addHomes();
-//        addPawns();
+        addPawns();
         addSafetyZones();
         addLogo();
 
@@ -134,15 +134,20 @@ public class PlayBoard extends JLayeredPane{
         add(homeSquares[1], JLayeredPane.PALETTE_LAYER);
     }
 
-//    /**
-//     * Transformer method of {@code PlayBoard} Class.<br>
-//     * <b>Post-Condition:</b> Adds the pawns of the board to the pane accordingly.
-//     * @class PlayBoard
-//     */
-//    public void addPawns() {
-//        pawns[0].setBounds(454, 610, 44, 48);
-//        pawns[1].setBounds(498, 610, 44, 48);
-//        add(pawns[0], JLayeredPane.PALETTE_LAYER);
-//        add(pawns[1], JLayeredPane.PALETTE_LAYER);
-//    }
+    /**
+     * Transformer method of {@code PlayBoard} Class.<br>
+     * <b>Post-Condition:</b> Adds the pawns of the board to the pane accordingly.
+     * @class PlayBoard
+     */
+    public void addPawns() {
+        pawns[0].setBounds(459, 640, 40, 40);
+        pawns[1].setBounds(503, 640, 40, 40);
+        add(pawns[0], JLayeredPane.MODAL_LAYER);
+        add(pawns[1], JLayeredPane.MODAL_LAYER);
+
+        pawns[2].setBounds(156, 69, 40, 40);
+        pawns[3].setBounds(200, 69, 40, 40);
+        add(pawns[2], JLayeredPane.MODAL_LAYER);
+        add(pawns[3], JLayeredPane.MODAL_LAYER);
+    }
 }

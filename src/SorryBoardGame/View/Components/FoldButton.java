@@ -19,6 +19,7 @@ public class FoldButton extends JButton implements ActionListener {
         this.controller = controller;
         setBackground(Color.RED);
         setBounds(30, 390, 250, 50);
+        setFont(new Font("Arial Black", Font.BOLD, 14));
         setVisible(true);
     }
 

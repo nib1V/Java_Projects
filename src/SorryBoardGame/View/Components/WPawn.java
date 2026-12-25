@@ -21,23 +21,22 @@ public class WPawn extends JButton {
     public WPawn(Pawn pawn, ClassLoader cldr){
         super();
         this.cldr = cldr;
-        setSize(43, 48);
+        setSize(40, 40);
         setOpaque(true);
         setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
         if (pawn.getColor() == YELLOW) {
             URL imageURL = cldr.getResource("SorryBoardGame/Assets/pawns/yellow" + pawn.getName() + ".png");
             assert imageURL != null;
             Image image = new ImageIcon(imageURL).getImage();
-            image = image.getScaledInstance(43, 48, java.awt.Image.SCALE_SMOOTH);
+            image = image.getScaledInstance(40, 40, java.awt.Image.SCALE_SMOOTH);
             setIcon(new ImageIcon(image));
         }
         else {
             URL imageURL = cldr.getResource("SorryBoardGame/Assets/pawns/red" + pawn.getName() + ".png");
             assert imageURL != null;
             Image image = new ImageIcon(imageURL).getImage();
-            image = image.getScaledInstance(43, 48, java.awt.Image.SCALE_SMOOTH);
+            image = image.getScaledInstance(40, 40, java.awt.Image.SCALE_SMOOTH);
             setIcon(new ImageIcon(image));
-            setIcon(new ImageIcon());
         }
     }
 }

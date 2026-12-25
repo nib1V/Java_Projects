@@ -5,6 +5,7 @@ import javax.swing.border.LineBorder;
 import java.awt.*;
 
 import static SorryBoardGame.Model.Resources.RED;
+import static SorryBoardGame.Model.Resources.YELLOW;
 
 public class WStartSquare extends JLabel {
 
@@ -17,8 +18,11 @@ public class WStartSquare extends JLabel {
      */
     public WStartSquare(int Color){
         super("Start");
-        setVerticalTextPosition(JLabel.TOP);
-        setHorizontalTextPosition(JLabel.CENTER);
+        setHorizontalAlignment(SwingConstants.CENTER);
+        if (Color == YELLOW)
+            setVerticalAlignment(SwingConstants.TOP);
+        else
+            setVerticalAlignment(SwingConstants.BOTTOM);
         setFont(new Font("Arial Black", Font.BOLD, 16));
         setSize(95, 85);
         setOpaque(true);

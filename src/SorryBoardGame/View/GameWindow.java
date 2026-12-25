@@ -65,6 +65,10 @@ public class GameWindow extends JFrame {
         text2.setOpaque(false);
         text1.setBounds(30, 370, 120, 10);
         text2.setBounds(170, 370, 120, 10);
+        text1.setHorizontalAlignment(SwingConstants.CENTER);
+        text2.setHorizontalAlignment(SwingConstants.CENTER);
+        text1.setFont(new Font("Arial Black", Font.BOLD, 12));
+        text2.setFont(new Font("Arial Black", Font.BOLD, 12));
 
         front.add(text1);
         front.add(text2);
@@ -74,7 +78,10 @@ public class GameWindow extends JFrame {
         front.add(textBox);
 
         setTitle("Sorry Game!");
-        setIconImage(new ImageIcon("SorryBoardGame/Assets/sorryImage.png").getImage());
+        imageURL = cldr.getResource("SorryBoardGame/Assets/sorryImage.png");
+        assert imageURL != null;
+        image = new ImageIcon(imageURL).getImage();
+        setIconImage(new ImageIcon(image).getImage());
         setBounds(200, 100, 1024, 768);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setVisible(true);

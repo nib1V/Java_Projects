@@ -5,6 +5,7 @@ import javax.swing.border.LineBorder;
 import java.awt.*;
 
 import static SorryBoardGame.Model.Resources.RED;
+import static SorryBoardGame.Model.Resources.YELLOW;
 
 public class WHomeSquare extends JLabel {
 
@@ -17,8 +18,11 @@ public class WHomeSquare extends JLabel {
      */
     public WHomeSquare(int Color){
         super("Home");
-        setVerticalTextPosition(0);
-        setHorizontalTextPosition(10);
+        if (Color == YELLOW)
+            setVerticalAlignment(SwingConstants.TOP);
+        else
+            setVerticalAlignment(SwingConstants.BOTTOM);
+        setHorizontalAlignment(SwingConstants.CENTER);
         setFont(new Font("Arial Black", Font.BOLD, 16));
         setSize(95, 85);
         setOpaque(true);
