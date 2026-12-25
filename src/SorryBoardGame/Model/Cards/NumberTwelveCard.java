@@ -4,7 +4,7 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
 public class NumberTwelveCard extends NumberCard{
-    private String card = "src/SorryBoardGame/Assets/cards/card12.png";
+    private String card = "SorryBoardGame/Assets/cards/card12.png";
 
     /**
      * Constructor of {@code NumberTwelveCard} Class.<br>

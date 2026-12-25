@@ -138,7 +138,6 @@ public class controller {
     public void updateCard(){
         if (!isCardTaken()){
             setCard();
-            System.out.println(currCard);
             gameGUI.updateCard(currCard);
             setCardTaken(true);
         }

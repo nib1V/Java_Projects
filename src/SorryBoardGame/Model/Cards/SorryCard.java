@@ -4,7 +4,7 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
 public class SorryCard implements Card{
-    private String card = "src/SorryBoardGame/Assets/cards/cardSorry.png";
+    private String card = "SorryBoardGame/Assets/cards/cardSorry.png";
 
     /**
      * Accessor method of {@code SorryCard} Class.<br>
