@@ -17,6 +17,7 @@ public class CardButton extends JButton implements ActionListener {
     public CardButton(controller controller){
         super();
         this.controller = controller;
+        setBounds(170, 170,120, 190);
         setVisible(false);
     }
 

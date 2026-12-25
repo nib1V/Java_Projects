@@ -3,6 +3,7 @@ package SorryBoardGame.View.Components;
 import SorryBoardGame.Controller.controller;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -14,8 +15,10 @@ public class DeckButton extends JButton implements ActionListener {
      * @class DeckButton
      */
     public DeckButton(controller controller){
-        super(new ImageIcon("SorryBoardGame/Assets/cards/backCard.png"));
+        super();
         this.controller = controller;
+        setBounds(30, 170,120, 190);
+        setVisible(true);
     }
 
     /**

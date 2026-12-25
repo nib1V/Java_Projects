@@ -6,15 +6,14 @@ import SorryBoardGame.Model.Deck;
 import SorryBoardGame.Model.Player;
 import SorryBoardGame.View.GameWindow;
 
-import static SorryBoardGame.Model.Resources.*;
-
 public class controller {
     private int turn = 0;
     private Board myBoard;
     private Deck myDeck;
-    private Player[] players = new Player[2];
+    private Player[] players;
     private GameWindow gameGUI;
     private Card currCard;
+
     /**
      * Constructor of class {@code controller}.<br>
      * <b>Post-Condition:</b> Creates and initializes the game

@@ -17,7 +17,9 @@ public class WSquare extends JLabel {
      */
     public WSquare(Square square){
         super();
-        setBorder(new LineBorder(Color.BLACK));
+        setSize(50, 50);
+        setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+        setBackground(Color.WHITE);
         if (square instanceof SlideSquare){
             setIcon(new ImageIcon(((SlideSquare) square).getIcon()));
         }

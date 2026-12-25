@@ -18,6 +18,8 @@ public class FoldButton extends JButton implements ActionListener {
         super("Fold Button");
         this.controller = controller;
         setBackground(Color.RED);
+        setBounds(30, 390, 250, 50);
+        setVisible(true);
     }
 
     /**
@@ -29,5 +31,7 @@ public class FoldButton extends JButton implements ActionListener {
      * @param e the fold button being pressed
      */
     @Override
-    public void actionPerformed(ActionEvent e) {}
+    public void actionPerformed(ActionEvent e) {
+
+    }
 }

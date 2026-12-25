@@ -17,9 +17,11 @@ public class TextBox extends JTextArea {
     public TextBox(controller controller){
         super();
         this.controller = controller;
-        setBorder(new LineBorder(Color.BLACK));
+        setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+        setBounds(30, 450, 250, 100);
         setText("Info Box");
         setEditable(false);
+        addText("Turn: Player1(Red)", "Cards Left: 44");
         //The rest of the data will be added by the view every time the controller changes the data from the model.
     }
 
@@ -30,5 +32,9 @@ public class TextBox extends JTextArea {
      * @param turn the player currently playing
      * @param cardsLeft the number of cards left in the deck
      */
-    public void addText(String turn, String cardsLeft){}
+    public void addText(String turn, String cardsLeft){
+        setText("Info Box\n\n" +
+                turn + "\n" +
+                cardsLeft);
+    }
 }
