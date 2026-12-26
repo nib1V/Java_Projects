@@ -213,10 +213,10 @@ public class controller {
                     start = (EndSlideSquare) getBoard().getSquares()[0][4];
                 else
                     start = (EndSlideSquare) getBoard().getSquares()[15][11];
-
-                if (!start.hasPawn()){
-                    flag2 = true;
-                }
+                flag2 = true;
+//                if (!start.hasPawn()){
+//                    flag2 = true;
+//                }
             }
         }
         return flag2;

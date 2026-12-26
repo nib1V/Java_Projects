@@ -38,8 +38,8 @@ public class PlayBoard extends JLayeredPane{
     }
 
     public void UpdateBoard(){
-        addSquares();
         addStarts();
+        addSquares();
         addHomes();
         addSafetyZones();
         revalidate();
@@ -68,7 +68,7 @@ public class PlayBoard extends JLayeredPane{
         for(int i = 0; i < 16; i++){
             for (int j = 0; j < 16; j++){
                 if (squares[i][j].getSquare().hasPawn()){
-                    for(int k = 0; k < 4; k++){                                 //Check this later too
+                    for(int k = 0; k < 4; k++){
                         if (pawns[k].getPawn() == squares[i][j].getSquare().getPawn()){
                             pawns[k].setVisible(true);
                             panel.add(pawns[k]);

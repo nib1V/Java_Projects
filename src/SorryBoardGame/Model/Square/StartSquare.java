@@ -39,7 +39,7 @@ public class StartSquare extends Square{
      * if there are two pawns in there.
      * @class StartSquare
      */
-    public void removePawn(Pawn p){
+    public void removePawn(Pawn p){     //FIX THIS!!
         if (capacity == 2) return;
         if (p == pawns[0]){
             pawns[0] = null;
@@ -71,7 +71,7 @@ public class StartSquare extends Square{
      * @class StartSquare
      */
     @Override
-    public Pawn getPawn() {
+    public Pawn getPawn() {     //FIX THIS!!
         if(pawns[0] != null)
             return pawns[0];
         else
@@ -88,7 +88,7 @@ public class StartSquare extends Square{
      * @param pawn the pawn to be placed in the StartSquare
      */
     @Override
-    public void setPawn(Pawn pawn, Board board) {
+    public void setPawn(Pawn pawn, Board board) {   //FIX THIS!!
         if(pawns[0] == null){
             pawns[0] = pawn;
         }

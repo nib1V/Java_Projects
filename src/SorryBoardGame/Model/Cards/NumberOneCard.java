@@ -61,9 +61,6 @@ public class NumberOneCard extends NumberCard{
                 tempPawn.setCurrSquare(start);
                 start.setPawn(p, b);
                 flag = true;
-//                if (!start.hasPawn()){
-//                    flag = true;
-//                }
             }
         }
         return flag;
