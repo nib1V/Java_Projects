@@ -31,8 +31,9 @@ public class StartSquare extends Square{
      * @class StartSquare
      */
     public Pawn removePawn(){
+        if (capacity == 2) return null;
         Pawn p = getPawn();
-        pawns[capacity++] = null;       //Check this
+        pawns[capacity++] = null;
         return p;
     }
 
@@ -68,7 +69,10 @@ public class StartSquare extends Square{
      * @param pawn the pawn to be placed in the StartSquare
      */
     @Override
-    public void setPawn(Pawn pawn) {this.pawns[capacity] = pawn;}     //Check this
+    public void setPawn(Pawn pawn) {
+        if (capacity == 0) return;
+        this.pawns[--capacity] = pawn;
+    }
 
     public boolean hasPawn2(){
         return pawns[1] != null;

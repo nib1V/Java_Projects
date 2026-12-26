@@ -23,5 +23,7 @@ public class SimpleSquare extends Square{
      * @param pawn the pawn to be placed in the square
      */
     @Override
-    public void setPawn(Pawn pawn){this.pawn = pawn;}
+    public void setPawn(Pawn pawn) {
+        this.pawn = pawn;    //More here
+    }
 }

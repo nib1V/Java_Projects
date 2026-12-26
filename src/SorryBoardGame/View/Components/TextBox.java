@@ -1,9 +1,7 @@
 package SorryBoardGame.View.Components;
 
 import SorryBoardGame.Controller.controller;
-
 import javax.swing.*;
-import javax.swing.border.LineBorder;
 import java.awt.*;
 
 public class TextBox extends JTextArea {

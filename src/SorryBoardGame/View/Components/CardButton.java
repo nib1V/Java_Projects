@@ -2,7 +2,6 @@ package SorryBoardGame.View.Components;
 
 import SorryBoardGame.Controller.controller;
 import SorryBoardGame.Model.Cards.Card;
-
 import javax.swing.*;
 import java.awt.*;
 import java.net.URL;

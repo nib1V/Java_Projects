@@ -44,7 +44,7 @@ public class controller {
      * <b>Post-Condition:</b> Returns a boolean value depending on the state of the game.
      * @class controller
      */
-//    public boolean hasGameFinished(){}
+    public boolean hasGameFinished(){return hasGameFinished;}
 
     /**
      * Transformer method of {@code controller} Class.<br>
@@ -204,8 +204,6 @@ public class controller {
     public boolean isHasPlayedCard() {return hasPlayedCard;}
 
     public void setHasPlayedCard(boolean hasPlayedCard) {this.hasPlayedCard = hasPlayedCard;}
-
-    public boolean isHasGameFinished() {return hasGameFinished;}
 
     public void setHasGameFinished(boolean hasGameFinished) {this.hasGameFinished = hasGameFinished;}
 

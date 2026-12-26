@@ -123,6 +123,8 @@ public class GameWindow extends JFrame {
         playBoard = new PlayBoard(controller, getSquares(), getStartSquares(),
                 getHomeSquares(), getSafetyZone(), pawns, cldr);
         play.add(playBoard);
+        play.revalidate();
+        play.repaint();
         front.revalidate();
         front.repaint();
         layeredPane.revalidate();

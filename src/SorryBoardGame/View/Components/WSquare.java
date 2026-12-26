@@ -2,9 +2,7 @@ package SorryBoardGame.View.Components;
 
 import SorryBoardGame.Model.Square.SlideSquare;
 import SorryBoardGame.Model.Square.Square;
-
 import javax.swing.*;
-import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.net.URL;
 

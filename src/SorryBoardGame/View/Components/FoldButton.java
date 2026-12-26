@@ -1,7 +1,6 @@
 package SorryBoardGame.View.Components;
 
 import SorryBoardGame.Controller.controller;
-
 import javax.swing.*;
 import java.awt.*;
 

@@ -3,7 +3,6 @@ package SorryBoardGame.View.Components;
 import SorryBoardGame.Model.Square.StartSquare;
 import javax.swing.*;
 import java.awt.*;
-
 import static SorryBoardGame.Model.Resources.RED;
 import static SorryBoardGame.Model.Resources.YELLOW;
 
