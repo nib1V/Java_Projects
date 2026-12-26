@@ -3,6 +3,7 @@ package SorryBoardGame.View;
 import SorryBoardGame.Controller.controller;
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Cards.Card;
+import SorryBoardGame.Model.Square.SafetyZoneSquare;
 import SorryBoardGame.Model.Square.Square;
 import SorryBoardGame.View.Components.*;
 import javax.swing.*;
@@ -110,6 +111,7 @@ public class GameWindow extends JFrame {
      * removing and adding the essential components from the change.
      */
     public void updateWindow(){
+        playBoard.UpdateBoard();
         front.revalidate();
         front.repaint();
         layeredPane.revalidate();
@@ -171,8 +173,8 @@ public class GameWindow extends JFrame {
     public WStartSquare[] getStartSquares(){
         WStartSquare[] startSquares = new WStartSquare[2];
         assert controller != null;
-        startSquares[0] = new WStartSquare(controller.getPlayers()[0].getColor());
-        startSquares[1] = new WStartSquare(controller.getPlayers()[1].getColor());
+        startSquares[0] = new WStartSquare(controller.getPlayers()[0].getColor(), controller.getBoard().getYellowStart());
+        startSquares[1] = new WStartSquare(controller.getPlayers()[1].getColor(), controller.getBoard().getRedStart());
         return startSquares;
     }
 
@@ -184,8 +186,8 @@ public class GameWindow extends JFrame {
     public WHomeSquare[] getHomeSquares(){
         WHomeSquare[] homeSquares = new WHomeSquare[2];
         assert controller != null;
-        homeSquares[0] = new WHomeSquare(controller.getPlayers()[0].getColor());
-        homeSquares[1] = new WHomeSquare(controller.getPlayers()[1].getColor());
+        homeSquares[0] = new WHomeSquare(controller.getPlayers()[0].getColor(), controller.getBoard().getYellowHomeSquare());
+        homeSquares[1] = new WHomeSquare(controller.getPlayers()[1].getColor(), controller.getBoard().getRedHomeSquare());
         return homeSquares;
     }
 
@@ -195,14 +197,14 @@ public class GameWindow extends JFrame {
      * @class GameWindow
      */
     public WSafetyZoneSquare[] getSafetyZone(){
+        SafetyZoneSquare[] YellowzoneSquares = controller.getBoard().getYellowSafetyZoneSquares();
+        SafetyZoneSquare[] RedzoneSquares = controller.getBoard().getRedSafetyZoneSquares();
         WSafetyZoneSquare[] safeties = new WSafetyZoneSquare[10];
         for (int i = 0; i < 10; i++){
-            int Color;
             if(i < 5)
-                Color = controller.getPlayers()[0].getColor();
+                safeties[i] = new WSafetyZoneSquare(controller.getPlayers()[0].getColor(), YellowzoneSquares[i]);
             else
-                Color =  controller.getPlayers()[1].getColor();
-            safeties[i] = new WSafetyZoneSquare(Color);
+                safeties[i] = new WSafetyZoneSquare(controller.getPlayers()[1].getColor(), RedzoneSquares[i - 5]);
         }
         return safeties;
     }

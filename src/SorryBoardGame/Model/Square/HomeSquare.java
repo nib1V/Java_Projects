@@ -40,6 +40,8 @@ public class HomeSquare extends Square{
     @Override
     public Pawn getPawn(){return pawns[capacity - 1];}
 
+    public Pawn[] getPawns() {return pawns;}
+
     /**
      * Transformer method of {@code HomeSquare} Class.<br>
      * <b>Pre-Condition:</b> The capacity isn't zero.<br>
@@ -49,4 +51,21 @@ public class HomeSquare extends Square{
      */
     @Override
     public void setPawn(Pawn pawn) {this.pawns[--capacity] = pawn;}
+
+    public boolean hasPawn2(){
+        return pawns[1] != null;
+    }
+
+    public boolean hasPawn1(){
+        return pawns[0] != null;
+    }
+
+    public boolean hasPawns(){
+        return pawns[0] != null || pawns[1] != null;
+    }
+
+    @Override
+    public boolean hasPawn(){
+        return hasPawns();
+    }
 }

@@ -10,6 +10,7 @@ import java.net.URL;
 
 public class WSquare extends JLabel {
     private final ClassLoader cldr;
+    private final Square square;
     /**
      * Constructor of {@code WSquare} Class.<br>
      * <b>Post-Condition:</b> Creates a Square with a Black Border
@@ -18,6 +19,7 @@ public class WSquare extends JLabel {
      */
     public WSquare(Square square, ClassLoader cldr){
         super();
+        this.square = square;
         this.cldr = cldr;
         setSize(45, 50);
         setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
@@ -30,4 +32,6 @@ public class WSquare extends JLabel {
             setIcon(new ImageIcon(Image));
         }
     }
+
+    public Square getSquare(){return square;}
 }

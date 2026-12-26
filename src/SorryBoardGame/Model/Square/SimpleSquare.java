@@ -3,14 +3,15 @@ package SorryBoardGame.Model.Square;
 import SorryBoardGame.Model.Pawn;
 
 public class SimpleSquare extends Square{
-
+    private Pawn pawn;
     /**
      * Constructor of {@code SimpleSqurare} Class.<br>
      * <b>Post-Condition:</b> Creates a Default white Square.
      * @class SimpleSquare
      */
-    public SimpleSquare(){
+    public SimpleSquare(Pawn pawn){
         super();
+        this.pawn = pawn;
     }
 
     /**
@@ -22,5 +23,5 @@ public class SimpleSquare extends Square{
      * @param pawn the pawn to be placed in the square
      */
     @Override
-    public void setPawn(Pawn pawn){}
+    public void setPawn(Pawn pawn){this.pawn = pawn;}
 }

@@ -51,7 +51,7 @@ public class Board {
         //Initializing the border of the board with all simple squares
         for (int i = 0; i < BOARD_WIDTH; i++) {
             for (int j = 0; j < BOARD_HEIGHT; j++) {
-                squares[i][j] = new SimpleSquare();
+                squares[i][j] = new SimpleSquare(null);
             }
         }
 

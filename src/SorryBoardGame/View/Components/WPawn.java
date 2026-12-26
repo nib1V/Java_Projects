@@ -10,6 +10,7 @@ import static SorryBoardGame.Model.Resources.YELLOW;
 
 public class WPawn extends JButton {
     private ClassLoader cldr;
+    private final Pawn pawn;
     /**
      * Constructor of {@code WPawn} Class.<br>
      * <b>Pre-Condition:</b> The given Pawn has not been used to make another pawn button.<br>
@@ -21,6 +22,7 @@ public class WPawn extends JButton {
     public WPawn(Pawn pawn, ClassLoader cldr){
         super();
         this.cldr = cldr;
+        this.pawn = pawn;
         setSize(40, 40);
         setOpaque(true);
         setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
@@ -39,4 +41,6 @@ public class WPawn extends JButton {
             setIcon(new ImageIcon(image));
         }
     }
+
+    public Pawn getPawn() {return pawn;}
 }

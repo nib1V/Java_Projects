@@ -1,13 +1,12 @@
 package SorryBoardGame.View.Components;
 
+import SorryBoardGame.Model.Square.SafetyZoneSquare;
 import javax.swing.*;
-import javax.swing.border.LineBorder;
-import java.awt.*;
 
 import static SorryBoardGame.Model.Resources.YELLOW;
 
 public class WSafetyZoneSquare extends JLabel {
-
+    private final SafetyZoneSquare square;
     /**
      * Constructor of {@code WSafetyZoneSquare} Class.<br>
      * <b>Pre-Condition:</b> The given color is either YELLOW or RED.
@@ -16,8 +15,9 @@ public class WSafetyZoneSquare extends JLabel {
      * @class WSafetyZoneSquare
      * @param Color the color of the player
      */
-    public WSafetyZoneSquare(int Color){
+    public WSafetyZoneSquare(int Color, SafetyZoneSquare zoneSquare){
         super();
+        this.square = zoneSquare;
         setSize(45, 50);
         setOpaque(true);
         if (Color == YELLOW)
@@ -26,4 +26,6 @@ public class WSafetyZoneSquare extends JLabel {
             setBackground(java.awt.Color.RED);
         setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK, 2));
     }
+
+    public SafetyZoneSquare getSquare(){return square;}
 }

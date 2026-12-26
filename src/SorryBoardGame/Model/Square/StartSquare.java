@@ -4,7 +4,7 @@ import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
 
 public class StartSquare extends Square{
-    private Pawn[] pawns = new Pawn[2];
+    private final Pawn[] pawns = new Pawn[2];
     private int capacity = 0;
 
     /**
@@ -32,7 +32,7 @@ public class StartSquare extends Square{
      */
     public Pawn removePawn(){
         Pawn p = getPawn();
-        pawns[--capacity] = null;
+        pawns[capacity++] = null;       //Check this
         return p;
     }
 
@@ -58,6 +58,8 @@ public class StartSquare extends Square{
     @Override
     public Pawn getPawn(){return pawns[capacity - 1];}
 
+    public Pawn[] getPawns() {return pawns;}
+
     /**
      * Transformer method of {@code StartSquare} Class.<br>
      * <b>Pre-Condition:</b> The capacity isn't zero.<br>
@@ -66,5 +68,22 @@ public class StartSquare extends Square{
      * @param pawn the pawn to be placed in the StartSquare
      */
     @Override
-    public void setPawn(Pawn pawn) {this.pawns[capacity++] = pawn;}
+    public void setPawn(Pawn pawn) {this.pawns[capacity] = pawn;}     //Check this
+
+    public boolean hasPawn2(){
+        return pawns[1] != null;
+    }
+
+    public boolean hasPawn1(){
+        return pawns[0] != null;
+    }
+
+    public boolean hasPawns(){
+        return pawns[0] != null || pawns[1] != null;
+    }
+
+    @Override
+    public boolean hasPawn(){
+        return hasPawns();
+    }
 }

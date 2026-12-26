@@ -1,14 +1,14 @@
 package SorryBoardGame.View.Components;
 
+import SorryBoardGame.Model.Square.StartSquare;
 import javax.swing.*;
-import javax.swing.border.LineBorder;
 import java.awt.*;
 
 import static SorryBoardGame.Model.Resources.RED;
 import static SorryBoardGame.Model.Resources.YELLOW;
 
 public class WStartSquare extends JLabel {
-
+    private final StartSquare square;
     /**
      * Constructor of {@code WStartSquare} Class.<br>
      * <b>Pre-Condition:</b> The Color parameter is only Yellow or Red.<br>
@@ -16,8 +16,9 @@ public class WStartSquare extends JLabel {
      * @class WStartSquare
      * @param Color the color of the Square
      */
-    public WStartSquare(int Color){
+    public WStartSquare(int Color, StartSquare startSquare){
         super("Start");
+        this.square = startSquare;
         setHorizontalAlignment(SwingConstants.CENTER);
         if (Color == YELLOW)
             setVerticalAlignment(SwingConstants.TOP);
@@ -32,4 +33,6 @@ public class WStartSquare extends JLabel {
         else
             setBorder(BorderFactory.createLineBorder(java.awt.Color.YELLOW, 5));
     }
+
+    public StartSquare getSquare(){return square;}
 }
