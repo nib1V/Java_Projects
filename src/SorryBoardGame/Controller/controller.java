@@ -256,11 +256,14 @@ public class controller {
         //Handle making the move on the designated pawn the player chose
         //Always check at the end if the game has finished and if so then call gameEnd()
         if (!(getCurrentCard() instanceof NumberTwoCard)) {
+            getCurrentCard().movePawn(pawn, getBoard());
             ChangeTurn();
             setCardTaken(false);
         }
-        else
+        else{
+            getCurrentCard().movePawn(pawn, getBoard());
             setCardTaken(false);
+        }
     }
 
     /**

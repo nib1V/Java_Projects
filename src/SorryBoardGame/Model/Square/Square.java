@@ -1,5 +1,6 @@
 package SorryBoardGame.Model.Square;
 
+import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 import static SorryBoardGame.Model.Resources.WHITE;
 
@@ -27,7 +28,9 @@ public abstract class Square {
      * @class Square
      * @param pawn
      */
-    public abstract void setPawn(Pawn pawn);
+    public void setPawn(Pawn pawn, Board board){
+        this.pawn = pawn;
+    }
     //Must Check if there is another pawn in given square and act according
     //to the type of square
 

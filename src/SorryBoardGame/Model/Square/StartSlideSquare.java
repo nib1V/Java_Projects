@@ -1,5 +1,6 @@
 package SorryBoardGame.Model.Square;
 
+import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
 public class StartSlideSquare extends SlideSquare{
@@ -30,5 +31,5 @@ public class StartSlideSquare extends SlideSquare{
      * @param pawn the pawn to be placed in the StartSlideSquare
      */
     @Override
-    public void setPawn(Pawn pawn) {}
+    public void setPawn(Pawn pawn, Board board) {}
 }

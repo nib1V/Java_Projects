@@ -2,6 +2,11 @@ package SorryBoardGame.Model.Cards;
 
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
+import SorryBoardGame.Model.Player;
+import SorryBoardGame.Model.Square.EndSlideSquare;
+import SorryBoardGame.Model.Square.StartSquare;
+
+import static SorryBoardGame.Model.Resources.RED;
 
 public class NumberOneCard extends NumberCard{
     private String card = "SorryBoardGame/Assets/cards/card1.png";
@@ -31,5 +36,36 @@ public class NumberOneCard extends NumberCard{
      * @param b the board in which the pawn is moved in
      */
     @Override
-    public boolean movePawn(Pawn p, Board b) {return false;}
+    public boolean movePawn(Pawn p, Board b) {
+        boolean flag = false;
+
+        Player player;
+        if (b.getPlayers()[0].getPawn(0) == p || b.getPlayers()[0].getPawn(1) == p) player = b.getPlayers()[0];
+        else player = b.getPlayers()[1];
+
+        if (p.getStatus()){
+            //Calculate a move according to the card
+        }
+        else {
+            if (b.getStart(player).hasPawn()){
+                Pawn tempPawn = b.getStart(player).getPawn();
+                EndSlideSquare start;
+                if (player.getColor() == RED)
+                    start = (EndSlideSquare) b.getSquares()[0][4];
+                else
+                    start = (EndSlideSquare) b.getSquares()[15][11];
+
+                StartSquare tempSquare = (StartSquare) tempPawn.getCurrSquare();
+                tempSquare.setHasPawn(false);
+                tempSquare.removePawn(tempPawn);
+                tempPawn.setCurrSquare(start);
+                start.setPawn(p, b);
+                flag = true;
+//                if (!start.hasPawn()){
+//                    flag = true;
+//                }
+            }
+        }
+        return flag;
+    }
 }

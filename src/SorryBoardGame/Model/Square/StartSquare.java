@@ -1,5 +1,6 @@
 package SorryBoardGame.Model.Square;
 
+import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
 
@@ -18,6 +19,14 @@ public class StartSquare extends Square{
     public StartSquare(int Color, Player player){
         super();
         setColor(Color);
+        if (player != null){
+            pawns[0] = player.getPawn(0);
+            pawns[1] = player.getPawn(1);
+        }
+        setHasPawn(false);
+    }
+
+    public void initializePawns(Player player){
         pawns[0] = player.getPawn(0);
         pawns[1] = player.getPawn(1);
         setHasPawn(true);
@@ -30,11 +39,16 @@ public class StartSquare extends Square{
      * if there are two pawns in there.
      * @class StartSquare
      */
-    public Pawn removePawn(){
-        if (capacity == 2) return null;
-        Pawn p = getPawn();
-        pawns[capacity++] = null;
-        return p;
+    public void removePawn(Pawn p){
+        if (capacity == 2) return;
+        if (p == pawns[0]){
+            pawns[0] = null;
+            capacity++;
+        }
+        else{
+            pawns[1] = null;
+            capacity++;
+        }
     }
 
     /**
@@ -46,7 +60,7 @@ public class StartSquare extends Square{
      */
     @Override
     public void setHasPawn(boolean val){
-        super.setHasPawn(capacity < 2);
+        super.setHasPawn(pawns[0] != null || pawns[1] != null);
     }
 
     /**
@@ -57,7 +71,12 @@ public class StartSquare extends Square{
      * @class StartSquare
      */
     @Override
-    public Pawn getPawn(){return pawns[capacity];}
+    public Pawn getPawn() {
+        if(pawns[0] != null)
+            return pawns[0];
+        else
+            return pawns[1];
+    }
 
     public Pawn[] getPawns() {return pawns;}
 
@@ -69,9 +88,14 @@ public class StartSquare extends Square{
      * @param pawn the pawn to be placed in the StartSquare
      */
     @Override
-    public void setPawn(Pawn pawn) {
-        if (capacity == 0) return;
-        this.pawns[--capacity] = pawn;
+    public void setPawn(Pawn pawn, Board board) {
+        if(pawns[0] == null){
+            pawns[0] = pawn;
+        }
+        else if (pawns[1] == null){
+            pawns[1] = pawn;
+        }
+        capacity--;
     }
 
     public boolean hasPawn2(){

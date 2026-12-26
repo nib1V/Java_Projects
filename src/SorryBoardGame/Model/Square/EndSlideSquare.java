@@ -1,6 +1,8 @@
 package SorryBoardGame.Model.Square;
 
+import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
+import SorryBoardGame.Model.Player;
 
 public class EndSlideSquare extends SlideSquare{
 
@@ -30,5 +32,25 @@ public class EndSlideSquare extends SlideSquare{
      * @param pawn the pawn to be placed in the EndSlideSquare
      */
     @Override
-    public void setPawn(Pawn pawn) {}
+    public void setPawn(Pawn pawn, Board board) {
+        if (hasPawn()){
+            Player player;
+            if (board.getPlayers()[0].getPawn(0) == pawn ||
+                    board.getPlayers()[0].getPawn(1) == pawn) player = board.getPlayers()[0];
+            else player = board.getPlayers()[1];
+
+            Pawn p = getPawn();
+            Square start = board.getStart(player);
+            p.setCurrSquare(start);
+            start.setPawn(p, board);
+            super.setPawn(pawn, board);
+            setHasPawn(true);
+            pawn.setStatus(true);
+        }
+        else {
+            super.setPawn(pawn, board);
+            setHasPawn(true);
+            pawn.setStatus(true);
+        }
+    }
 }

@@ -62,14 +62,16 @@ public class PlayBoard extends JLayeredPane{
      * @class PlayBoard
      */
     public void addSquares() {
+        JLayeredPane layeredPane = new JLayeredPane();
         JPanel panel = new JPanel(new GridLayout(16, 16));
         panel.setBounds(0, 5, 700, 740);
         for(int i = 0; i < 16; i++){
             for (int j = 0; j < 16; j++){
                 if (squares[i][j].getSquare().hasPawn()){
                     for(int k = 0; k < 4; k++){                                 //Check this later too
-                        if (pawns[i].getPawn() == squares[i][j].getSquare().getPawn()){
-                            panel.add(pawns[i]);
+                        if (pawns[k].getPawn() == squares[i][j].getSquare().getPawn()){
+                            pawns[k].setVisible(true);
+                            panel.add(pawns[k]);
                         }
                     }
                 }

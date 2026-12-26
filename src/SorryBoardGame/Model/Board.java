@@ -23,14 +23,16 @@ public class Board {
      * @class Board
      */
     public Board(String name1, String name2){
+        yellowStart = new StartSquare(YELLOW, null);
+        redStart = new StartSquare(RED, null);
         //Initializing Starting Squares for the two players
         Player p1 = new Player(name1, YELLOW, this);
         Player p2 = new Player(name2, RED, this);
         players[0] = p1;
         players[1] = p2;
-        yellowStart = new StartSquare(YELLOW, p1);
-        redStart = new StartSquare(RED, p2);
 
+        yellowStart.initializePawns(p1);
+        redStart.initializePawns(p2);
         //Initializing the safety zones of the two players
         yellowHomeSquare = new HomeSquare(YELLOW);
         redHomeSquare = new HomeSquare(RED);

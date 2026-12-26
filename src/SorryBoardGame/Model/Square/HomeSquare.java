@@ -1,5 +1,6 @@
 package SorryBoardGame.Model.Square;
 
+import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
 public class HomeSquare extends Square{
@@ -50,7 +51,7 @@ public class HomeSquare extends Square{
      * @param pawn the pawn to be placed in the HomeSquare
      */
     @Override
-    public void setPawn(Pawn pawn) {this.pawns[--capacity] = pawn;}
+    public void setPawn(Pawn pawn, Board board) {this.pawns[--capacity] = pawn;}
 
     public boolean hasPawn2(){
         return pawns[1] != null;
