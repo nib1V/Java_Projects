@@ -62,22 +62,54 @@ public class PlayBoard extends JLayeredPane{
      * @class PlayBoard
      */
     public void addSquares() {
-        JPanel squares = new JPanel(new GridLayout(16, 16));
-        squares.setBounds(0, 5, 700, 740);
+        JPanel panel = new JPanel(new GridLayout(16, 16));
+        panel.setBounds(0, 5, 700, 740);
         for(int i = 0; i < 16; i++){
             for (int j = 0; j < 16; j++){
-                if (this.squares[i][j].getSquare().hasPawn()){
-                    for(int k = 0; k < 5; k++){                                 //Check this later too
-                        if (pawns[i].getPawn() == this.squares[i][j].getSquare().getPawn()){
-                            squares.add(pawns[i]);
+                if (squares[i][j].getSquare().hasPawn()){
+                    for(int k = 0; k < 4; k++){                                 //Check this later too
+                        if (pawns[i].getPawn() == squares[i][j].getSquare().getPawn()){
+                            panel.add(pawns[i]);
                         }
                     }
                 }
-                else squares.add(this.squares[i][j]);
+                else panel.add(squares[i][j]);
             }
         }
-        squares.setBackground(Color.CYAN);
-        add(squares, JLayeredPane.DEFAULT_LAYER);
+        panel.setBackground(Color.CYAN);
+        add(panel, JLayeredPane.DEFAULT_LAYER);
+    }
+
+    public int getPawnHeight1(int i){
+        switch(i){
+            case 0:
+                return 650;
+            case 1:
+                return 600;
+            case 2:
+                return 550;
+            case 3:
+                return 500;
+            case 4:
+                return 450;
+        }
+        return 0;       //False Value for debugging
+    }
+
+    public int getPawnHeight2(int i){
+        switch(i){
+            case 0:
+                return 53;
+            case 1:
+                return 103;
+            case 2:
+                return 153;
+            case 3:
+                return 203;
+            case 4:
+                return 253;
+        }
+        return 0;       //False Value for debugging
     }
 
     /**
@@ -102,6 +134,19 @@ public class PlayBoard extends JLayeredPane{
         safetyZoneSquares[4].setBounds(564, 450, 45, 50);
         add(safetyZoneSquares[4], JLayeredPane.PALETTE_LAYER);
 
+        for(int i = 0; i < 5; i++){
+            if (safetyZoneSquares[i].getSquare().hasPawn()){
+                int y = getPawnHeight1(i);
+                if(safetyZoneSquares[i].getSquare().getPawn() == pawns[0].getPawn()){
+                    pawns[0].setBounds(564, y, 45, 50);
+                    add(pawns[0], MODAL_LAYER);
+                }
+                else {
+                    pawns[1].setBounds(564, y, 45, 50);
+                    add(pawns[1], MODAL_LAYER);
+                }
+            }
+        }
         //Adding Red's Safety zone squares
         safetyZoneSquares[5].setBounds(91, 53, 45, 50);
         add(safetyZoneSquares[5], JLayeredPane.PALETTE_LAYER);
@@ -118,6 +163,19 @@ public class PlayBoard extends JLayeredPane{
         safetyZoneSquares[9].setBounds(91, 253, 45, 50);
         add(safetyZoneSquares[9], JLayeredPane.PALETTE_LAYER);
 
+        for(int i = 5; i < 10; i++){
+            if (safetyZoneSquares[i].getSquare().hasPawn()){
+                int y = getPawnHeight2(i);
+                if(safetyZoneSquares[i].getSquare().getPawn() == pawns[2].getPawn()){
+                    pawns[2].setBounds(91, y, 45, 50);
+                    add(pawns[2], MODAL_LAYER);
+                }
+                else {
+                    pawns[3].setBounds(91, y, 45, 50);
+                    add(pawns[3], MODAL_LAYER);
+                }
+            }
+        }
     }
 
     /**
@@ -236,43 +294,4 @@ public class PlayBoard extends JLayeredPane{
             }
         }
     }
-
-//    if(startSquares[0].getSquare().hasPawn()){  //Checking in the Yellow StartSquare
-//        if(startSquares[0].getSquare().hasPawn1()){
-//            pawns[0].setBounds(459, 640, 40, 40);
-//            add(pawns[0], JLayeredPane.MODAL_LAYER);
-//        }
-//        if(startSquares[0].getSquare().hasPawn2()){
-//            pawns[1].setBounds(503, 640, 40, 40);
-//            add(pawns[1], JLayeredPane.MODAL_LAYER);
-//        }
-//    }
-
-//    if(startSquares[1].getSquare().hasPawn()){          //Checking in the Red StartSquare
-//        if(startSquares[1].getSquare().hasPawn1()){
-//            pawns[2].setBounds(156, 69, 40, 40);
-//            add(pawns[2], JLayeredPane.MODAL_LAYER);
-//        }
-//        if(startSquares[1].getSquare().hasPawn2()){
-//            pawns[3].setBounds(200, 69, 40, 40);
-//            add(pawns[3], JLayeredPane.MODAL_LAYER);
-//        }
-//    }
-
-//    /**
-//     * Transformer method of {@code PlayBoard} Class.<br>
-//     * <b>Post-Condition:</b> Adds the pawns of the board to the pane accordingly.
-//     * @class PlayBoard
-//     */
-//    public void addPawns() {
-//        pawns[0].setBounds(459, 640, 40, 40);
-//        pawns[1].setBounds(503, 640, 40, 40);
-//        add(pawns[0], JLayeredPane.MODAL_LAYER);
-//        add(pawns[1], JLayeredPane.MODAL_LAYER);
-//
-//        pawns[2].setBounds(156, 69, 40, 40);
-//        pawns[3].setBounds(200, 69, 40, 40);
-//        add(pawns[2], JLayeredPane.MODAL_LAYER);
-//        add(pawns[3], JLayeredPane.MODAL_LAYER);
-//    }
 }

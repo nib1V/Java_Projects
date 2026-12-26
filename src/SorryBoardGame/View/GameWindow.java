@@ -16,11 +16,12 @@ public class GameWindow extends JFrame {
     private final DeckButton deckButton;
     private final CardButton cardButton;
     private final TextBox textBox;
-    private final PlayBoard playBoard;
+    private PlayBoard playBoard;
     private final JLayeredPane layeredPane;
     private final ClassLoader cldr;
     private final WPawn[] pawns;
     private final JPanel front;
+    private final JPanel play;
 
     /**
      * Constructor of {@code GameWindow}
@@ -56,9 +57,13 @@ public class GameWindow extends JFrame {
         front.setOpaque(false);
         front.setBounds(700, 0, 300, 768);
 
+        play = new JPanel(new BorderLayout());
+        play.setOpaque(false);
+        play.setBounds(0, 0, 694, 740);
+
         layeredPane.add(back, JLayeredPane.DEFAULT_LAYER);
         layeredPane.add(front, JLayeredPane.PALETTE_LAYER);
-        layeredPane.add(playBoard, JLayeredPane.PALETTE_LAYER);
+        layeredPane.add(play, JLayeredPane.PALETTE_LAYER);
 
         JLabel text1 = new JLabel("Receive Card");
         JLabel text2 = new JLabel("Current Card");
@@ -77,6 +82,9 @@ public class GameWindow extends JFrame {
         front.add(cardButton);
         front.add(foldButton);
         front.add(textBox);
+
+        playBoard.setVisible(true);
+        play.add(playBoard, BorderLayout.CENTER);
 
         setTitle("Sorry Game!");
         imageURL = cldr.getResource("SorryBoardGame/Assets/sorryImage.png");
@@ -111,7 +119,10 @@ public class GameWindow extends JFrame {
      * removing and adding the essential components from the change.
      */
     public void updateWindow(){
-        playBoard.UpdateBoard();
+        play.removeAll();
+        playBoard = new PlayBoard(controller, getSquares(), getStartSquares(),
+                getHomeSquares(), getSafetyZone(), pawns, cldr);
+        play.add(playBoard);
         front.revalidate();
         front.repaint();
         layeredPane.revalidate();
