@@ -57,7 +57,7 @@ public class StartSquare extends Square{
      * @class StartSquare
      */
     @Override
-    public Pawn getPawn(){return pawns[capacity - 1];}
+    public Pawn getPawn(){return pawns[capacity];}
 
     public Pawn[] getPawns() {return pawns;}
 

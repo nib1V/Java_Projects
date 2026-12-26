@@ -1,11 +1,15 @@
 package SorryBoardGame.Controller;
 
 import SorryBoardGame.Model.Board;
-import SorryBoardGame.Model.Cards.Card;
+import SorryBoardGame.Model.Cards.*;
 import SorryBoardGame.Model.Deck;
+import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
+import SorryBoardGame.Model.Square.*;
 import SorryBoardGame.View.GameWindow;
 import javax.swing.*;
+
+import static SorryBoardGame.Model.Resources.RED;
 
 public class controller {
     private int turn = 0;
@@ -18,6 +22,7 @@ public class controller {
     private int cardsRemaining = 44;
     private boolean hasPlayedCard = false;
     private boolean hasGameFinished = false;
+    private boolean hasPlayerFold = false;
     /**
      * Constructor of class {@code controller}.<br>
      * <b>Post-Condition:</b> Creates and initializes the game
@@ -80,18 +85,107 @@ public class controller {
      * @class controller
      */
     public void getMoves(){
-        //Have if-statements according to the type of square the pawn is on and then if it doesn't matter calculate the possible moves for each pawn of the player
-        //Then show a dialog message that tells him what pawns he can move or if none then tells him to press the fold button
-        //After getting the specific pawn then call makeMove to do that and there check if the square you land on is a slideStart if so move along the slide
-        //Handle making moves and moving inside the safety zone squares and to the home squares
+        //I should have the two squares from which you enter the safetyZones be known to the squares in order to know
+        //on the MovePawn method if you have to calculate moving in the safetyZone
+        //Also in there you should somehow know if you have reached the end or not
 
-        //Test for the Dialog Box
-        Object[] options = { "Pawn1", "Pawn2" };
-        int selectedValue = JOptionPane.showOptionDialog(null, "Choose The Pawn you want to apply this move on", "Choice Window",
-                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,
-                null, options, options[0]);
-        if (selectedValue == 0) System.out.println("Pawn1");
-        else if (selectedValue == 1) System.out.println("Pawn2");
+        if (isHasPlayedCard()) return;
+        boolean flag1 = false;               //Boolean value used if no move can be made for the first pawn
+        boolean flag2 = false;              //Boolean value used if no move can be made for the second pawn
+        //If the card is of NumberCard type
+        if (getCurrentCard() instanceof NumberCard){
+            //Calculate if move is possible on the pawns
+            int value = ((NumberCard) getCurrentCard()).getValue();
+            Square pawnSquare1 = getPlayer().getPawn(0).getCurrSquare();
+            Square pawnSquare2 = getPlayer().getPawn(1).getCurrSquare();
+
+            if (getPlayer().getPawn(0).getStatus()){
+                //Calculate a move according to the card
+            }
+            else
+                flag1 = CheckStart(false);
+
+            if (getPlayer().getPawn(1).getStatus()){
+                //Calculate a move according to the card
+            }
+            else
+                flag2 = CheckStart(false);
+        }
+
+        //If the card is not of NumberCard type
+        boolean op1 = false;
+        boolean op2 = false;
+        if (getCurrentCard() instanceof SorryCard){
+            Player player = getPlayer();
+            if (getPlayers()[0] == player){
+                Player opposition = getPlayers()[1];
+                if (opposition.getPawn(0).getStatus()){
+                    Square square = opposition.getPawn(0).getCurrSquare();
+                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                            square instanceof StartSquare)){
+                        op1 = true;
+                    }
+                } else if (opposition.getPawn(1).getStatus()) {
+                    Square square = opposition.getPawn(1).getCurrSquare();
+                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                            square instanceof StartSquare)){
+                        op2 = true;
+                    }
+                }
+            } else {
+                Player opposition = getPlayers()[0];
+                if (opposition.getPawn(0).getStatus()){
+                    Square square = opposition.getPawn(0).getCurrSquare();
+                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                            square instanceof StartSquare)){
+                        op1 = true;
+                    }
+                } else if (opposition.getPawn(1).getStatus()) {
+                    Square square = opposition.getPawn(1).getCurrSquare();
+                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                            square instanceof StartSquare)){
+                        op2 = true;
+                    }
+                }
+            }
+            if (op1 || op2){
+                if (!getPlayer().getPawn(0).getStatus()){
+                    flag1 = true;
+                }
+                else if (!getPlayer().getPawn(1).getStatus()){
+                    flag2 = true;
+                }
+                else
+                    setHasPlayerFold(true);
+            }
+            else
+                setHasPlayerFold(true);
+        }
+
+        if (flag1 && flag2){
+            Object[] choice = { "Pawn1" , "Pawn2" };
+            int selection = JOptionPane.showOptionDialog(null, "Choose Pawn",
+                    "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                    null ,choice, choice[0]);
+            makeMove(getPlayer().getPawn(selection));
+        }
+        else if (flag1) {
+             JOptionPane.showMessageDialog(null, "You can only move Pawn1",
+                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            makeMove(getPlayer().getPawn(0));
+            //Maybe I have to add something here to give the opposition's available pawns for the taking
+        }
+        else if (flag2) {
+            JOptionPane.showMessageDialog(null, "You can only move Pawn2",
+                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            makeMove(getPlayer().getPawn(1));
+            //Maybe I have to add something here to give the opposition's available pawns for the taking
+        }
+        else {
+            JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
+                    "you have to press the FOLD button!");
+            setHasPlayerFold(true);
+        }
 
         //Still have to add functionality to the getMoves function and makeMove function
         //=================================================
@@ -100,17 +194,33 @@ public class controller {
         updateWindow();
     }
 
+    private boolean CheckStart(boolean flag2) {
+        if (getCurrentCard() instanceof NumberOneCard || getCurrentCard() instanceof NumberTwoCard){
+            if (getBoard().getStart(getPlayer()).hasPawn()){
+                Pawn tempPawn = getBoard().getStart(getPlayer()).getPawn();
+                EndSlideSquare start;
+                if (getPlayer().getColor() == RED)
+                    start = (EndSlideSquare) getBoard().getSquares()[0][4];
+                else
+                    start = (EndSlideSquare) getBoard().getSquares()[15][11];
+
+                if (!start.hasPawn()){
+                    flag2 = true;
+                }
+            }
+        }
+        return flag2;
+    }
+
     /**
      * Observer method of {@code controller} Class.<br>
      * <b>Pre-Condition:</b> Must run {@code getMoves} method in order to get all the available moves.<br>
      * <b>Post-Condition:</b> Returns a boolean value that corresponds if the player can
      * fold or not.
      */
-    public boolean hasPlayerFold(){
-        //Make it so you can't press fold unless you have no moves, or you have a card that can make you do that if there is such
-        return isHasPlayedCard();
-        //Maybe some more cases here
-    }
+    public boolean hasPlayerFold(){return hasPlayerFold;}
+
+    public void setHasPlayerFold(boolean hasPlayerFold) {this.hasPlayerFold = hasPlayerFold;}
 
     public void updateWindow(){
         gameGUI.updateWindow();
@@ -130,8 +240,9 @@ public class controller {
      * <b>Post-Condition:</b> Changes the GUI along with the position of the Pawn(s) of the
      * Player Playing according to the card drawn using {@code setCard} method.
      * @class controller
+     * @param pawn the pawn that was selected
      */
-    public void makeMove(){
+    public void makeMove(Pawn pawn){
         //Handle making the move on the designated pawn the player chose
         //Always check at the end if the game has finished and if so then call gameEnd()
     }
@@ -185,6 +296,7 @@ public class controller {
 
     public void updateCard(){
         if (!isCardTaken()){
+            setHasPlayerFold(false);
             setCard();
             gameGUI.updateCard(currCard);
             setCardTaken(true);
