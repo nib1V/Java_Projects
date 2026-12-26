@@ -26,5 +26,5 @@ public class SorryCard implements Card{
      * @param b the board in which the pawn is moved in
      */
     @Override
-    public void movePawn(Pawn p, Board b) {}
+    public boolean movePawn(Pawn p, Board b) {return false;}
 }

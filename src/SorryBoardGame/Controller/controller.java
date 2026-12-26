@@ -23,6 +23,7 @@ public class controller {
     private boolean hasPlayedCard = false;
     private boolean hasGameFinished = false;
     private boolean hasPlayerFold = false;
+
     /**
      * Constructor of class {@code controller}.<br>
      * <b>Post-Condition:</b> Creates and initializes the game
@@ -92,6 +93,10 @@ public class controller {
         if (isHasPlayedCard()) return;
         boolean flag1 = false;               //Boolean value used if no move can be made for the first pawn
         boolean flag2 = false;              //Boolean value used if no move can be made for the second pawn
+
+        //Maybe I make it, so I just call the movePawn method from here and the if statement goes to the specific card
+        //Then if the return is true then the move can and was made otherwise it wasn't made and you can press fold
+
         //If the card is of NumberCard type
         if (getCurrentCard() instanceof NumberCard){
             //Calculate if move is possible on the pawns
@@ -103,16 +108,16 @@ public class controller {
                 //Calculate a move according to the card
             }
             else
-                flag1 = CheckStart(false);
+                flag1 = CheckStart(false);      //If the Card is a NumberOne or Two Card on start
 
             if (getPlayer().getPawn(1).getStatus()){
                 //Calculate a move according to the card
             }
             else
-                flag2 = CheckStart(false);
+                flag2 = CheckStart(false);      //If the Card is a NumberOne or Two Card on start
         }
 
-        //If the card is not of NumberCard type
+        //If the card is a SorryCard
         boolean op1 = false;
         boolean op2 = false;
         if (getCurrentCard() instanceof SorryCard){
@@ -167,6 +172,11 @@ public class controller {
             int selection = JOptionPane.showOptionDialog(null, "Choose Pawn",
                     "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
                     null ,choice, choice[0]);
+            if (selection == -1) {
+                JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                        , JOptionPane.ERROR_MESSAGE);
+                System.exit(-1);
+            }
             makeMove(getPlayer().getPawn(selection));
         }
         else if (flag1) {
@@ -245,6 +255,12 @@ public class controller {
     public void makeMove(Pawn pawn){
         //Handle making the move on the designated pawn the player chose
         //Always check at the end if the game has finished and if so then call gameEnd()
+        if (!(getCurrentCard() instanceof NumberTwoCard)) {
+            ChangeTurn();
+            setCardTaken(false);
+        }
+        else
+            setCardTaken(false);
     }
 
     /**

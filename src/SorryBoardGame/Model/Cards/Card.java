@@ -14,7 +14,7 @@ public interface Card {
      * @param p the pawn that the move will be applied to.
      * @param b the board that the pawn exists on.
      */
-    void movePawn(Pawn p, Board b);
+    boolean movePawn(Pawn p, Board b);
 
     /**
      * Accessor method of {@code Card} Class.<br>

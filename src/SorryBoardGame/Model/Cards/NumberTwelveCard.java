@@ -30,5 +30,5 @@ public class NumberTwelveCard extends NumberCard{
      * @param b the board in which the pawn is moved in
      */
     @Override
-    public void movePawn(Pawn p, Board b) {}
+    public boolean movePawn(Pawn p, Board b) {return false;}    //Temporary until I add implementation
 }
