@@ -57,7 +57,7 @@ public class NumberOneCard extends NumberCard{
 
                 StartSquare tempSquare = (StartSquare) tempPawn.getCurrSquare();
                 tempSquare.setHasPawn(false);
-                tempSquare.removePawn(tempPawn);
+//                tempSquare.removePawn(tempPawn);
                 tempPawn.setCurrSquare(start);
                 start.setPawn(p, b);
                 flag = true;

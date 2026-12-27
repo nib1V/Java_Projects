@@ -130,7 +130,8 @@ public class controller {
                             square instanceof StartSquare)){
                         op1 = true;
                     }
-                } else if (opposition.getPawn(1).getStatus()) {
+                }
+                if (opposition.getPawn(1).getStatus()) {
                     Square square = opposition.getPawn(1).getCurrSquare();
                     if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
                             square instanceof StartSquare)){
@@ -145,7 +146,8 @@ public class controller {
                             square instanceof StartSquare)){
                         op1 = true;
                     }
-                } else if (opposition.getPawn(1).getStatus()) {
+                }
+                if (opposition.getPawn(1).getStatus()) {
                     Square square = opposition.getPawn(1).getCurrSquare();
                     if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
                             square instanceof StartSquare)){
@@ -182,14 +184,14 @@ public class controller {
         else if (flag1) {
              JOptionPane.showMessageDialog(null, "You can only move Pawn1",
                     "Information Window", JOptionPane.INFORMATION_MESSAGE);
-            makeMove(getPlayer().getPawn(0));
-            //Maybe I have to add something here to give the opposition's available pawns for the taking
+             sorryCardChoice(op1, op2);
+             makeMove(getPlayer().getPawn(0));
         }
         else if (flag2) {
             JOptionPane.showMessageDialog(null, "You can only move Pawn2",
                     "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            sorryCardChoice(op1, op2);
             makeMove(getPlayer().getPawn(1));
-            //Maybe I have to add something here to give the opposition's available pawns for the taking
         }
         else {
             JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
@@ -204,6 +206,31 @@ public class controller {
         updateWindow();
     }
 
+    private void sorryCardChoice(boolean op1, boolean op2){
+        if (op1 && op2){
+            Object[] choice = { "Pawn1" , "Pawn2" };
+            int selection = JOptionPane.showOptionDialog(null, "Choose an Opposition Pawn",
+                    "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                    null ,choice, choice[0]);
+            if (selection == -1) {
+                JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                        , JOptionPane.ERROR_MESSAGE);
+                System.exit(-1);
+            }
+            ((SorryCard)currCard).setChoice(selection);
+        }
+        else if(op1){
+            JOptionPane.showMessageDialog(null, "You can only move to opposition's Pawn1",
+                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            ((SorryCard)currCard).setChoice(0);
+        }
+        else if(op2) {
+            JOptionPane.showMessageDialog(null, "You can only move to opposition's Pawn1",
+                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            ((SorryCard)currCard).setChoice(1);
+        }
+    }
+
     private boolean CheckStart(boolean flag2) {
         if (getCurrentCard() instanceof NumberOneCard || getCurrentCard() instanceof NumberTwoCard){
             if (getBoard().getStart(getPlayer()).hasPawn()){
@@ -213,10 +240,10 @@ public class controller {
                     start = (EndSlideSquare) getBoard().getSquares()[0][4];
                 else
                     start = (EndSlideSquare) getBoard().getSquares()[15][11];
-                flag2 = true;
-//                if (!start.hasPawn()){
-//                    flag2 = true;
-//                }
+
+                if (!start.hasPawn()){
+                    flag2 = true;
+                }
             }
         }
         return flag2;

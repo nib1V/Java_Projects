@@ -2,9 +2,17 @@ package SorryBoardGame.Model.Cards;
 
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
+import SorryBoardGame.Model.Player;
+import SorryBoardGame.Model.Square.HomeSquare;
+import SorryBoardGame.Model.Square.SafetyZoneSquare;
+import SorryBoardGame.Model.Square.Square;
+import SorryBoardGame.Model.Square.StartSquare;
+
+import static SorryBoardGame.Model.Resources.RED;
 
 public class SorryCard implements Card{
     private String card = "SorryBoardGame/Assets/cards/cardSorry.png";
+    private int choice;
 
     /**
      * Accessor method of {@code SorryCard} Class.<br>
@@ -13,6 +21,10 @@ public class SorryCard implements Card{
      */
     @Override
     public String getCard() {return card;}
+
+    public int getChoice() {return choice;}
+
+    public void setChoice(int choice) {this.choice = choice;}
 
     /**
      * Transformer method of {@code SorryCard} Class.<br>
@@ -26,5 +38,66 @@ public class SorryCard implements Card{
      * @param b the board in which the pawn is moved in
      */
     @Override
-    public boolean movePawn(Pawn p, Board b) {return false;}
+    public boolean movePawn(Pawn p, Board b) {
+        boolean flag = false;
+        boolean op1 = false;
+        boolean op2 = false;
+
+        Player player;
+        if (b.getPlayers()[0].getPawn(0) == p || b.getPlayers()[0].getPawn(1) == p) player = b.getPlayers()[0];
+        else player = b.getPlayers()[1];
+        Player opposition;
+
+        if (b.getPlayers()[0] == player) {
+            opposition = b.getPlayers()[1];
+            if (opposition.getPawn(0).getStatus()){
+                Square square = opposition.getPawn(0).getCurrSquare();
+                if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                        square instanceof StartSquare)){
+                    op1 = true;
+                }
+            } else if (opposition.getPawn(1).getStatus()) {
+                Square square = opposition.getPawn(1).getCurrSquare();
+                if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                        square instanceof StartSquare)){
+                    op2 = true;
+                }
+            }
+        } else {
+            opposition = b.getPlayers()[0];
+            if (opposition.getPawn(0).getStatus()){
+                Square square = opposition.getPawn(0).getCurrSquare();
+                if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                        square instanceof StartSquare)){
+                    op1 = true;
+                }
+            } else if (opposition.getPawn(1).getStatus()) {
+                Square square = opposition.getPawn(1).getCurrSquare();
+                if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                        square instanceof StartSquare)){
+                    op2 = true;
+                }
+            }
+        }
+        if (op1 || op2){
+            if (!p.getStatus()){
+                Pawn opPawn = opposition.getPawn(getChoice());
+                StartSquare start;
+                Square newSquare = opPawn.getCurrSquare();
+
+                if (player.getColor() == RED)
+                    start = b.getYellowStart();
+                else
+                    start = b.getRedStart();
+
+                start.setPawn(opPawn, b);
+                opPawn.setCurrSquare(start);
+                opPawn.setStatus(false);
+                p.setCurrSquare(newSquare);
+                newSquare.setPawn(p, b);
+                flag = true;
+            }
+        }
+        return flag;
+    }
 }
