@@ -7,6 +7,8 @@ public class Pawn {
     private int color;
     private Square currSquare;
     private final String name;
+    private int position = 0;       //The start square
+    private int safetyPosition;     //The square to enter the safety zone
 
     /**
      * Constructor of {@code Pawn} Class.<br>
@@ -16,12 +18,49 @@ public class Pawn {
      * @param start
      * @class Pawn
      */
-    public Pawn(int color, Square start, String name){
+    public Pawn(int color, Square start, String name, int safetyPosition){
+        this.safetyPosition = safetyPosition;
         this.color = color;
         this.currSquare = start;
         this.name = name;
         this.isActive = false;
     }
+
+    public int getPosition() {return position;}
+
+    public void setExactPosition(int position){this.position = position;}
+
+    public boolean setPosition(int offset) {
+        boolean flag = false;               //If the move is possible
+        int oldPosition = position;
+        for(int i = 1; i <= offset; i++){
+            if (position + 1 == 61){
+                position = 1;
+                flag = true;
+            }
+            if (position + 1 < 61){
+                if (position == getSafetyPosition()){
+                    position = 61;
+                }
+                else {
+                    position++;
+                }
+                flag = true;
+            }
+            else if(position + 1 <= 66){
+                position++;
+                flag = true;
+            }
+            else
+                flag = false;
+        }
+        if (!flag){
+            position = oldPosition;
+        }
+        return flag;
+    }
+
+    public int getSafetyPosition(){return safetyPosition;}
 
     /**
      * Transformer Method of {@code Pawn} Class.<br>

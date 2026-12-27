@@ -1,5 +1,7 @@
 package SorryBoardGame.Model;
 
+import static SorryBoardGame.Model.Resources.RED;
+
 public class Player{
     private String name;
     private Pawn[] pawns = new Pawn[2];
@@ -16,8 +18,14 @@ public class Player{
      * @class Player
      */
     public Player(String name, int color, Board board) {
-        pawns[0] = new Pawn(color, board.getStart(this), "Pawn1");
-        pawns[1] = new Pawn(color, board.getStart(this), "Pawn2");
+        if (color == RED){
+            pawns[0] = new Pawn(color, board.getStart(this), "Pawn1", 3);
+            pawns[1] = new Pawn(color, board.getStart(this), "Pawn2", 3);
+        }
+        else{
+            pawns[0] = new Pawn(color, board.getStart(this), "Pawn1", 32);
+            pawns[1] = new Pawn(color, board.getStart(this), "Pawn2", 32);
+        }
         this.name = name;
         this.color = color;
     }

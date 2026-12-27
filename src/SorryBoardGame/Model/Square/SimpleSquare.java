@@ -5,15 +5,19 @@ import SorryBoardGame.Model.Pawn;
 
 public class SimpleSquare extends Square{
     private Pawn pawn;
+    private final int position;
     /**
      * Constructor of {@code SimpleSqurare} Class.<br>
      * <b>Post-Condition:</b> Creates a Default white Square.
      * @class SimpleSquare
      */
-    public SimpleSquare(Pawn pawn){
+    public SimpleSquare(Pawn pawn, int position){
         super();
         this.pawn = pawn;
+        this.position = position;
     }
+
+    public int getPosition() {return position;}
 
     /**
      * Transformer of {@code SimpleSquare} Class.<br>

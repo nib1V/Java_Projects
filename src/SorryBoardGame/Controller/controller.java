@@ -194,9 +194,16 @@ public class controller {
             makeMove(getPlayer().getPawn(1));
         }
         else {
-            JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
-                    "you have to press the FOLD button!");
-            setHasPlayerFold(true);
+            if (getCurrentCard() instanceof NumberTwoCard) {
+                JOptionPane.showMessageDialog(null, "You have no legal moves so you must draw again\n");
+                setHasPlayerFold(false);
+                setCardTaken(false);
+            }
+            else{
+                JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
+                        "you have to press the FOLD button!");
+                setHasPlayerFold(true);
+            }
         }
 
         //Still have to add functionality to the getMoves function and makeMove function

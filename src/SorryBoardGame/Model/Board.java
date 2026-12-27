@@ -34,11 +34,11 @@ public class Board {
         yellowStart.initializePawns(p1);
         redStart.initializePawns(p2);
         //Initializing the safety zones of the two players
-        yellowHomeSquare = new HomeSquare(YELLOW);
-        redHomeSquare = new HomeSquare(RED);
+        yellowHomeSquare = new HomeSquare(YELLOW, 66);
+        redHomeSquare = new HomeSquare(RED, 66);
         for (int i = 0; i < 5; i++) {
-            yellowSafetyZoneSquares[i] = new SafetyZoneSquare(YELLOW);
-            redSafetyZoneSquares[i] = new SafetyZoneSquare(RED);
+            yellowSafetyZoneSquares[i] = new SafetyZoneSquare(YELLOW, 61 + i);
+            redSafetyZoneSquares[i] = new SafetyZoneSquare(RED, 61 + i);
         }
 
         InitializeSliders();
@@ -53,54 +53,69 @@ public class Board {
         //Initializing the border of the board with all simple squares
         for (int i = 0; i < BOARD_WIDTH; i++) {
             for (int j = 0; j < BOARD_HEIGHT; j++) {
-                squares[i][j] = new SimpleSquare(null);
+                if(j == 0){
+                    if (i == 0)
+                        squares[i][j] = new SimpleSquare(null, 1);
+                    else
+                        squares[i][j] = new SimpleSquare(null, 60 - i + 1);
+                }
+                else if (i == 0)
+                    squares[i][j] = new SimpleSquare(null, j + 1);
+                else if (i == 15){
+                    squares[i][j] = new SimpleSquare(null, 46 - j);
+                }
+                else if(j == 15){
+                    squares[i][j] = new SimpleSquare(null, 16 + i);
+                }
+                else
+                    squares[i][j] = new SimpleSquare(null, -1);
             }
         }
 
         //Adding the Slider Squares that are needed
-        squares[0][1] = new StartSlideSquare(RED);
-        squares[0][2] = new InternalSlideSquare(RED);
-        squares[0][3] = new InternalSlideSquare(RED);
-        squares[0][4] = new EndSlideSquare(RED);
+        squares[0][1] = new StartSlideSquare(RED, 2);
+        squares[0][2] = new InternalSlideSquare(RED, 3);
+        squares[0][3] = new InternalSlideSquare(RED, 4);
+        squares[0][4] = new EndSlideSquare(RED, 5);
 
-        squares[0][9] = new StartSlideSquare(RED);
-        squares[0][10] = new InternalSlideSquare(RED);
-        squares[0][11] = new InternalSlideSquare(RED);
-        squares[0][12] = new InternalSlideSquare(RED);
-        squares[0][13] = new EndSlideSquare(RED);
+        squares[0][9] = new StartSlideSquare(RED, 10);
+        squares[0][10] = new InternalSlideSquare(RED, 11);
+        squares[0][11] = new InternalSlideSquare(RED, 12);
+        squares[0][12] = new InternalSlideSquare(RED, 13);
+        squares[0][13] = new EndSlideSquare(RED, 14);
 
-        squares[2][0] = new EndSlideSquare(GREEN);
-        squares[3][0] = new InternalSlideSquare(GREEN);
-        squares[4][0] = new InternalSlideSquare(GREEN);
-        squares[5][0] = new InternalSlideSquare(GREEN);
-        squares[6][0] = new StartSlideSquare(GREEN);
+        squares[2][0] = new EndSlideSquare(GREEN, 59);
+        squares[3][0] = new InternalSlideSquare(GREEN, 58);
+        squares[4][0] = new InternalSlideSquare(GREEN,57);
+        squares[5][0] = new InternalSlideSquare(GREEN, 56);
+        squares[6][0] = new StartSlideSquare(GREEN, 55);
 
-        squares[11][0] = new EndSlideSquare(GREEN);
-        squares[12][0] = new InternalSlideSquare(GREEN);
-        squares[13][0] = new InternalSlideSquare(GREEN);
-        squares[14][0] = new StartSlideSquare(GREEN);
+        squares[11][0] = new EndSlideSquare(GREEN, 50);
+        squares[12][0] = new InternalSlideSquare(GREEN, 49);
+        squares[13][0] = new InternalSlideSquare(GREEN, 48);
+        squares[14][0] = new StartSlideSquare(GREEN, 47);
 
-        squares[15][2] = new EndSlideSquare(YELLOW);
-        squares[15][3] = new InternalSlideSquare(YELLOW);
-        squares[15][4] = new InternalSlideSquare(YELLOW);
-        squares[15][5] = new InternalSlideSquare(YELLOW);
-        squares[15][6] = new StartSlideSquare(YELLOW);
+        squares[15][2] = new EndSlideSquare(YELLOW, 44);
+        squares[15][3] = new InternalSlideSquare(YELLOW, 43);
+        squares[15][4] = new InternalSlideSquare(YELLOW, 42);
+        squares[15][5] = new InternalSlideSquare(YELLOW, 41);
+        squares[15][6] = new StartSlideSquare(YELLOW, 40);
 
-        squares[15][11] = new EndSlideSquare(YELLOW);
-        squares[15][12] = new InternalSlideSquare(YELLOW);
-        squares[15][13] = new InternalSlideSquare(YELLOW);
-        squares[15][14] = new StartSlideSquare(YELLOW);
+        squares[15][11] = new EndSlideSquare(YELLOW, 35);
+        squares[15][12] = new InternalSlideSquare(YELLOW, 34);
+        squares[15][13] = new InternalSlideSquare(YELLOW, 33);
+        squares[15][14] = new StartSlideSquare(YELLOW, 32);
 
-        squares[1][15] = new StartSlideSquare(BLUE);
-        squares[2][15] = new InternalSlideSquare(BLUE);
-        squares[3][15] = new InternalSlideSquare(BLUE);
-        squares[4][15] = new EndSlideSquare(BLUE);
+        squares[1][15] = new StartSlideSquare(BLUE, 17);
+        squares[2][15] = new InternalSlideSquare(BLUE, 18);
+        squares[3][15] = new InternalSlideSquare(BLUE, 19);
+        squares[4][15] = new EndSlideSquare(BLUE, 20);
 
-        squares[9][15] = new StartSlideSquare(BLUE);
-        squares[10][15] = new InternalSlideSquare(BLUE);
-        squares[11][15] = new InternalSlideSquare(BLUE);
-        squares[12][15] = new InternalSlideSquare(BLUE);
-        squares[13][15] = new EndSlideSquare(BLUE);
+        squares[9][15] = new StartSlideSquare(BLUE, 25);
+        squares[10][15] = new InternalSlideSquare(BLUE, 26);
+        squares[11][15] = new InternalSlideSquare(BLUE, 27);
+        squares[12][15] = new InternalSlideSquare(BLUE, 28);
+        squares[13][15] = new EndSlideSquare(BLUE, 29);
     }
 
     /**

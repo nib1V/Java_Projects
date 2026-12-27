@@ -6,7 +6,7 @@ import SorryBoardGame.Model.Pawn;
 public class HomeSquare extends Square{
     private Pawn[] pawns = new Pawn[2];
     private int capacity = 2;
-
+    private final int position;
     /**
      *  Constructor of {@code HomeSquare} Class.<br>
      *  <b>Pre-Condition:</b> The given color must be either red or yellow.<br>
@@ -14,10 +14,13 @@ public class HomeSquare extends Square{
      * @class HomeSquare
      * @param Color the color of the HomeSquare
      */
-    public HomeSquare(int Color){
+    public HomeSquare(int Color, int position){
         super();
         setColor(Color);
+        this.position = position;
     }
+
+    public int getPosition() {return position;}
 
     /**
      * Transformer method of {@code HomeSquare} Class.<br>

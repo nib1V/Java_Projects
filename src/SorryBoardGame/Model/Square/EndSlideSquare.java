@@ -5,7 +5,7 @@ import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
 
 public class EndSlideSquare extends SlideSquare{
-
+    private final int position;
     /**
      * Constructor of {@code EndSlideSquare} Class.<br>
      * <b>Pre-Condition:</b> The correct color is given from {@code Resources} Class.<br>
@@ -13,9 +13,12 @@ public class EndSlideSquare extends SlideSquare{
      * @class EndSlideSquare
      * @param Color the Color of the Slide Square
      */
-    public EndSlideSquare(int Color){
+    public EndSlideSquare(int Color, int position){
         super(Color);
+        this.position = position;
     }
+
+    public int getPosition() {return position;}
 
     /**
      * Accessor method of {@code EndSlideSquare} Class.<br>
