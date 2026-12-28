@@ -2,6 +2,9 @@ package SorryBoardGame.Model.Square;
 
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
+import SorryBoardGame.Model.Player;
+
+import static SorryBoardGame.Model.Resources.RED;
 
 public class InternalSlideSquare extends SlideSquare{
     /**
@@ -30,5 +33,25 @@ public class InternalSlideSquare extends SlideSquare{
      * @param pawn the pawn to be placed in the InternalSlideSquare
      */
     @Override
-    public void setPawn(Pawn pawn, Board board) {}
+    public void setPawn(Pawn pawn, Board board) {
+        if (hasPawn()){
+            Player player;
+            if (board.getPlayers()[0].getPawn(0) == pawn ||
+                    board.getPlayers()[0].getPawn(1) == pawn) player = board.getPlayers()[0];
+            else player = board.getPlayers()[1];
+
+            Pawn p = getPawn();
+            Square start;
+            if (player.getColor() == RED)
+                start = board.getRedStart();
+            else
+                start = board.getYellowStart();
+            p.setCurrSquare(start);
+            p.setExactPosition(0);
+            p.setStatus(false);
+            start.setPawn(p, board);
+        }
+        super.setPawn(pawn, board);
+        setHasPawn(true);
+    }
 }

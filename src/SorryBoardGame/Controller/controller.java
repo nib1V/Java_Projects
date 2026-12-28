@@ -93,7 +93,6 @@ public class controller {
 
         //If the card is of NumberCard type
         if (getCurrentCard() instanceof NumberCard){
-            int value = ((NumberCard) getCurrentCard()).getValue();
 
             if (getPlayer().getPawn(0).getStatus()){
                 flag1 = CheckCards(false, 0);
@@ -160,29 +159,42 @@ public class controller {
                 setHasPlayerFold(true);
         }
 
-        if (flag1 && flag2){
-            Object[] choice = { "Pawn1" , "Pawn2" };
-            int selection = JOptionPane.showOptionDialog(null, "Choose Pawn",
-                    "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
-                    null ,choice, choice[0]);
-            if (selection == -1) {
-                JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
-                        , JOptionPane.ERROR_MESSAGE);
-                System.exit(-1);
+        int selection1 = DrawAgainChoice();
+        if (selection1 == 1) {
+            JOptionPane.showMessageDialog(null, "You can now draw again\n");
+            setHasPlayerFold(false);
+            setCardTaken(false);
+        }
+        else if (flag1 && flag2){
+            if (selection1 == 0 || selection1 == 2){       //Maybe bug here from selection == -1
+                Object[] choice = { "Pawn1" , "Pawn2" };
+                int selection = JOptionPane.showOptionDialog(null, "Choose Pawn",
+                        "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                        null ,choice, choice[0]);
+                if (selection == -1) {
+                    JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                            , JOptionPane.ERROR_MESSAGE);
+                    System.exit(-1);
+                }
+                makeMove(getPlayer().getPawn(selection));
             }
-            makeMove(getPlayer().getPawn(selection));
         }
         else if (flag1) {
-             JOptionPane.showMessageDialog(null, "You can only move Pawn1",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
-             sorryCardChoice(op1, op2);
-             makeMove(getPlayer().getPawn(0));
+            if (selection1 == 0 || selection1 == 2){
+                JOptionPane.showMessageDialog(null, "You can only move Pawn1",
+                        "Information Window", JOptionPane.INFORMATION_MESSAGE);
+                sorryCardChoice(op1, op2);
+                makeMove(getPlayer().getPawn(0));
+            }
+
         }
         else if (flag2) {
-            JOptionPane.showMessageDialog(null, "You can only move Pawn2",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
-            sorryCardChoice(op1, op2);
-            makeMove(getPlayer().getPawn(1));
+            if (selection1 == 0 || selection1 == 2){
+                JOptionPane.showMessageDialog(null, "You can only move Pawn1",
+                        "Information Window", JOptionPane.INFORMATION_MESSAGE);
+                sorryCardChoice(op1, op2);
+                makeMove(getPlayer().getPawn(1));
+            }
         }
         else {
             if (getCurrentCard() instanceof NumberTwoCard) {
@@ -202,6 +214,24 @@ public class controller {
         gameGUI.disposeCard();
         setHasPlayedCard(true);
         updateWindow();
+
+        //Check if the game has ended and call gameEnd() if so
+    }
+
+    private int DrawAgainChoice() {
+        int selection1 = 2;
+        if (getCurrentCard() instanceof NumberEightCard || getCurrentCard() instanceof NumberTwelveCard){
+            Object[] choice1 = { "Move Pawn" , "Draw Again" };
+            selection1 = JOptionPane.showOptionDialog(null, "Choose What you want to do:",
+                    "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                    null ,choice1, choice1[0]);
+            if (selection1 == -1) {
+                JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                        , JOptionPane.ERROR_MESSAGE);
+                System.exit(-1);
+            }
+        }
+        return selection1;
     }
 
     private boolean CheckCards(boolean flag1, int i) {
@@ -232,8 +262,11 @@ public class controller {
         else if (getCurrentCard() instanceof NumberSevenCard) {
 
         }
-        else if (getCurrentCard() instanceof NumberEightCard) {
-
+        else if (getCurrentCard() instanceof NumberEightCard) {             //Sometimes moves to start
+            int oldPosition = getPlayer().getPawn(i).getPosition();
+            flag1 = getPlayer().getPawn(i).setPosition(8);
+            if (flag1)
+                getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         else if (getCurrentCard() instanceof NumberTenCard) {
 
@@ -241,8 +274,11 @@ public class controller {
         else if (getCurrentCard() instanceof NumberElevenCard) {
 
         }
-        else if (getCurrentCard() instanceof NumberTwelveCard) {
-
+        else if (getCurrentCard() instanceof NumberTwelveCard) {            //Check this (no move is done)
+            int oldPosition = getPlayer().getPawn(i).getPosition();
+            flag1 = getPlayer().getPawn(i).setPosition(12);
+            if (flag1)
+                getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         return flag1;
     }

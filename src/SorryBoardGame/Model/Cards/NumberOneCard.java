@@ -90,9 +90,9 @@ public class NumberOneCard extends NumberCard{
                 for (int j = 0; j < 16; j++) {
                     if (b.getSquares()[i][j].getPosition() == p.getPosition()){
                         b.getSquares()[i][j].setPawn(p, b);
-                        //b.getSquares()[i][j].setHasPawn(true);      //Should be done by the square
                         p.setCurrSquare(b.getSquares()[i][j]);
                         safe = false;
+                        break;
                     }
                 }
             }
@@ -101,14 +101,12 @@ public class NumberOneCard extends NumberCard{
                     if (player.getColor() == RED){
                         if (b.getRedSafetyZoneSquares()[i].getPosition() == p.getPosition()){
                             b.getRedSafetyZoneSquares()[i].setPawn(p, b);
-                            //b.getSquares()[i][j].setHasPawn(true);      //Should be done by the square
                             p.setCurrSquare(b.getRedSafetyZoneSquares()[i]);
                         }
                     }
                     else{
                         if (b.getYellowSafetyZoneSquares()[i].getPosition() == p.getPosition()){
                             b.getYellowSafetyZoneSquares()[i].setPawn(p, b);
-                            //b.getSquares()[i][j].setHasPawn(true);      //Should be done by the square
                             p.setCurrSquare(b.getYellowSafetyZoneSquares()[i]);
                         }
                     }

@@ -24,5 +24,7 @@ public class SafetyZoneSquare extends Square{
      * @param pawn the pawn that is going to be in the square.
      */
     @Override
-    public void setPawn(Pawn pawn, Board board) {}
+    public void setPawn(Pawn pawn, Board board) {
+
+    }
 }

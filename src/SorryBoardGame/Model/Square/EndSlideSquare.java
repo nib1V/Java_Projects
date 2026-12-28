@@ -4,6 +4,8 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
 
+import static SorryBoardGame.Model.Resources.RED;
+
 public class EndSlideSquare extends SlideSquare{
     /**
      * Constructor of {@code EndSlideSquare} Class.<br>
@@ -39,8 +41,14 @@ public class EndSlideSquare extends SlideSquare{
             else player = board.getPlayers()[1];
 
             Pawn p = getPawn();
-            Square start = board.getStart(player);
+            Square start;
+            if (player.getColor() == RED)
+                start = board.getRedStart();
+            else
+                start = board.getYellowStart();
             p.setCurrSquare(start);
+            p.setExactPosition(0);
+            p.setStatus(false);
             start.setPawn(p, board);
         }
         super.setPawn(pawn, board);
