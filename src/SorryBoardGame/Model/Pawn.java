@@ -33,27 +33,48 @@ public class Pawn {
     public boolean setPosition(int offset) {
         boolean flag = false;               //If the move is possible
         int oldPosition = position;
-        for(int i = 1; i <= offset; i++){
-            if (position + 1 == 61){
-                position = 1;
-                flag = true;
-            }
-            if (position + 1 < 61){
-                if (position == getSafetyPosition()){
-                    position = 61;
+        if (offset > 0){
+            for(int i = 0; i < offset; i++){
+                if (position + 1 == 61){
+                    position = 1;
+                    flag = true;
                 }
-                else {
+                if (position + 1 < 61){
+                    if (position == getSafetyPosition()){
+                        position = 61;
+                    }
+                    else {
+                        position++;
+                    }
+                    flag = true;
+                }
+                else if(position + 1 <= 66){
                     position++;
+                    flag = true;
                 }
-                flag = true;
+                else
+                    flag = false;
             }
-            else if(position + 1 <= 66){
-                position++;
-                flag = true;
-            }
-            else
-                flag = false;
         }
+        else {                      //If the offset is negative
+            for(int i = offset; i != 0; i++){
+                if (position == 61){
+                    position = getSafetyPosition();
+                }
+                else if (position - 1 == 0){
+                    position = 60;
+                    flag = true;
+                }
+                else if (position - 1 > 0){
+                    position--;
+                    flag = true;
+                }
+                else
+                    flag = false;
+                //Check if anything else is needed here
+            }
+        }
+
         if (!flag){
             position = oldPosition;
         }

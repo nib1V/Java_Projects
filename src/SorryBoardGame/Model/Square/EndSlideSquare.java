@@ -5,7 +5,6 @@ import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
 
 public class EndSlideSquare extends SlideSquare{
-    private final int position;
     /**
      * Constructor of {@code EndSlideSquare} Class.<br>
      * <b>Pre-Condition:</b> The correct color is given from {@code Resources} Class.<br>
@@ -14,11 +13,8 @@ public class EndSlideSquare extends SlideSquare{
      * @param Color the Color of the Slide Square
      */
     public EndSlideSquare(int Color, int position){
-        super(Color);
-        this.position = position;
+        super(Color, position);
     }
-
-    public int getPosition() {return position;}
 
     /**
      * Accessor method of {@code EndSlideSquare} Class.<br>
@@ -46,14 +42,9 @@ public class EndSlideSquare extends SlideSquare{
             Square start = board.getStart(player);
             p.setCurrSquare(start);
             start.setPawn(p, board);
-            super.setPawn(pawn, board);
-            setHasPawn(true);
-            pawn.setStatus(true);
         }
-        else {
-            super.setPawn(pawn, board);
-            setHasPawn(true);
-            pawn.setStatus(true);
-        }
+        super.setPawn(pawn, board);
+        setHasPawn(true);
+        pawn.setStatus(true);
     }
 }

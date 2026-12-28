@@ -2,6 +2,8 @@ package SorryBoardGame.Model.Cards;
 
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
+import SorryBoardGame.Model.Player;
+import SorryBoardGame.Model.Square.Square;
 
 public class NumberFourCard extends NumberCard{
     private String card = "SorryBoardGame/Assets/cards/card4.png";
@@ -30,5 +32,18 @@ public class NumberFourCard extends NumberCard{
      * @param b the board in which the pawn is moved in
      */
     @Override
-    public boolean movePawn(Pawn p, Board b) {return false;}
+    public boolean movePawn(Pawn p, Board b) {
+        boolean flag = false;
+
+        Player player;
+        if (b.getPlayers()[0].getPawn(0) == p || b.getPlayers()[0].getPawn(1) == p) player = b.getPlayers()[0];
+        else player = b.getPlayers()[1];
+
+        if (p.getStatus()){
+            Square oldSquare = p.getCurrSquare();
+            flag = p.setPosition(-4);
+            NumberOneCard.CheckMove(p, b, flag, player, oldSquare);
+        }
+        return flag;
+    }
 }

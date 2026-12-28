@@ -4,7 +4,6 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
 public class InternalSlideSquare extends SlideSquare{
-    private final int position;
     /**
      * Constructor of {@code InternalSlideSquare} Class.<br>
      * <b>Pre-Condition:</b> The correct color is given from {@code Resources} Class.<br>
@@ -13,11 +12,8 @@ public class InternalSlideSquare extends SlideSquare{
      * @param Color the Color of the Slide Square
      */
     public InternalSlideSquare(int Color, int position){
-        super(Color);
-        this.position = position;
+        super(Color, position);
     }
-
-    public int getPosition() {return position;}
 
     /**
      * Accessor method of {@code InternalSlideSquare} Class.<br>

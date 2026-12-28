@@ -4,7 +4,6 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
 public class SafetyZoneSquare extends Square{
-    private final int position;
     /**
      * Constructor of {@code SafetyZoneSquare} Class.<br>
      * <b>Pre-Condition:</b> The given Color is correct: either Yellow or Red.<br>
@@ -13,12 +12,9 @@ public class SafetyZoneSquare extends Square{
      * @param Color the Color of the SafetyZoneSquare
      */
     public SafetyZoneSquare(int Color, int position){
-        super();
+        super(position);
         setColor(Color);
-        this.position = position;
     }
-
-    public int getPosition() {return position;}
 
     /**
      * Transformer of {@code SafetyZoneSquare} Class.<br>

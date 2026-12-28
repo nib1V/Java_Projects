@@ -2,22 +2,19 @@ package SorryBoardGame.Model.Square;
 
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
+import SorryBoardGame.Model.Player;
 
 public class SimpleSquare extends Square{
     private Pawn pawn;
-    private final int position;
     /**
      * Constructor of {@code SimpleSqurare} Class.<br>
      * <b>Post-Condition:</b> Creates a Default white Square.
      * @class SimpleSquare
      */
     public SimpleSquare(Pawn pawn, int position){
-        super();
+        super(position);
         this.pawn = pawn;
-        this.position = position;
     }
-
-    public int getPosition() {return position;}
 
     /**
      * Transformer of {@code SimpleSquare} Class.<br>
@@ -29,6 +26,19 @@ public class SimpleSquare extends Square{
      */
     @Override
     public void setPawn(Pawn pawn, Board board) {
-        this.pawn = pawn;    //More here
+        if (hasPawn()){
+            Player player;
+            if (board.getPlayers()[0].getPawn(0) == pawn ||
+                    board.getPlayers()[0].getPawn(1) == pawn) player = board.getPlayers()[0];
+            else player = board.getPlayers()[1];
+
+            Pawn p = getPawn();
+            Square start = board.getStart(player);
+            p.setCurrSquare(start);
+            start.setPawn(p, board);
+        }
+        super.setPawn(pawn, board);
+        setHasPawn(true);
+        pawn.setStatus(true);
     }
 }

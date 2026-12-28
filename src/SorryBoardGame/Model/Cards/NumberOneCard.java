@@ -4,6 +4,7 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
 import SorryBoardGame.Model.Square.EndSlideSquare;
+import SorryBoardGame.Model.Square.Square;
 import SorryBoardGame.Model.Square.StartSquare;
 
 import static SorryBoardGame.Model.Resources.RED;
@@ -44,25 +45,85 @@ public class NumberOneCard extends NumberCard{
         else player = b.getPlayers()[1];
 
         if (p.getStatus()){
-            //Calculate a move according to the card
+            Square oldSquare = p.getCurrSquare();
+            flag = p.setPosition(1);
+            CheckMove(p, b, flag, player, oldSquare);
         }
         else {
-            if (b.getStart(player).hasPawn()){
-                Pawn tempPawn = b.getStart(player).getPawn();
-                EndSlideSquare start;
-                if (player.getColor() == RED)
-                    start = (EndSlideSquare) b.getSquares()[0][4];
-                else
-                    start = (EndSlideSquare) b.getSquares()[15][11];
-
-                StartSquare tempSquare = (StartSquare) tempPawn.getCurrSquare();
-                tempSquare.setHasPawn(false);
-//                tempSquare.removePawn(tempPawn);
-                tempPawn.setCurrSquare(start);
-                start.setPawn(p, b);
-                flag = true;
-            }
+            flag = MoveFromStart(p, b, false, player);
         }
         return flag;
+    }
+
+    static boolean MoveFromStart(Pawn p, Board b, boolean flag, Player player) {
+        if (b.getStart(player).hasPawn()){
+            EndSlideSquare start;
+            if (player.getColor() == RED)
+                start = (EndSlideSquare) b.getSquares()[0][4];
+            else
+                start = (EndSlideSquare) b.getSquares()[15][11];
+
+            //Why am I even getting a tempPawn here when I already know which pawn I am going to move
+            //Pawn tempPawn = b.getStart(player).getPawn();       //Here you have to fix getting and removing pawns from the start
+            StartSquare tempSquare = (StartSquare) p.getCurrSquare();
+            tempSquare.setHasPawn(false);         //Doesn't really do anything always
+//                tempSquare.removePawn(tempPawn);
+            p.setCurrSquare(start);
+            start.setPawn(p, b);
+            if (player.getColor() == RED)
+                p.setExactPosition(5);
+            else
+                p.setExactPosition(35);
+
+            p.setStatus(true);
+            flag = true;
+        }
+        return flag;
+    }
+
+    static void CheckMove(Pawn p, Board b, boolean flag, Player player, Square oldSquare) {
+        if (flag){
+            oldSquare.setHasPawn(false);
+            //oldSquare.setPawn(null, b);       Maybe giving null to the old square
+            boolean safe = true;
+            for (int i = 0; i < 16; i++) {
+                for (int j = 0; j < 16; j++) {
+                    if (b.getSquares()[i][j].getPosition() == p.getPosition()){
+                        b.getSquares()[i][j].setPawn(p, b);
+                        //b.getSquares()[i][j].setHasPawn(true);      //Should be done by the square
+                        p.setCurrSquare(b.getSquares()[i][j]);
+                        safe = false;
+                    }
+                }
+            }
+            if (safe){                              //Checking in the safeZone if position not found in normal squares
+                for (int i = 0; i < 5; i++) {
+                    if (player.getColor() == RED){
+                        if (b.getRedSafetyZoneSquares()[i].getPosition() == p.getPosition()){
+                            b.getRedSafetyZoneSquares()[i].setPawn(p, b);
+                            //b.getSquares()[i][j].setHasPawn(true);      //Should be done by the square
+                            p.setCurrSquare(b.getRedSafetyZoneSquares()[i]);
+                        }
+                    }
+                    else{
+                        if (b.getYellowSafetyZoneSquares()[i].getPosition() == p.getPosition()){
+                            b.getYellowSafetyZoneSquares()[i].setPawn(p, b);
+                            //b.getSquares()[i][j].setHasPawn(true);      //Should be done by the square
+                            p.setCurrSquare(b.getYellowSafetyZoneSquares()[i]);
+                        }
+                    }
+                }
+                if (p.getPosition() == 66){         //Checking in Home Square
+                    if (player.getColor() == RED){
+                        b.getRedHomeSquare().setPawn(p, b);
+                        p.setCurrSquare(b.getRedHomeSquare());
+                    }
+                    else {
+                        b.getYellowHomeSquare().setPawn(p, b);
+                        p.setCurrSquare(b.getYellowHomeSquare());
+                    }
+                }
+            }
+        }
     }
 }

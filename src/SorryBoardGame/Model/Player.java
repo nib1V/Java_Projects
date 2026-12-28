@@ -23,8 +23,8 @@ public class Player{
             pawns[1] = new Pawn(color, board.getStart(this), "Pawn2", 3);
         }
         else{
-            pawns[0] = new Pawn(color, board.getStart(this), "Pawn1", 32);
-            pawns[1] = new Pawn(color, board.getStart(this), "Pawn2", 32);
+            pawns[0] = new Pawn(color, board.getStart(this), "Pawn1", 33);
+            pawns[1] = new Pawn(color, board.getStart(this), "Pawn2", 33);
         }
         this.name = name;
         this.color = color;

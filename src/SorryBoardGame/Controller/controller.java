@@ -86,32 +86,23 @@ public class controller {
      * @class controller
      */
     public void getMoves(){
-        //I should have the two squares from which you enter the safetyZones be known to the squares in order to know
-        //on the MovePawn method if you have to calculate moving in the safetyZone
-        //Also in there you should somehow know if you have reached the end or not
 
         if (isHasPlayedCard()) return;
         boolean flag1 = false;               //Boolean value used if no move can be made for the first pawn
         boolean flag2 = false;              //Boolean value used if no move can be made for the second pawn
 
-        //Maybe I make it, so I just call the movePawn method from here and the if statement goes to the specific card
-        //Then if the return is true then the move can and was made otherwise it wasn't made and you can press fold
-
         //If the card is of NumberCard type
         if (getCurrentCard() instanceof NumberCard){
-            //Calculate if move is possible on the pawns
             int value = ((NumberCard) getCurrentCard()).getValue();
-            Square pawnSquare1 = getPlayer().getPawn(0).getCurrSquare();
-            Square pawnSquare2 = getPlayer().getPawn(1).getCurrSquare();
 
             if (getPlayer().getPawn(0).getStatus()){
-                //Calculate a move according to the card
+                flag1 = CheckCards(false);
             }
             else
                 flag1 = CheckStart(false);      //If the Card is a NumberOne or Two Card on start
 
             if (getPlayer().getPawn(1).getStatus()){
-                //Calculate a move according to the card
+                flag2 = CheckCards(false);
             }
             else
                 flag2 = CheckStart(false);      //If the Card is a NumberOne or Two Card on start
@@ -211,6 +202,49 @@ public class controller {
         gameGUI.disposeCard();
         setHasPlayedCard(true);
         updateWindow();
+    }
+
+    private boolean CheckCards(boolean flag1) {
+        if (getCurrentCard() instanceof NumberOneCard){
+            int oldPosition = getPlayer().getPawn(0).getPosition();
+            flag1 = getPlayer().getPawn(0).setPosition(1);
+            if (flag1)
+                getPlayer().getPawn(0).setExactPosition(oldPosition);
+        }
+        else if (getCurrentCard() instanceof NumberTwoCard) {
+            int oldPosition = getPlayer().getPawn(0).getPosition();
+            flag1 = getPlayer().getPawn(0).setPosition(2);
+            if (flag1)
+                getPlayer().getPawn(0).setExactPosition(oldPosition);
+        }
+        else if (getCurrentCard() instanceof NumberThreeCard) {
+
+        }
+        else if (getCurrentCard() instanceof NumberFourCard) {
+            int oldPosition = getPlayer().getPawn(0).getPosition();
+            flag1 = getPlayer().getPawn(0).setPosition(-4);
+            if (flag1)
+                getPlayer().getPawn(0).setExactPosition(oldPosition);
+        }
+        else if (getCurrentCard() instanceof NumberFiveCard) {
+
+        }
+        else if (getCurrentCard() instanceof NumberSevenCard) {
+
+        }
+        else if (getCurrentCard() instanceof NumberEightCard) {
+
+        }
+        else if (getCurrentCard() instanceof NumberTenCard) {
+
+        }
+        else if (getCurrentCard() instanceof NumberElevenCard) {
+
+        }
+        else if (getCurrentCard() instanceof NumberTwelveCard) {
+
+        }
+        return flag1;
     }
 
     private void sorryCardChoice(boolean op1, boolean op2){

@@ -4,6 +4,7 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
 import SorryBoardGame.Model.Square.EndSlideSquare;
+import SorryBoardGame.Model.Square.Square;
 import SorryBoardGame.Model.Square.StartSquare;
 
 import static SorryBoardGame.Model.Resources.RED;
@@ -44,24 +45,12 @@ public class NumberTwoCard extends NumberCard{
         else player = b.getPlayers()[1];
 
         if (p.getStatus()){
-            //Calculate a move according to the card
+            Square oldSquare = p.getCurrSquare();
+            flag = p.setPosition(2);
+            NumberOneCard.CheckMove(p, b, flag, player, oldSquare);
         }
         else {
-            if (b.getStart(player).hasPawn()){
-                Pawn tempPawn = b.getStart(player).getPawn();
-                EndSlideSquare start;
-                if (player.getColor() == RED)
-                    start = (EndSlideSquare) b.getSquares()[0][4];
-                else
-                    start = (EndSlideSquare) b.getSquares()[15][11];
-
-                StartSquare tempSquare = (StartSquare) tempPawn.getCurrSquare();
-                tempSquare.setHasPawn(false);
-//                tempSquare.removePawn(tempPawn);
-                tempPawn.setCurrSquare(start);
-                start.setPawn(p, b);
-                flag = true;
-            }
+            flag = NumberOneCard.MoveFromStart(p, b, false, player);
         }
         return flag;
     }

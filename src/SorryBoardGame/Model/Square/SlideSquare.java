@@ -11,8 +11,8 @@ public abstract class SlideSquare extends Square{
      * @class SlideSquare
      * @param Color the color of the SlideSquare
      */
-    public SlideSquare(int Color){
-        super();
+    public SlideSquare(int Color, int position){
+        super(position);
         setColor(Color);
     }
 

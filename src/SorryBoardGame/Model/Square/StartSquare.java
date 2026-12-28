@@ -7,7 +7,6 @@ import SorryBoardGame.Model.Player;
 public class StartSquare extends Square{
     private final Pawn[] pawns = new Pawn[2];
     private int capacity = 0;
-    private int position = 0;
 
     /**
      * Constructor of {@code StartSquare} Class.<br>
@@ -18,7 +17,7 @@ public class StartSquare extends Square{
      * @param Color the color of the HomeSquare
      */
     public StartSquare(int Color, Player player){
-        super();
+        super(0);
         setColor(Color);
         if (player != null){
             pawns[0] = player.getPawn(0);
@@ -32,8 +31,6 @@ public class StartSquare extends Square{
         pawns[1] = player.getPawn(1);
         setHasPawn(true);
     }
-
-    public int getPosition() {return position;}
 
     /**
      * Transformer method of {@code StartSquare} Class.<br>

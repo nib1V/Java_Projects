@@ -8,17 +8,21 @@ public abstract class Square {
     private boolean hasPawn;
     private int color;
     private Pawn pawn;
+    private final int position;
 
     /**
      * Constructor of {@code Square} Class.<br>
      * <b>Post-Condition:</b> Initializes a default square.
      * @class Square
      */
-    public Square(){
+    public Square(int position){
+        this.position = position;
         this.color = WHITE;
         hasPawn = false;
         pawn = null;
     }
+
+    public int getPosition() {return position;}
 
     /**
      * Abstract Transformer method of {@code Square} Class.<br>
