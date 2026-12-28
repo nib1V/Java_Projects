@@ -3,10 +3,10 @@ package SorryBoardGame.Model.Square;
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
+import java.util.Stack;
 
 public class StartSquare extends Square{
-    private final Pawn[] pawns = new Pawn[2];
-    private int capacity = 0;
+    private final Stack<Pawn> pawnStack = new Stack<>();
 
     /**
      * Constructor of {@code StartSquare} Class.<br>
@@ -16,19 +16,14 @@ public class StartSquare extends Square{
      * @class StartSquare
      * @param Color the color of the HomeSquare
      */
-    public StartSquare(int Color, Player player){
+    public StartSquare(int Color){
         super(0);
         setColor(Color);
-        if (player != null){
-            pawns[0] = player.getPawn(0);
-            pawns[1] = player.getPawn(1);
-        }
-        setHasPawn(false);
     }
 
     public void initializePawns(Player player){
-        pawns[0] = player.getPawn(0);
-        pawns[1] = player.getPawn(1);
+        pawnStack.push(player.getPawn(0));
+        pawnStack.push(player.getPawn(1));
         setHasPawn(true);
     }
 
@@ -39,16 +34,23 @@ public class StartSquare extends Square{
      * if there are two pawns in there.
      * @class StartSquare
      */
-    public void removePawn(Pawn p){     //FIX THIS!!
-        if (capacity == 2) return;
-        if (p == pawns[0]){
-            pawns[0] = null;
-            capacity++;
+    public void removePawn(Pawn pawn){     //FIX THIS!!
+        if (!pawnStack.isEmpty()){
+            if (pawnStack.size() == 2){
+                if (pawnStack.get(0) == pawn){
+                    Pawn p = pawnStack.pop();
+                    pawnStack.pop();
+                    pawnStack.push(p);
+                }
+                else{
+                    pawnStack.pop();
+                }
+            }
+            else{
+                pawnStack.pop();
+            }
         }
-        else{
-            pawns[1] = null;
-            capacity++;
-        }
+        setHasPawn(false);
     }
 
     /**
@@ -60,7 +62,7 @@ public class StartSquare extends Square{
      */
     @Override
     public void setHasPawn(boolean val){
-        super.setHasPawn(pawns[0] != null || pawns[1] != null);
+        super.setHasPawn(!pawnStack.isEmpty());
     }
 
     /**
@@ -72,13 +74,10 @@ public class StartSquare extends Square{
      */
     @Override
     public Pawn getPawn() {     //FIX THIS!!
-        if(pawns[0] != null)
-            return pawns[0];
-        else
-            return pawns[1];
+        return pawnStack.peek();
     }
 
-    public Pawn[] getPawns() {return pawns;}
+    public Stack<Pawn> getPawns() {return pawnStack;}
 
     /**
      * Transformer method of {@code StartSquare} Class.<br>
@@ -89,25 +88,21 @@ public class StartSquare extends Square{
      */
     @Override
     public void setPawn(Pawn pawn, Board board) {   //FIX THIS!!
-        if(pawns[0] == null){
-            pawns[0] = pawn;
-        }
-        else if (pawns[1] == null){
-            pawns[1] = pawn;
-        }
-        capacity--;
+        if (pawnStack.size() != 2)
+            pawnStack.push(pawn);
+        setHasPawn(true);
     }
 
     public boolean hasPawn2(){
-        return pawns[1] != null;
+        return pawnStack.size() == 2;
     }
 
     public boolean hasPawn1(){
-        return pawns[0] != null;
+        return !pawnStack.isEmpty();
     }
 
     public boolean hasPawns(){
-        return pawns[0] != null || pawns[1] != null;
+        return hasPawn1() || hasPawn2();
     }
 
     @Override

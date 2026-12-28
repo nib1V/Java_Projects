@@ -19,12 +19,12 @@ public class Player{
      */
     public Player(String name, int color, Board board) {
         if (color == RED){
-            pawns[0] = new Pawn(color, board.getStart(this), "Pawn1", 3);
-            pawns[1] = new Pawn(color, board.getStart(this), "Pawn2", 3);
+            pawns[0] = new Pawn(color, board.getRedStart(), "Pawn1", 3);
+            pawns[1] = new Pawn(color, board.getRedStart(), "Pawn2", 3);
         }
         else{
-            pawns[0] = new Pawn(color, board.getStart(this), "Pawn1", 33);
-            pawns[1] = new Pawn(color, board.getStart(this), "Pawn2", 33);
+            pawns[0] = new Pawn(color, board.getYellowStart(), "Pawn1", 33);
+            pawns[1] = new Pawn(color, board.getYellowStart(), "Pawn2", 33);
         }
         this.name = name;
         this.color = color;

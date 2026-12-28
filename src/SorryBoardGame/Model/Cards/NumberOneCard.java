@@ -38,7 +38,7 @@ public class NumberOneCard extends NumberCard{
      */
     @Override
     public boolean movePawn(Pawn p, Board b) {
-        boolean flag = false;
+        boolean flag;
 
         Player player;
         if (b.getPlayers()[0].getPawn(0) == p || b.getPlayers()[0].getPawn(1) == p) player = b.getPlayers()[0];
@@ -63,11 +63,11 @@ public class NumberOneCard extends NumberCard{
             else
                 start = (EndSlideSquare) b.getSquares()[15][11];
 
-            //Why am I even getting a tempPawn here when I already know which pawn I am going to move
-            //Pawn tempPawn = b.getStart(player).getPawn();       //Here you have to fix getting and removing pawns from the start
             StartSquare tempSquare = (StartSquare) p.getCurrSquare();
             tempSquare.setHasPawn(false);         //Doesn't really do anything always
-//                tempSquare.removePawn(tempPawn);
+            if (p == player.getPawn(0) || p == player.getPawn(1))
+                tempSquare.removePawn(p);
+
             p.setCurrSquare(start);
             start.setPawn(p, b);
             if (player.getColor() == RED)

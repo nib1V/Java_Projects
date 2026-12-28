@@ -38,7 +38,7 @@ public class NumberTwoCard extends NumberCard{
      */
     @Override
     public boolean movePawn(Pawn p, Board b) {
-        boolean flag = false;
+        boolean flag;
 
         Player player;
         if (b.getPlayers()[0].getPawn(0) == p || b.getPlayers()[0].getPawn(1) == p) player = b.getPlayers()[0];

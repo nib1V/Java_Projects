@@ -23,8 +23,8 @@ public class Board {
      * @class Board
      */
     public Board(String name1, String name2){
-        yellowStart = new StartSquare(YELLOW, null);
-        redStart = new StartSquare(RED, null);
+        yellowStart = new StartSquare(YELLOW);
+        redStart = new StartSquare(RED);
         //Initializing Starting Squares for the two players
         Player p1 = new Player(name1, YELLOW, this);
         Player p2 = new Player(name2, RED, this);

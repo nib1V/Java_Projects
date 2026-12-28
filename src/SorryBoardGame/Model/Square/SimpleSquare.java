@@ -35,6 +35,8 @@ public class SimpleSquare extends Square{
             Pawn p = getPawn();
             Square start = board.getStart(player);
             p.setCurrSquare(start);
+            p.setExactPosition(0);
+            p.setStatus(false);
             start.setPawn(p, board);
         }
         super.setPawn(pawn, board);

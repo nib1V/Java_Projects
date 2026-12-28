@@ -3,9 +3,10 @@ package SorryBoardGame.Model.Square;
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 
+import java.util.Stack;
+
 public class HomeSquare extends Square{
-    private Pawn[] pawns = new Pawn[2];
-    private int capacity = 2;
+    private final Stack<Pawn> pawnStack = new Stack<>();
     /**
      *  Constructor of {@code HomeSquare} Class.<br>
      *  <b>Pre-Condition:</b> The given color must be either red or yellow.<br>
@@ -27,7 +28,7 @@ public class HomeSquare extends Square{
      */
     @Override
     public void setHasPawn(boolean val){
-        super.setHasPawn(capacity < 2);
+        super.setHasPawn(!pawnStack.isEmpty());
     }
 
     /**
@@ -38,9 +39,12 @@ public class HomeSquare extends Square{
      * @class HomeSquare
      */
     @Override
-    public Pawn getPawn(){return pawns[capacity - 1];}
+    public Pawn getPawn(){
+        Pawn p = pawnStack.pop();
+        pawnStack.push(p);
+        return p;}
 
-    public Pawn[] getPawns() {return pawns;}
+    public Stack<Pawn> getPawns() {return pawnStack;}
 
     /**
      * Transformer method of {@code HomeSquare} Class.<br>
@@ -50,18 +54,21 @@ public class HomeSquare extends Square{
      * @param pawn the pawn to be placed in the HomeSquare
      */
     @Override
-    public void setPawn(Pawn pawn, Board board) {this.pawns[--capacity] = pawn;}
+    public void setPawn(Pawn pawn, Board board) {
+        if (pawnStack.size() != 2)
+            pawnStack.push(pawn);
+    }
 
     public boolean hasPawn2(){
-        return pawns[1] != null;
+        return pawnStack.size() == 2;
     }
 
     public boolean hasPawn1(){
-        return pawns[0] != null;
+        return !pawnStack.isEmpty();
     }
 
     public boolean hasPawns(){
-        return pawns[0] != null || pawns[1] != null;
+        return hasPawn1() || hasPawn2();
     }
 
     @Override

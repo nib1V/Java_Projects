@@ -191,21 +191,21 @@ public class PlayBoard extends JLayeredPane{
 
         if(startSquares[0].getSquare().hasPawn()){  //Checking in the Yellow StartSquare
             if(startSquares[0].getSquare().hasPawn1()){
-                if (startSquares[0].getSquare().getPawns()[0] == pawns[0].getPawn()){
+                if (startSquares[0].getSquare().getPawns().get(0) == pawns[0].getPawn()){
                     pawns[0].setBounds(459, 640, 40, 40);
                     add(pawns[0], JLayeredPane.MODAL_LAYER);
                 }
-                if (startSquares[0].getSquare().getPawns()[0] == pawns[1].getPawn()){
+                if (startSquares[0].getSquare().getPawns().get(0) == pawns[1].getPawn()){
                     pawns[1].setBounds(459, 640, 40, 40);
                     add(pawns[1], JLayeredPane.MODAL_LAYER);
                 }
             }
             if(startSquares[0].getSquare().hasPawn2()){
-                if (startSquares[0].getSquare().getPawns()[1] == pawns[0].getPawn()){
+                if (startSquares[0].getSquare().getPawns().get(1) == pawns[0].getPawn()){
                     pawns[0].setBounds(503, 640, 40, 40);
                     add(pawns[0], JLayeredPane.MODAL_LAYER);
                 }
-                if (startSquares[0].getSquare().getPawns()[1] == pawns[1].getPawn()){
+                if (startSquares[0].getSquare().getPawns().get(1) == pawns[1].getPawn()){
                     pawns[1].setBounds(503, 640, 40, 40);
                     add(pawns[1], JLayeredPane.MODAL_LAYER);
                 }
@@ -217,21 +217,21 @@ public class PlayBoard extends JLayeredPane{
 
         if(startSquares[1].getSquare().hasPawn()){          //Checking in the Red StartSquare
             if(startSquares[1].getSquare().hasPawn1()){
-                if (startSquares[1].getSquare().getPawns()[0] == pawns[2].getPawn()){
+                if (startSquares[1].getSquare().getPawns().get(0) == pawns[2].getPawn()){
                     pawns[2].setBounds(156, 69, 40, 40);
                     add(pawns[2], JLayeredPane.MODAL_LAYER);
                 }
-                if (startSquares[1].getSquare().getPawns()[0] == pawns[3].getPawn()){
+                if (startSquares[1].getSquare().getPawns().get(0) == pawns[3].getPawn()){
                     pawns[3].setBounds(156, 69, 40, 40);
                     add(pawns[3], JLayeredPane.MODAL_LAYER);
                 }
             }
             if(startSquares[1].getSquare().hasPawn2()){
-                if (startSquares[1].getSquare().getPawns()[1] == pawns[2].getPawn()){
+                if (startSquares[1].getSquare().getPawns().get(1) == pawns[2].getPawn()){
                     pawns[2].setBounds(200, 69, 40, 40);
                     add(pawns[2], JLayeredPane.MODAL_LAYER);
                 }
-                if (startSquares[1].getSquare().getPawns()[1] == pawns[3].getPawn()){
+                if (startSquares[1].getSquare().getPawns().get(1) == pawns[3].getPawn()){
                     pawns[3].setBounds(200, 69, 40, 40);
                     add(pawns[3], JLayeredPane.MODAL_LAYER);
                 }
@@ -250,21 +250,21 @@ public class PlayBoard extends JLayeredPane{
 
         if(homeSquares[0].getSquare().hasPawn()){
             if(homeSquares[0].getSquare().hasPawn1()) {
-                if (homeSquares[0].getSquare().getPawns()[0] == pawns[0].getPawn()) {
+                if (homeSquares[0].getSquare().getPawns().get(0) == pawns[0].getPawn()) {
                     pawns[0].setBounds(542, 395, 40, 40);
                     add(pawns[0], JLayeredPane.MODAL_LAYER);
                 }
-                if (homeSquares[0].getSquare().getPawns()[0] == pawns[1].getPawn()) {
+                if (homeSquares[0].getSquare().getPawns().get(0) == pawns[1].getPawn()) {
                     pawns[1].setBounds(542, 395, 40, 40);
                     add(pawns[1], JLayeredPane.MODAL_LAYER);
                 }
             }
             if (homeSquares[0].getSquare().hasPawn2()) {
-                if (homeSquares[0].getSquare().getPawns()[1] == pawns[0].getPawn()) {
+                if (homeSquares[0].getSquare().getPawns().get(1) == pawns[0].getPawn()) {
                     pawns[0].setBounds(587, 395, 40, 40);
                     add(pawns[0], JLayeredPane.MODAL_LAYER);
                 }
-                if (homeSquares[0].getSquare().getPawns()[1] == pawns[1].getPawn()) {
+                if (homeSquares[0].getSquare().getPawns().get(1) == pawns[1].getPawn()) {
                     pawns[1].setBounds(587, 395, 40, 40);
                     add(pawns[1], JLayeredPane.MODAL_LAYER);
                 }
@@ -275,21 +275,21 @@ public class PlayBoard extends JLayeredPane{
 
         if (homeSquares[1].getSquare().hasPawn()){
             if(homeSquares[1].getSquare().hasPawn1()) {
-                if (homeSquares[1].getSquare().getPawns()[0] == pawns[2].getPawn()) {
+                if (homeSquares[1].getSquare().getPawns().get(0) == pawns[2].getPawn()) {
                     pawns[2].setBounds(70, 320, 40, 40);
                     add(pawns[2], JLayeredPane.MODAL_LAYER);
                 }
-                if (homeSquares[1].getSquare().getPawns()[0] == pawns[3].getPawn()) {
+                if (homeSquares[1].getSquare().getPawns().get(0) == pawns[3].getPawn()) {
                     pawns[3].setBounds(70, 320, 40, 40);
                     add(pawns[3], JLayeredPane.MODAL_LAYER);
                 }
             }
             if (homeSquares[1].getSquare().hasPawn2()) {
-                if (homeSquares[1].getSquare().getPawns()[1] == pawns[2].getPawn()) {
+                if (homeSquares[1].getSquare().getPawns().get(1) == pawns[2].getPawn()) {
                     pawns[2].setBounds(115, 320, 40, 40);
                     add(pawns[2], JLayeredPane.MODAL_LAYER);
                 }
-                if (homeSquares[1].getSquare().getPawns()[1] == pawns[3].getPawn()) {
+                if (homeSquares[1].getSquare().getPawns().get(1) == pawns[3].getPawn()) {
                     pawns[3].setBounds(115, 320, 40, 40);
                     add(pawns[3], JLayeredPane.MODAL_LAYER);
                 }

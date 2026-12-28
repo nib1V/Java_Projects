@@ -96,13 +96,13 @@ public class controller {
             int value = ((NumberCard) getCurrentCard()).getValue();
 
             if (getPlayer().getPawn(0).getStatus()){
-                flag1 = CheckCards(false);
+                flag1 = CheckCards(false, 0);
             }
             else
                 flag1 = CheckStart(false);      //If the Card is a NumberOne or Two Card on start
 
             if (getPlayer().getPawn(1).getStatus()){
-                flag2 = CheckCards(false);
+                flag2 = CheckCards(false, 1);
             }
             else
                 flag2 = CheckStart(false);      //If the Card is a NumberOne or Two Card on start
@@ -204,27 +204,27 @@ public class controller {
         updateWindow();
     }
 
-    private boolean CheckCards(boolean flag1) {
+    private boolean CheckCards(boolean flag1, int i) {
         if (getCurrentCard() instanceof NumberOneCard){
-            int oldPosition = getPlayer().getPawn(0).getPosition();
-            flag1 = getPlayer().getPawn(0).setPosition(1);
+            int oldPosition = getPlayer().getPawn(i).getPosition();
+            flag1 = getPlayer().getPawn(i).setPosition(1);
             if (flag1)
-                getPlayer().getPawn(0).setExactPosition(oldPosition);
+                getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         else if (getCurrentCard() instanceof NumberTwoCard) {
-            int oldPosition = getPlayer().getPawn(0).getPosition();
-            flag1 = getPlayer().getPawn(0).setPosition(2);
+            int oldPosition = getPlayer().getPawn(i).getPosition();
+            flag1 = getPlayer().getPawn(i).setPosition(2);
             if (flag1)
-                getPlayer().getPawn(0).setExactPosition(oldPosition);
+                getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         else if (getCurrentCard() instanceof NumberThreeCard) {
 
         }
         else if (getCurrentCard() instanceof NumberFourCard) {
-            int oldPosition = getPlayer().getPawn(0).getPosition();
-            flag1 = getPlayer().getPawn(0).setPosition(-4);
+            int oldPosition = getPlayer().getPawn(i).getPosition();
+            flag1 = getPlayer().getPawn(i).setPosition(-4);
             if (flag1)
-                getPlayer().getPawn(0).setExactPosition(oldPosition);
+                getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         else if (getCurrentCard() instanceof NumberFiveCard) {
 
