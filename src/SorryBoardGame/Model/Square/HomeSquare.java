@@ -42,7 +42,8 @@ public class HomeSquare extends Square{
     public Pawn getPawn(){
         Pawn p = pawnStack.pop();
         pawnStack.push(p);
-        return p;}
+        return p;
+    }
 
     public Stack<Pawn> getPawns() {return pawnStack;}
 
@@ -57,6 +58,7 @@ public class HomeSquare extends Square{
     public void setPawn(Pawn pawn, Board board) {
         if (pawnStack.size() != 2)
             pawnStack.push(pawn);
+        setHasPawn(true);
     }
 
     public boolean hasPawn2(){

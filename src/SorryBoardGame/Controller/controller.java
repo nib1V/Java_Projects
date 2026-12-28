@@ -262,7 +262,7 @@ public class controller {
         else if (getCurrentCard() instanceof NumberSevenCard) {
 
         }
-        else if (getCurrentCard() instanceof NumberEightCard) {             //Sometimes moves to start
+        else if (getCurrentCard() instanceof NumberEightCard) {
             int oldPosition = getPlayer().getPawn(i).getPosition();
             flag1 = getPlayer().getPawn(i).setPosition(8);
             if (flag1)
@@ -274,7 +274,7 @@ public class controller {
         else if (getCurrentCard() instanceof NumberElevenCard) {
 
         }
-        else if (getCurrentCard() instanceof NumberTwelveCard) {            //Check this (no move is done)
+        else if (getCurrentCard() instanceof NumberTwelveCard) {
             int oldPosition = getPlayer().getPawn(i).getPosition();
             flag1 = getPlayer().getPawn(i).setPosition(12);
             if (flag1)
@@ -308,7 +308,7 @@ public class controller {
         }
     }
 
-    private boolean CheckStart(boolean flag2) {
+    private boolean CheckStart(boolean flag) {
         if (getCurrentCard() instanceof NumberOneCard || getCurrentCard() instanceof NumberTwoCard){
             if (getBoard().getStart(getPlayer()).hasPawn()){
                 Pawn tempPawn = getBoard().getStart(getPlayer()).getPawn();
@@ -319,11 +319,11 @@ public class controller {
                     start = (EndSlideSquare) getBoard().getSquares()[15][11];
 
                 if (!start.hasPawn()){
-                    flag2 = true;
+                    flag = true;
                 }
             }
         }
-        return flag2;
+        return flag;
     }
 
     /**

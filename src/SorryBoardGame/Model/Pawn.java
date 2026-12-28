@@ -74,10 +74,11 @@ public class Pawn {
                 //Check if anything else is needed here
             }
         }
-
         if (!flag){
             position = oldPosition;
         }
+        if (position == 66)         //If you have reached the end then the pawn must no longer be accessible
+            setStatus(false);
         return flag;
     }
 

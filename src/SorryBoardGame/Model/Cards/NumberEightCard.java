@@ -44,10 +44,8 @@ public class NumberEightCard extends NumberCard{
             Square oldSquare = p.getCurrSquare();
             flag = p.setPosition(8);
             NumberOneCard.CheckMove(p, b, flag, player, oldSquare);
+            return flag;
         }
-        else {
-            flag = NumberOneCard.MoveFromStart(p, b, false, player);
-        }
-        return flag;
+        return false;
     }
 }
