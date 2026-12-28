@@ -84,6 +84,7 @@ public class StartSlideSquare extends SlideSquare{
                     }
                 }
             }
+
             if (!s.hasPawn() || s.getPawn().getColor() != pawn.getColor()){
                 s.setPawn(pawn, board);
                 pawn.setCurrSquare(s);

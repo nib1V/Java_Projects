@@ -5,7 +5,6 @@ import static SorryBoardGame.Model.Resources.RED;
 public class Player{
     private String name;
     private Pawn[] pawns = new Pawn[2];
-    private boolean myTurn;
     private int color;
 
     /**
@@ -79,22 +78,4 @@ public class Player{
      * @class Player
      */
     public Pawn[] getPawns() {return pawns;}
-
-    /**
-     * Observer method of {@code Player} class.<br>
-     * <b>Post-Condition:</b> Returns {@code true} or {@code false} if it is the
-     * player's turn.
-     * @class Player
-     */
-    public boolean getTurn(){return myTurn;}
-
-    /**
-     * Transformer method of {@code Player} Class.<br>
-     * <b>Pre-Condition:</b> The given boolean value must be correct so that
-     * both players of the game never have the same {@code myTurn} value.<br>
-     * <b>Post-Condition:</b> The value of {@code myTurn} is changed.
-     * @class Player
-     * @param value the updated turn value of the player
-     */
-    public void setTurn(boolean value){myTurn = value;}
 }

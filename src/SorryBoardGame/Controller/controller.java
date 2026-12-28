@@ -164,8 +164,23 @@ public class controller {
             JOptionPane.showMessageDialog(null, "You can now draw again\n");
             setHasPlayerFold(false);
             setCardTaken(false);
-        }
-        else if (flag1 && flag2){
+        } else if (getCurrentCard() instanceof NumberThreeCard || getCurrentCard() instanceof NumberFiveCard) {
+            if (flag1 && flag2){
+                getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
+                getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
+            } else if (flag1) {
+                getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
+            } else if (flag2) {
+                getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
+            }
+            else {
+                JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
+                        "you have to press the FOLD button!");
+                setHasPlayerFold(true);
+            }
+            ChangeTurn();
+            setCardTaken(false);
+        } else if (flag1 && flag2){
             if (selection1 == 0 || selection1 == 2){       //Maybe bug here from selection == -1
                 Object[] choice = { "Pawn1" , "Pawn2" };
                 int selection = JOptionPane.showOptionDialog(null, "Choose Pawn",
@@ -259,7 +274,10 @@ public class controller {
                 getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         else if (getCurrentCard() instanceof NumberThreeCard) {
-
+            int oldPosition = getPlayer().getPawn(i).getPosition();
+            flag1 = getPlayer().getPawn(i).setPosition(3, getBoard());
+            if (flag1)
+                getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         else if (getCurrentCard() instanceof NumberFourCard) {
             int oldPosition = getPlayer().getPawn(i).getPosition();
@@ -268,7 +286,10 @@ public class controller {
                 getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         else if (getCurrentCard() instanceof NumberFiveCard) {
-
+            int oldPosition = getPlayer().getPawn(i).getPosition();
+            flag1 = getPlayer().getPawn(i).setPosition(5, getBoard());
+            if (flag1)
+                getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         else if (getCurrentCard() instanceof NumberSevenCard) {
 

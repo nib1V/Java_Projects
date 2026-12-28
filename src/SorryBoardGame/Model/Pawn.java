@@ -10,7 +10,7 @@ public class Pawn {
     private Square currSquare;
     private final String name;
     private int position = 0;       //The start square
-    private int safetyPosition;     //The square to enter the safety zone
+    private final int safetyPosition;     //The square to enter the safety zone
 
     /**
      * Constructor of {@code Pawn} Class.<br>
