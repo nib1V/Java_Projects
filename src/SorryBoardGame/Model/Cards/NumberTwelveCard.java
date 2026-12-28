@@ -41,7 +41,7 @@ public class NumberTwelveCard extends NumberCard{
 
         if (p.getStatus()){
             Square oldSquare = p.getCurrSquare();
-            flag = p.setPosition(12);
+            flag = p.setPosition(12, b);
             NumberOneCard.CheckMove(p, b, flag, player, oldSquare);
             return flag;
         }

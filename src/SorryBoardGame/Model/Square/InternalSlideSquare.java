@@ -53,5 +53,6 @@ public class InternalSlideSquare extends SlideSquare{
         }
         super.setPawn(pawn, board);
         setHasPawn(true);
+        pawn.setStatus(true);   //Don't know if it's needed here
     }
 }

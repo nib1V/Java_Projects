@@ -25,6 +25,10 @@ public class SafetyZoneSquare extends Square{
      */
     @Override
     public void setPawn(Pawn pawn, Board board) {
-
+        if (!hasPawn()){
+            super.setPawn(pawn, board);
+            setHasPawn(true);
+            pawn.setStatus(true);   //Don't know if it's needed here
+        }
     }
 }

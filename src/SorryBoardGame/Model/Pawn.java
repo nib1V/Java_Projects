@@ -2,6 +2,8 @@ package SorryBoardGame.Model;
 
 import SorryBoardGame.Model.Square.Square;
 
+import static SorryBoardGame.Model.Resources.RED;
+
 public class Pawn {
     private boolean isActive;
     private int color;
@@ -30,7 +32,7 @@ public class Pawn {
 
     public void setExactPosition(int position){this.position = position;}
 
-    public boolean setPosition(int offset) {
+    public boolean setPosition(int offset, Board board) {
         boolean flag = false;               //If the move is possible
         int oldPosition = position;
         if (offset > 0){
@@ -76,9 +78,34 @@ public class Pawn {
         }
         if (!flag){
             position = oldPosition;
+            return false;
         }
+
         if (position == 66)         //If you have reached the end then the pawn must no longer be accessible
             setStatus(false);
+
+        //Checking collision with friendly pawn
+        boolean safe = true;
+        for (int i = 0; i < 16; i++) {
+            for (int j = 0; j < 16; j++) {
+                if (board.getSquares()[i][j].getPosition() == getPosition() && board.getSquares()[i][j].hasPawn()){
+                    if (board.getSquares()[i][j].getPawn().getColor() == getColor()) {
+                        flag = false;
+                        safe = false;
+                    }
+                    break;
+                }
+            }
+        }
+        if (safe)                              //Checking in the safeZone if position not found in normal squares
+            for (int i = 0; i < 5; i++)
+                if (getColor() == RED)
+                    if (board.getRedSafetyZoneSquares()[i].getPosition() == getPosition() && board.getRedSafetyZoneSquares()[i].hasPawn())
+                        flag = false;
+                else
+                    if (board.getYellowSafetyZoneSquares()[i].getPosition() == getPosition() && board.getYellowSafetyZoneSquares()[i].hasPawn())
+                        flag = false;
+
         return flag;
     }
 

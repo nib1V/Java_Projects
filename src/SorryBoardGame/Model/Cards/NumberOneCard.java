@@ -46,7 +46,7 @@ public class NumberOneCard extends NumberCard{
 
         if (p.getStatus()){
             Square oldSquare = p.getCurrSquare();
-            flag = p.setPosition(1);
+            flag = p.setPosition(1, b);
             CheckMove(p, b, flag, player, oldSquare);
         }
         else {

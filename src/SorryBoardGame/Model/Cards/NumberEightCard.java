@@ -42,7 +42,7 @@ public class NumberEightCard extends NumberCard{
 
         if (p.getStatus()){
             Square oldSquare = p.getCurrSquare();
-            flag = p.setPosition(8);
+            flag = p.setPosition(8, b);
             NumberOneCard.CheckMove(p, b, flag, player, oldSquare);
             return flag;
         }

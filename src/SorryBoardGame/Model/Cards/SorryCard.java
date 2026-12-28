@@ -95,6 +95,7 @@ public class SorryCard implements Card{
                 opPawn.setStatus(false);
                 p.setCurrSquare(newSquare);
                 newSquare.setPawn(p, b);
+                p.setStatus(true);
                 flag = true;
             }
         }

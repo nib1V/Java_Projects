@@ -46,7 +46,7 @@ public class NumberTwoCard extends NumberCard{
 
         if (p.getStatus()){
             Square oldSquare = p.getCurrSquare();
-            flag = p.setPosition(2);
+            flag = p.setPosition(2, b);
             NumberOneCard.CheckMove(p, b, flag, player, oldSquare);
         }
         else {

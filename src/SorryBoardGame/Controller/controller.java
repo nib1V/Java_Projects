@@ -209,13 +209,24 @@ public class controller {
             }
         }
 
-        //Still have to add functionality to the getMoves function and makeMove function
         //=================================================
         gameGUI.disposeCard();
         setHasPlayedCard(true);
         updateWindow();
 
         //Check if the game has ended and call gameEnd() if so
+        if (getPlayer().getColor() == RED){
+            if (getBoard().getRedHomeSquare().hasPawn2()){
+                setHasGameFinished(true);
+                gameEnd();
+            }
+        }
+        else {
+            if (getBoard().getYellowHomeSquare().hasPawn2()){
+                setHasGameFinished(true);
+                gameEnd();
+            }
+        }
     }
 
     private int DrawAgainChoice() {
@@ -237,13 +248,13 @@ public class controller {
     private boolean CheckCards(boolean flag1, int i) {
         if (getCurrentCard() instanceof NumberOneCard){
             int oldPosition = getPlayer().getPawn(i).getPosition();
-            flag1 = getPlayer().getPawn(i).setPosition(1);
+            flag1 = getPlayer().getPawn(i).setPosition(1, getBoard());
             if (flag1)
                 getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
         else if (getCurrentCard() instanceof NumberTwoCard) {
             int oldPosition = getPlayer().getPawn(i).getPosition();
-            flag1 = getPlayer().getPawn(i).setPosition(2);
+            flag1 = getPlayer().getPawn(i).setPosition(2, getBoard());
             if (flag1)
                 getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
@@ -252,7 +263,7 @@ public class controller {
         }
         else if (getCurrentCard() instanceof NumberFourCard) {
             int oldPosition = getPlayer().getPawn(i).getPosition();
-            flag1 = getPlayer().getPawn(i).setPosition(-4);
+            flag1 = getPlayer().getPawn(i).setPosition(-4, getBoard());
             if (flag1)
                 getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
@@ -264,7 +275,7 @@ public class controller {
         }
         else if (getCurrentCard() instanceof NumberEightCard) {
             int oldPosition = getPlayer().getPawn(i).getPosition();
-            flag1 = getPlayer().getPawn(i).setPosition(8);
+            flag1 = getPlayer().getPawn(i).setPosition(8, getBoard());
             if (flag1)
                 getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
@@ -276,7 +287,7 @@ public class controller {
         }
         else if (getCurrentCard() instanceof NumberTwelveCard) {
             int oldPosition = getPlayer().getPawn(i).getPosition();
-            flag1 = getPlayer().getPawn(i).setPosition(12);
+            flag1 = getPlayer().getPawn(i).setPosition(12, getBoard());
             if (flag1)
                 getPlayer().getPawn(i).setExactPosition(oldPosition);
         }
@@ -311,16 +322,16 @@ public class controller {
     private boolean CheckStart(boolean flag) {
         if (getCurrentCard() instanceof NumberOneCard || getCurrentCard() instanceof NumberTwoCard){
             if (getBoard().getStart(getPlayer()).hasPawn()){
-                Pawn tempPawn = getBoard().getStart(getPlayer()).getPawn();
                 EndSlideSquare start;
                 if (getPlayer().getColor() == RED)
                     start = (EndSlideSquare) getBoard().getSquares()[0][4];
                 else
                     start = (EndSlideSquare) getBoard().getSquares()[15][11];
 
-                if (!start.hasPawn()){
+                if (!start.hasPawn())
                     flag = true;
-                }
+                else if(start.getPawn().getColor() != getPlayer().getColor())
+                    flag = true;
             }
         }
         return flag;

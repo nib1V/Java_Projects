@@ -51,7 +51,7 @@ public class StartSlideSquare extends SlideSquare{
             }
             super.setPawn(pawn, board);
             setHasPawn(true);
-            pawn.setStatus(true);
+            pawn.setStatus(true);   //Don't know if it's needed here
         }
         else {
             Square s = this;
@@ -66,11 +66,13 @@ public class StartSlideSquare extends SlideSquare{
                     else
                         start = board.getYellowStart();
                     //Check so that you don't delete your own pawns
-                    p.setCurrSquare(start);
-                    p.setExactPosition(0);
-                    p.setStatus(false);
-                    start.setPawn(p, board);
-                    setHasPawn(false);
+                    if (p.getColor() != pawn.getColor()){
+                        p.setCurrSquare(start);
+                        p.setExactPosition(0);
+                        p.setStatus(false);
+                        start.setPawn(p, board);
+                        s.setHasPawn(false);
+                    }
                 }
                 pos++;
                 for (int i = 0; i < 16; i++) {
@@ -82,10 +84,13 @@ public class StartSlideSquare extends SlideSquare{
                     }
                 }
             }
-
-            s.setPawn(pawn, board);
-            pawn.setCurrSquare(s);
-            pawn.setExactPosition(pos);
+            if (!s.hasPawn() || s.getPawn().getColor() != pawn.getColor()){
+                s.setPawn(pawn, board);
+                pawn.setCurrSquare(s);
+                pawn.setExactPosition(pos);
+                pawn.setStatus(true);   //Don't know if it's needed here
+            }
+            //Maybe something is needed here
         }
     }
 }
