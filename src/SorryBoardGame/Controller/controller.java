@@ -8,6 +8,7 @@ import SorryBoardGame.Model.Player;
 import SorryBoardGame.Model.Square.*;
 import SorryBoardGame.View.GameWindow;
 import javax.swing.*;
+import java.util.ArrayList;
 
 import static SorryBoardGame.Model.Resources.RED;
 
@@ -23,6 +24,7 @@ public class controller {
     private boolean hasPlayedCard = false;
     private boolean hasGameFinished = false;
     private boolean hasPlayerFold = false;
+    private String winner;
 
     /**
      * Constructor of class {@code controller}.<br>
@@ -37,6 +39,10 @@ public class controller {
         players = myBoard.getPlayers();
         gameGUI = new GameWindow(this);
     }
+
+    public String getWinner() {return winner;}
+
+    public void setWinner(String winner) {this.winner = winner;}
 
     /**
      * Accessor method of {@code controller} Class.<br>
@@ -58,11 +64,8 @@ public class controller {
      * <b>Post-Condition:</b> Terminates the Program.
      * @class controller
      */
-    public void gameEnd(){
-        String s;
-        if (turn == 1) s = "Player1";
-        else s = "Player2";
-        JOptionPane.showMessageDialog(null, "Congratulations you won: " + s);
+    public void gameEnd(String name){
+        JOptionPane.showMessageDialog(null, "Congratulations you won: " + name);
         System.exit(0);
     }
 
@@ -86,16 +89,63 @@ public class controller {
      * @class controller
      */
     public void getMoves(){
-
+        if (hasGameFinished()) gameEnd(getWinner());
         if (isHasPlayedCard()) return;
         boolean flag1 = false;               //Boolean value used if no move can be made for the first pawn
         boolean flag2 = false;              //Boolean value used if no move can be made for the second pawn
 
-        //If the card is of NumberCard type
         boolean flag3 = false;          //flags used to calculate move -1 on pawn1
         boolean flag4 = false;          //flags used to calculate move -1 on pawn2
+
+        boolean[] choices = new boolean[8];     //Used to represent all 8 possible moves of NumberSevenCard
+        //If the card is of NumberCard type
         if (getCurrentCard() instanceof NumberCard){
-            if (getCurrentCard() instanceof NumberElevenCard){
+            if (getCurrentCard() instanceof NumberSevenCard){
+               if (getPlayer().getPawn(0).getStatus() && getPlayer().getPawn(1).getStatus()){
+                   // 7 - 0
+                   int oldPosition = getPlayer().getPawn(0).getPosition();
+                   choices[0] = getPlayer().getPawn(0).setPosition(7, getBoard());
+                   if (choices[0])
+                       getPlayer().getPawn(0).setExactPosition(oldPosition);
+
+                   // 0 - 7
+                   oldPosition = getPlayer().getPawn(1).getPosition();
+                   choices[4] = getPlayer().getPawn(1).setPosition(7, getBoard());
+                   if (choices[4])
+                       getPlayer().getPawn(1).setExactPosition(oldPosition);
+
+                   // 6 - 1
+                   choices[1] = DoubleMove(6, 1);
+
+                    // 1 - 6
+                   choices[5] = DoubleMove(1, 6);
+
+                   // 5 - 2
+                   choices[2] = DoubleMove(5, 2);
+
+                   // 2 - 5
+                   choices[6] = DoubleMove(2, 5);
+
+                   // 4 - 3
+                   choices[3] = DoubleMove(4, 3);
+
+                   // 3 -4
+                   choices[7] = DoubleMove(3, 4);
+               }
+               else if (getPlayer().getPawn(0).getStatus()) {
+                   int oldPosition = getPlayer().getPawn(0).getPosition();
+                   choices[0] = getPlayer().getPawn(0).setPosition(7, getBoard());
+                   if (choices[0])
+                       getPlayer().getPawn(0).setExactPosition(oldPosition);
+               }
+               else if (getPlayer().getPawn(1).getStatus()) {
+                   int oldPosition = getPlayer().getPawn(1).getPosition();
+                   choices[4] = getPlayer().getPawn(1).setPosition(7, getBoard());
+                   if (choices[4])
+                       getPlayer().getPawn(1).setExactPosition(oldPosition);
+               }
+            }
+            else if (getCurrentCard() instanceof NumberElevenCard){
                 if (getPlayer().getPawn(0).getStatus()){
                     //Moving 11 squares forward
                     int oldPosition = getPlayer().getPawn(0).getPosition();
@@ -226,9 +276,12 @@ public class controller {
 
         int selection1 = DrawAgainChoice(flag1, flag2);
         if (selection1 == 1) {
-            JOptionPane.showMessageDialog(null, "You can now draw again\n");
+            JOptionPane.showMessageDialog(null, "You can draw again\n");
             setHasPlayerFold(false);
             setCardTaken(false);
+        }
+        else if (getCurrentCard() instanceof  NumberSevenCard) {
+            SevenCardChoice(choices);
         }
         else if (getCurrentCard() instanceof NumberElevenCard){
             ElevenCardChoice(flag1, flag2, flag3, flag4, op1, op2);
@@ -303,15 +356,94 @@ public class controller {
         if (getPlayer().getColor() == RED){
             if (getBoard().getRedHomeSquare().hasPawn2()){
                 setHasGameFinished(true);
-                gameEnd();
+                setWinner(getPlayer().getName());
             }
         }
         else {
             if (getBoard().getYellowHomeSquare().hasPawn2()){
                 setHasGameFinished(true);
-                gameEnd();
+                setWinner(getPlayer().getName());
             }
         }
+    }
+
+    private void SevenCardChoice(boolean[] choices){
+        if ((choices[0] || choices[1] || choices[2] || choices[3]) && (choices[4] || choices[5] || choices[6] || choices[7])) {       //Both pawns are going to be able to move
+            int selection = PawnChoice();
+            SevenMove(selection, choices);
+        }
+        else if (choices[0] || choices[1] || choices[2] || choices[3]) {
+            JOptionPane.showMessageDialog(null, "You can only move Pawn1 Seven squares forward",
+                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            ((NumberSevenCard)currCard).setChoice(0);
+            getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
+        }
+        else if (choices[4] || choices[5] || choices[6] || choices[7]) {
+            JOptionPane.showMessageDialog(null, "You can only move Pawn2 Seven squares forward",
+                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            ((NumberSevenCard)currCard).setChoice(0);
+            getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
+        }
+        else {
+            JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
+                    "you have to press the FOLD button!");
+            setHasPlayerFold(true);
+        }
+        if (!hasPlayerFold()){
+            ChangeTurn();
+            setCardTaken(false);
+        }
+    }
+
+    private void SevenMove(int selection, boolean[] choices){
+        ArrayList<String> select = new ArrayList<>();
+        int start, finish;
+        if (selection == 0){
+            start = 0;
+            finish = 4;
+        }
+        else {
+            start = 4;
+            finish = 8;
+        }
+        for (int i = start; i < finish; i++) {
+            if (choices[i]) {
+                if (i == 4)
+                    select.add(" 7 - 0 ");
+                else if (i == 5)
+                    select.add(" 6 - 1 ");
+                else if (i == 6)
+                    select.add(" 5 - 2 ");
+                else if (i == 7)
+                    select.add(" 4 - 3 ");
+            }
+        }
+        Object[] ch = select.toArray();
+        int choice = JOptionPane.showOptionDialog(null, "Choose how to split the move",
+                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                null , ch, ch[0]);
+        if (choice == -1) {
+            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                    , JOptionPane.ERROR_MESSAGE);
+            System.exit(-1);
+        }
+        ((NumberSevenCard)currCard).setChoice(choice);
+        getCurrentCard().movePawn(getPlayer().getPawn(selection), getBoard());
+    }
+
+    private boolean DoubleMove(int num1, int num2){
+        boolean ch;
+        int oldPosition = getPlayer().getPawn(0).getPosition();
+        ch = getPlayer().getPawn(0).setPosition(num1, getBoard());
+        if (ch)
+            getPlayer().getPawn(0).setExactPosition(oldPosition);
+
+        oldPosition = getPlayer().getPawn(1).getPosition();
+        ch = getPlayer().getPawn(1).setPosition(num2, getBoard());
+        if (ch)
+            getPlayer().getPawn(1).setExactPosition(oldPosition);
+
+        return ch;
     }
 
     private void ElevenCardChoice(boolean flag1, boolean flag2, boolean flag3, boolean flag4, boolean op1, boolean op2){
@@ -365,7 +497,7 @@ public class controller {
             ((NumberElevenCard)currCard).setChoice(choice);
         }
         else if (flag1) {
-            JOptionPane.showMessageDialog(null, "You can only move 10 forward",
+            JOptionPane.showMessageDialog(null, "You can only move 11 forward",
                     "Information Window", JOptionPane.INFORMATION_MESSAGE);
             ((NumberElevenCard)currCard).setChoice(0);
         }
@@ -404,10 +536,8 @@ public class controller {
                     System.exit(-1);
                 }
             }
-            else {
-                JOptionPane.showMessageDialog(null, "You can only draw again\n");
+            else
                 selection1 = 1;
-            }
         }
         return selection1;
     }
@@ -442,9 +572,6 @@ public class controller {
             flag1 = getPlayer().getPawn(i).setPosition(5, getBoard());
             if (flag1)
                 getPlayer().getPawn(i).setExactPosition(oldPosition);
-        }
-        else if (getCurrentCard() instanceof NumberSevenCard) {
-
         }
         else if (getCurrentCard() instanceof NumberEightCard) {
             int oldPosition = getPlayer().getPawn(i).getPosition();

@@ -42,7 +42,7 @@ public class InternalSlideSquare extends SlideSquare{
 
             Pawn p = getPawn();
             Square start;
-            if (player.getColor() == RED)
+            if (p.getColor() == RED)
                 start = board.getRedStart();
             else
                 start = board.getYellowStart();

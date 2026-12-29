@@ -87,8 +87,8 @@ public class StartSlideSquare extends SlideSquare{
 
             if (!s.hasPawn() || s.getPawn().getColor() != pawn.getColor()){
                 s.setPawn(pawn, board);
-                pawn.setCurrSquare(s);
-                pawn.setExactPosition(pos);
+                pawn.setCurrSquare(s);                      //Something is wrong here
+                pawn.setExactPosition(s.getPosition());
                 pawn.setStatus(true);   //Don't know if it's needed here
             }
             //Maybe something is needed here

@@ -81,11 +81,15 @@ public class SorryCard implements Card{
         }
         if (op1 || op2){
             if (!p.getStatus() && !(p.getCurrSquare() instanceof HomeSquare)){
+                //Maybe something here is wrong
+                if (b.getPlayers()[0].getPawn(0) == p || b.getPlayers()[0].getPawn(1) == p) opposition = b.getPlayers()[1];
+                else opposition = b.getPlayers()[0];
+
                 Pawn opPawn = opposition.getPawn(getChoice());
                 StartSquare start;
                 Square newSquare = opPawn.getCurrSquare();
 
-                if (player.getColor() == RED)
+                if (p.getColor() == RED)
                     start = b.getYellowStart();
                 else
                     start = b.getRedStart();
