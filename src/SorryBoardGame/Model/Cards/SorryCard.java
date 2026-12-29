@@ -90,9 +90,11 @@ public class SorryCard implements Card{
                 else
                     start = b.getRedStart();
 
+                p.setExactPosition(opPawn.getPosition());
                 start.setPawn(opPawn, b);
                 opPawn.setCurrSquare(start);
                 opPawn.setStatus(false);
+                opPawn.setExactPosition(0);
                 p.setCurrSquare(newSquare);
                 newSquare.setPawn(p, b);
                 p.setStatus(true);

@@ -2,9 +2,18 @@ package SorryBoardGame.Model.Cards;
 
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
+import SorryBoardGame.Model.Player;
+import SorryBoardGame.Model.Square.HomeSquare;
+import SorryBoardGame.Model.Square.SafetyZoneSquare;
+import SorryBoardGame.Model.Square.Square;
+import SorryBoardGame.Model.Square.StartSquare;
+
+import static SorryBoardGame.Model.Resources.RED;
 
 public class NumberElevenCard extends NumberCard{
     private String card = "SorryBoardGame/Assets/cards/card11.png";
+    private int choice;
+    private int pawnChoice;
 
     /**
      * Constructor of {@code NumberEleventCard} Class.<br>
@@ -12,6 +21,14 @@ public class NumberElevenCard extends NumberCard{
      * @class NumberElevenCard
      */
     public NumberElevenCard(){super(11);}
+
+    public int getChoice() {return choice;}
+
+    public void setChoice(int choice) {this.choice = choice;}
+
+    public int getPawnChoice() {return pawnChoice;}
+
+    public void setPawnChoice(int pawnChoice) {this.pawnChoice = pawnChoice;}
 
     /**
      * Accessor method of {@code NumberElevenCard} Class.<br>
@@ -31,5 +48,80 @@ public class NumberElevenCard extends NumberCard{
      * @param b the board in which the pawn is moved in
      */
     @Override
-    public boolean movePawn(Pawn p, Board b) {return false;}
+    public boolean movePawn(Pawn p, Board b) {
+        boolean flag = false;
+        boolean op1 = false;
+        boolean op2 = false;
+
+        Player player;
+        if (b.getPlayers()[0].getPawn(0) == p || b.getPlayers()[0].getPawn(1) == p) player = b.getPlayers()[0];
+        else player = b.getPlayers()[1];
+        Player opposition;
+
+        if (b.getPlayers()[0] == player) {
+            opposition = b.getPlayers()[1];
+            if (opposition.getPawn(0).getStatus()){
+                Square square = opposition.getPawn(0).getCurrSquare();
+                if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                        square instanceof StartSquare)){
+                    op1 = true;
+                }
+            } else if (opposition.getPawn(1).getStatus()) {
+                Square square = opposition.getPawn(1).getCurrSquare();
+                if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                        square instanceof StartSquare)){
+                    op2 = true;
+                }
+            }
+        } else {
+            opposition = b.getPlayers()[0];
+            if (opposition.getPawn(0).getStatus()){
+                Square square = opposition.getPawn(0).getCurrSquare();
+                if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                        square instanceof StartSquare)){
+                    op1 = true;
+                }
+            } else if (opposition.getPawn(1).getStatus()) {
+                Square square = opposition.getPawn(1).getCurrSquare();
+                if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                        square instanceof StartSquare)){
+                    op2 = true;
+                }
+            }
+        }
+
+        if (p.getStatus()){
+            Square oldSquare = p.getCurrSquare();
+            if (getChoice() == 0){      //Move 11 forward
+                flag = p.setPosition(11, b);
+                NumberOneCard.CheckMove(p, b, flag, player, oldSquare);
+            }
+            else if (getChoice() == 1 && !(p.getCurrSquare() instanceof SafetyZoneSquare ||
+                    p.getCurrSquare() instanceof HomeSquare) || p.getCurrSquare() instanceof StartSquare){
+                if (op1 || op2){
+                    Pawn opPawn = opposition.getPawn(getPawnChoice());
+                    StartSquare start;
+                    Square newSquare = opPawn.getCurrSquare();
+
+                    if (player.getColor() == RED)
+                        start = b.getYellowStart();
+                    else
+                        start = b.getRedStart();
+
+                    p.setExactPosition(opPawn.getPosition());
+                    start.setPawn(opPawn, b);
+                    opPawn.setCurrSquare(start);
+                    opPawn.setStatus(false);
+                    opPawn.setExactPosition(0);
+                    p.setCurrSquare(newSquare);
+                    newSquare.setPawn(p, b);
+                    p.setStatus(true);          //Not needed here
+                    flag = true;
+                }
+            }
+
+        }
+
+        return flag;
+    }
 }
