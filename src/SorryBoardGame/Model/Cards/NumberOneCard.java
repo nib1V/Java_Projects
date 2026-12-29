@@ -4,6 +4,7 @@ import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
 import SorryBoardGame.Model.Player;
 import SorryBoardGame.Model.Square.EndSlideSquare;
+import SorryBoardGame.Model.Square.HomeSquare;
 import SorryBoardGame.Model.Square.Square;
 import SorryBoardGame.Model.Square.StartSquare;
 
@@ -44,7 +45,7 @@ public class NumberOneCard extends NumberCard{
         if (b.getPlayers()[0].getPawn(0) == p || b.getPlayers()[0].getPawn(1) == p) player = b.getPlayers()[0];
         else player = b.getPlayers()[1];
 
-        if (p.getStatus()){
+        if (p.getStatus() || p.getCurrSquare() instanceof HomeSquare){
             Square oldSquare = p.getCurrSquare();
             flag = p.setPosition(1, b);
             CheckMove(p, b, flag, player, oldSquare);

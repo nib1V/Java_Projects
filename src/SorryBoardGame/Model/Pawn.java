@@ -41,7 +41,7 @@ public class Pawn {
                     position = 1;
                     flag = true;
                 }
-                if (position + 1 < 61){
+                else if (position + 1 < 61){
                     if (position == getSafetyPosition()){
                         position = 61;
                     }
@@ -59,7 +59,7 @@ public class Pawn {
             }
         }
         else {                      //If the offset is negative
-            for(int i = offset; i != 0; i++){
+            for(int i = 0; i > offset; i--){
                 if (position == 61){
                     position = getSafetyPosition();
                 }
@@ -73,16 +73,18 @@ public class Pawn {
                 }
                 else
                     flag = false;
+                //I think something is wrong here when calculating backwards movement
                 //Check if anything else is needed here
             }
         }
+
         if (!flag){
             position = oldPosition;
             return false;
         }
 
-        if (position == 66)         //If you have reached the end then the pawn must no longer be accessible
-            setStatus(false);
+//        if (position == 66)         //If you have reached the end then the pawn must no longer be accessible
+//            setStatus(false);
 
         //Checking collision with friendly pawn
         boolean safe = true;

@@ -39,11 +39,7 @@ public class HomeSquare extends Square{
      * @class HomeSquare
      */
     @Override
-    public Pawn getPawn(){
-        Pawn p = pawnStack.pop();
-        pawnStack.push(p);
-        return p;
-    }
+    public Pawn getPawn(){return pawnStack.peek();}
 
     public Stack<Pawn> getPawns() {return pawnStack;}
 
@@ -56,6 +52,7 @@ public class HomeSquare extends Square{
      */
     @Override
     public void setPawn(Pawn pawn, Board board) {
+        pawn.setStatus(false);
         if (pawnStack.size() != 2)
             pawnStack.push(pawn);
         setHasPawn(true);

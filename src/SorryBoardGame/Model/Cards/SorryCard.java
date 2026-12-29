@@ -80,7 +80,7 @@ public class SorryCard implements Card{
             }
         }
         if (op1 || op2){
-            if (!p.getStatus()){
+            if (!p.getStatus() && !(p.getCurrSquare() instanceof HomeSquare)){
                 Pawn opPawn = opposition.getPawn(getChoice());
                 StartSquare start;
                 Square newSquare = opPawn.getCurrSquare();
