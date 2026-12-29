@@ -56,6 +56,16 @@ public class NumberOneCard extends NumberCard{
         return flag;
     }
 
+    /**
+     * Observer method of class {@code NumberOneCard}.<br>
+     * <b>Pre-Condition:</b> The correct pawn, board and player were given.
+     * <b>Post-Condition:</b> Calculates the move from the startSquare and makes the move if possible.
+     * Returns a boolean value on whether the move was successful or not.
+     * @class NumberOneCard
+     * @param p the Pawn that is going to be moved from the start
+     * @param b the Board on which the move is going to be made
+     * @param player the player whose pawn is going to be moved
+     */
     static boolean MoveFromStart(Pawn p, Board b, boolean flag, Player player) {
         if (b.getStart(player).hasPawn()){
             EndSlideSquare start;
@@ -82,9 +92,22 @@ public class NumberOneCard extends NumberCard{
         return flag;
     }
 
+    /**
+     * Observer method of class {@code NumberOneCard}.<br>
+     * <b>Pre-Condition:</b> The correct pawn, board, flag, player and square were given.
+     * <b>Post-Condition:</b> Calculates the move from any square to any other square based
+     * on the card and makes it if possible
+     * @class NumberOneCard
+     * @param p the Pawn that is going to be moved
+     * @param b the Board on which the move is going to be made
+     * @param player the player whose pawn is going to be moved
+     * @param flag a boolean value that tells CheckMove to try or not to move the pawn based on previous checks
+     * @param oldSquare the oldSquare of the pawn
+     */
     static void CheckMove(Pawn p, Board b, boolean flag, Player player, Square oldSquare) {
         if (flag){
             oldSquare.setHasPawn(false);
+            //Maybe I have to remove the pawn here
             //oldSquare.setPawn(null, b);       Maybe giving null to the old square
             boolean safe = true;
             for (int i = 0; i < 16; i++) {

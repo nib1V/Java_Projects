@@ -22,12 +22,38 @@ public class NumberElevenCard extends NumberCard{
      */
     public NumberElevenCard(){super(11);}
 
+    /**
+     * Accessor method of {@code NumberElevenCard} Class.<br>
+     * <b>Pre-Condition:</b> The Choice was already set by the controller.<br>
+     * <b>Post-Condition:</b> Returns choice of the user.
+     * @class NumberElevenCard
+     */
     public int getChoice() {return choice;}
 
+    /**
+     * Transformer method of {@code NumberElevenCard} Class.<br>
+     * <b>Pre-Condition:</b> The Choice must have been given from the user on the controller class.<br>
+     * <b>Post-Condition:</b> Sets the choice.
+     * @class NumberElevenCard
+     * @param choice the choice for which of the two possible moves is going to be made
+     */
     public void setChoice(int choice) {this.choice = choice;}
 
+    /**
+     * Accessor method of {@code NumberElevenCard} Class.<br>
+     * <b>Pre-Condition:</b> The pawnChoice was already set by the controller.<br>
+     * <b>Post-Condition:</b> Returns the pawnChoice of the user.
+     * @class NumberElevenCard
+     */
     public int getPawnChoice() {return pawnChoice;}
 
+    /**
+     * Transformer method of {@code NumberElevenCard} Class.<br>
+     * <b>Pre-Condition:</b> The pawnChoice must have been given from the user on the controller class.<br>
+     * <b>Post-Condition:</b> Sets the pawnChoice.
+     * @class NumberElevenCard
+     * @param pawnChoice the choice for which one of the opponents pawn to take.
+     */
     public void setPawnChoice(int pawnChoice) {this.pawnChoice = pawnChoice;}
 
     /**

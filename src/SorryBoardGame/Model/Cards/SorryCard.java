@@ -22,8 +22,21 @@ public class SorryCard implements Card{
     @Override
     public String getCard() {return card;}
 
+    /**
+     * Accessor method of {@code SorryCard} Class.<br>
+     * <b>Pre-Condition:</b> The Choice was already set by the controller.<br>
+     * <b>Post-Condition:</b> Returns choice of the user.
+     * @class SorryCard
+     */
     public int getChoice() {return choice;}
 
+    /**
+     * Transformer method of {@code SorryCard} Class.<br>
+     * <b>Pre-Condition:</b> The Choice must have been given from the user on the controller class.<br>
+     * <b>Post-Condition:</b> Sets the choice.
+     * @class SorryCard
+     * @param choice the choice for which one of the two opposition pawns the sorryCard will take
+     */
     public void setChoice(int choice) {this.choice = choice;}
 
     /**

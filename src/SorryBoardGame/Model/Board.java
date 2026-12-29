@@ -1,7 +1,6 @@
 package SorryBoardGame.Model;
 
 import SorryBoardGame.Model.Square.*;
-
 import static SorryBoardGame.Model.Resources.*;
 
 public class Board {
@@ -179,7 +178,10 @@ public class Board {
         else return getRedStart();
     }
 
+    /**
+     * Accessor Method of {@code Board} Class.<br>
+     * <b>Post-Condition:</b> Returns the players on the {@code Board}.
+     * @class Board
+     */
     public Player[] getPlayers() {return players;}
-
-    public void setPlayers(Player[] players) {this.players = players;}
 }

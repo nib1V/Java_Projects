@@ -31,5 +31,10 @@ public class WSquare extends JLabel {
         }
     }
 
+    /**
+     * Accessor method of {@code WSquare} class.<br>
+     * <b>Post-Condition:</b> Returns the Square that the WSquare represents.
+     * @class WSquare
+     */
     public Square getSquare(){return square;}
 }

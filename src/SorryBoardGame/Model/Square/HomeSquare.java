@@ -58,18 +58,38 @@ public class HomeSquare extends Square{
         setHasPawn(true);
     }
 
+    /**
+     * Observer method of {@code HomeSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns a boolean value on whether there is a second pawn in the home square.
+     * @class HomeSquare
+     */
     public boolean hasPawn2(){
         return pawnStack.size() == 2;
     }
 
+    /**
+     * Observer method of {@code HomeSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns a boolean value on whether there is a pawn in the home square.
+     * @class HomeSquare
+     */
     public boolean hasPawn1(){
         return !pawnStack.isEmpty();
     }
 
+    /**
+     * Observer method of {@code HomeSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns a boolean value on whether there is any pawn in the home square.
+     * @class HomeSquare
+     */
     public boolean hasPawns(){
         return hasPawn1() || hasPawn2();
     }
 
+    /**
+     * Observer method of {@code HomeSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns the same value as the hasPawns() method.
+     * @class HomeSquare
+     */
     @Override
     public boolean hasPawn(){
         return hasPawns();

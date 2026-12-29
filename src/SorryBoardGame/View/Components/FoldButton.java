@@ -6,6 +6,7 @@ import java.awt.*;
 
 public class FoldButton extends JButton{
     private final controller controller;
+
     /**
      * Constructor of {@code FoldButton} Class.<br>
      * <b>Post-Condition:</b> Creates a Red Fold Button.

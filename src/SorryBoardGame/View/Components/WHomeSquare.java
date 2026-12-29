@@ -33,5 +33,10 @@ public class WHomeSquare extends JLabel {
             setBorder(BorderFactory.createLineBorder(java.awt.Color.YELLOW, 5));
     }
 
+    /**
+     * Accessor method of {@code WHomeSquare} class.<br>
+     * <b>Post-Condition:</b> Returns the square that the WHomeSquare represents.
+     * @class WHomeSquare
+     */
     public HomeSquare getSquare(){return square;}
 }

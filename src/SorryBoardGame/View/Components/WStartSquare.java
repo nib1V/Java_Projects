@@ -33,5 +33,10 @@ public class WStartSquare extends JLabel {
             setBorder(BorderFactory.createLineBorder(java.awt.Color.YELLOW, 5));
     }
 
+    /**
+     * Accessor method of {@code WStartSquare} class.<br>
+     * <b>Post-Condition:</b> Returns the StartSquare that the WStartSquare represents.
+     * @class WStartSquare
+     */
     public StartSquare getSquare(){return square;}
 }

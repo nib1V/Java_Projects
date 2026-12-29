@@ -8,7 +8,6 @@ import SorryBoardGame.Model.Player;
 import SorryBoardGame.Model.Square.*;
 import SorryBoardGame.View.GameWindow;
 import javax.swing.*;
-import java.util.ArrayList;
 
 import static SorryBoardGame.Model.Resources.RED;
 
@@ -33,15 +32,25 @@ public class controller {
      */
     public controller(){
         myDeck = new Deck();
-        String name1 = JOptionPane.showInputDialog(null, "Enter the name of the 1st Player:");
-        String name2 = JOptionPane.showInputDialog(null, "Enter the name of the 2nd Player:");
-        myBoard = new Board(name1, name2);
+        String[] names = GameWindow.nameInputPopup();
+        myBoard = new Board(names[0], names[1]);
         players = myBoard.getPlayers();
         gameGUI = new GameWindow(this);
     }
 
+    /**
+     * Accessor method of {@code controller} Class.<br>
+     * <b>Post-Condition:</b> Returns the name of the winning player
+     * @class controller
+     */
     public String getWinner() {return winner;}
 
+    /**
+     * Transformer method of {@code controller} Class.<br>
+     * <b>Pre-Condition:</b> Must be called only after the home squares of a player are full.<br>
+     * <b>Post-Condition:</b> Sets the name of the player who won.
+     * @class controller
+     */
     public void setWinner(String winner) {this.winner = winner;}
 
     /**
@@ -65,7 +74,7 @@ public class controller {
      * @class controller
      */
     public void gameEnd(String name){
-        JOptionPane.showMessageDialog(null, "Congratulations you won: " + name);
+        gameGUI.winnerMessagePopup(name);
         System.exit(0);
     }
 
@@ -276,7 +285,7 @@ public class controller {
 
         int selection1 = DrawAgainChoice(flag1, flag2);
         if (selection1 == 1) {
-            JOptionPane.showMessageDialog(null, "You can draw again\n");
+            gameGUI.drawAgain();
             setHasPlayerFold(false);
             setCardTaken(false);
         }
@@ -301,8 +310,7 @@ public class controller {
                 getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
             }
             else {
-                JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
-                        "you have to press the FOLD button!");
+                gameGUI.foldWindow();
                 setHasPlayerFold(true);
             }
             if (!hasPlayerFold()){
@@ -311,16 +319,15 @@ public class controller {
             }
         }
         else if (flag1 && flag2){
-            if (selection1 == 0 || selection1 == 2){       //Maybe bug here from selection == -1
-                int selection = PawnChoice();
+            if (selection1 == 0 || selection1 == 2){
+                int selection = gameGUI.PawnChoice();
                 SwapCardChoice(op1, op2);
                 makeMove(getPlayer().getPawn(selection));
             }
         }
         else if (flag1) {
             if (selection1 == 0 || selection1 == 2){
-                JOptionPane.showMessageDialog(null, "You can only move Pawn1",
-                        "Information Window", JOptionPane.INFORMATION_MESSAGE);
+                gameGUI.movePawn1();
                 SwapCardChoice(op1, op2);
                 makeMove(getPlayer().getPawn(0));
             }
@@ -328,21 +335,19 @@ public class controller {
         }
         else if (flag2) {
             if (selection1 == 0 || selection1 == 2){
-                JOptionPane.showMessageDialog(null, "You can only move Pawn1",
-                        "Information Window", JOptionPane.INFORMATION_MESSAGE);
+                gameGUI.movePawn2();
                 SwapCardChoice(op1, op2);
                 makeMove(getPlayer().getPawn(1));
             }
         }
         else {
             if (getCurrentCard() instanceof NumberTwoCard) {
-                JOptionPane.showMessageDialog(null, "You have no legal moves so you must draw again\n");
+                gameGUI.drawAgain2();
                 setHasPlayerFold(false);
                 setCardTaken(false);
             }
             else{
-                JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
-                        "you have to press the FOLD button!");
+                gameGUI.foldWindow();
                 setHasPlayerFold(true);
             }
         }
@@ -352,7 +357,6 @@ public class controller {
         setHasPlayedCard(true);
         updateWindow();
 
-        //Check if the game has ended and call gameEnd() if so
         if (getPlayer().getColor() == RED){
             if (getBoard().getRedHomeSquare().hasPawn2()){
                 setHasGameFinished(true);
@@ -367,26 +371,32 @@ public class controller {
         }
     }
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Pre-Condition:</b> Must have already run some calculations correctly to acquire the choices.<br>
+     * <b>Post-Condition:</b> Calls some windows from gameGUI and makes moves according to the user's
+     * choice or their possible moves.
+     * @class controller
+     */
     private void SevenCardChoice(boolean[] choices){
         if ((choices[0] || choices[1] || choices[2] || choices[3]) && (choices[4] || choices[5] || choices[6] || choices[7])) {       //Both pawns are going to be able to move
-            int selection = PawnChoice();
-            SevenMove(selection, choices);
+            int selection = gameGUI.PawnChoice();
+            int choice = gameGUI.SevenMove(selection, choices);
+            ((NumberSevenCard)getCurrentCard()).setChoice(choice);
+            getCurrentCard().movePawn(getPlayer().getPawn(selection), getBoard());
         }
         else if (choices[0] || choices[1] || choices[2] || choices[3]) {
-            JOptionPane.showMessageDialog(null, "You can only move Pawn1 Seven squares forward",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.sevenPawn1Popup();
             ((NumberSevenCard)currCard).setChoice(0);
             getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
         }
         else if (choices[4] || choices[5] || choices[6] || choices[7]) {
-            JOptionPane.showMessageDialog(null, "You can only move Pawn2 Seven squares forward",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.sevenPawn2Popup();
             ((NumberSevenCard)currCard).setChoice(0);
             getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
         }
         else {
-            JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
-                    "you have to press the FOLD button!");
+            gameGUI.foldWindow();
             setHasPlayerFold(true);
         }
         if (!hasPlayerFold()){
@@ -395,42 +405,13 @@ public class controller {
         }
     }
 
-    private void SevenMove(int selection, boolean[] choices){
-        ArrayList<String> select = new ArrayList<>();
-        int start, finish;
-        if (selection == 0){
-            start = 0;
-            finish = 4;
-        }
-        else {
-            start = 4;
-            finish = 8;
-        }
-        for (int i = start; i < finish; i++) {
-            if (choices[i]) {
-                if (i == 4)
-                    select.add(" 7 - 0 ");
-                else if (i == 5)
-                    select.add(" 6 - 1 ");
-                else if (i == 6)
-                    select.add(" 5 - 2 ");
-                else if (i == 7)
-                    select.add(" 4 - 3 ");
-            }
-        }
-        Object[] ch = select.toArray();
-        int choice = JOptionPane.showOptionDialog(null, "Choose how to split the move",
-                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
-                null , ch, ch[0]);
-        if (choice == -1) {
-            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
-                    , JOptionPane.ERROR_MESSAGE);
-            System.exit(-1);
-        }
-        ((NumberSevenCard)currCard).setChoice(choice);
-        getCurrentCard().movePawn(getPlayer().getPawn(selection), getBoard());
-    }
-
+    /**
+     * Observer method of {@code controller} Class.<br>
+     * <b>Pre-Condition:</b> Runs Calculations to check if moving the pawns is possible for
+     * every combination that card(=7) allows.<br>
+     * <b>Post-Condition:</b> Returns a boolean value that corresponds if the player can
+     * move from the start or not.
+     */
     private boolean DoubleMove(int num1, int num2){
         boolean ch;
         int oldPosition = getPlayer().getPawn(0).getPosition();
@@ -446,9 +427,15 @@ public class controller {
         return ch;
     }
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Pre-Condition:</b> Must have already run some calculations correctly to acquire the flags.<br>
+     * <b>Post-Condition:</b> Calls some windows from gameGUI and makes moves accordingly
+     * @class controller
+     */
     private void ElevenCardChoice(boolean flag1, boolean flag2, boolean flag3, boolean flag4, boolean op1, boolean op2){
         if ((flag1 || flag3) && (flag2 || flag4)){
-            int selection = PawnChoice();
+            int selection = gameGUI.PawnChoice();
             if (selection == 0){
                 ElevenMoveChoice(flag1, flag3, op1, op2);
                 getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
@@ -459,20 +446,17 @@ public class controller {
             }
         }
         else if (flag1 || flag3){
-            JOptionPane.showMessageDialog(null, "You can only move Pawn1",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.movePawn1();
             ElevenMoveChoice(flag1, flag3, op1, op2);
             getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
         }
         else if (flag2 || flag4) {
-            JOptionPane.showMessageDialog(null, "You can only move Pawn2",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.movePawn2();
             ElevenMoveChoice(flag2, flag4, op1, op2);
             getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
         }
         else {
-            JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
-                    "you have to press the FOLD button!");
+            gameGUI.foldWindow();
             setHasPlayerFold(true);
         }
         if (!hasPlayerFold()){
@@ -481,60 +465,43 @@ public class controller {
         }
     }
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Pre-Condition:</b> Must have already run some calculations correctly to acquire the flags.<br>
+     * <b>Post-Condition:</b> Calls some windows from gameGUI and sets the card's choice
+     * attribute according to the user's choice
+     * or available moves.
+     * @class controller
+     */
     private void ElevenMoveChoice(boolean flag1, boolean flag2, boolean op1, boolean op2) {
         if (flag1 && flag2){
-            Object[] choices = { "Move 11 forward" , "Replace an opponent Pawn" };
-            int choice = JOptionPane.showOptionDialog(null, "Choose Move",
-                    "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
-                    null ,choices, choices[0]);
-            if (choice == -1) {
-                JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
-                        , JOptionPane.ERROR_MESSAGE);
-                System.exit(-1);
-            }
+            int choice = gameGUI.ElevenChoice();
             if (choice == 1)
                 SwapCardChoice(op1, op2);
             ((NumberElevenCard)currCard).setChoice(choice);
         }
         else if (flag1) {
-            JOptionPane.showMessageDialog(null, "You can only move 11 forward",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.ElevenMove();
             ((NumberElevenCard)currCard).setChoice(0);
         }
         else if (flag2){
-            JOptionPane.showMessageDialog(null, "You can only replace an opponent's pawn",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.pawnReplacePopup();
             SwapCardChoice(op1, op2);
             ((NumberElevenCard)currCard).setChoice(1);
         }
     }
 
-    private int PawnChoice(){
-        Object[] choice = { "Pawn1" , "Pawn2" };
-        int selection = JOptionPane.showOptionDialog(null, "Choose Pawn",
-                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
-                null ,choice, choice[0]);
-        if (selection == -1) {
-            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
-                    , JOptionPane.ERROR_MESSAGE);
-            System.exit(-1);
-        }
-        return selection;
-    }
-
+    /**
+     * Accessor method of {@code controller} class.<br>
+     * <b>Pre-Condition:</b> Must have already run some calculations correctly to acquire the flags.<br>
+     * <b>Post-Condition:</b> Calls a window from gameGUI to get the user's choice to draw or move.
+     * @class controller
+     */
     private int DrawAgainChoice(boolean flag1, boolean flag2) {
         int selection1 = 2;
         if (getCurrentCard() instanceof NumberEightCard || getCurrentCard() instanceof NumberTwelveCard){
             if (flag1 || flag2){
-                Object[] choice1 = { "Move Pawn" , "Draw Again" };
-                selection1 = JOptionPane.showOptionDialog(null, "Choose What you want to do:",
-                        "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
-                        null ,choice1, choice1[0]);
-                if (selection1 == -1) {
-                    JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
-                            , JOptionPane.ERROR_MESSAGE);
-                    System.exit(-1);
-                }
+                selection1 = gameGUI.drawOrMoveChoice();
             }
             else
                 selection1 = 1;
@@ -542,6 +509,12 @@ public class controller {
         return selection1;
     }
 
+    /**
+     * Observer method of {@code controller} Class.<br>
+     * <b>Pre-Condition:</b> Runs Calculations to check if moving from the pawn's current square is possible.<br>
+     * <b>Post-Condition:</b> Returns a boolean value that corresponds if the player can
+     * move that pawn or not
+     */
     private boolean CheckCards(boolean flag1, int i) {
         if (getCurrentCard() instanceof NumberOneCard){
             int oldPosition = getPlayer().getPawn(i).getPosition();
@@ -588,33 +561,29 @@ public class controller {
         return flag1;
     }
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Pre-Condition:</b> Must have already run some calculations correctly to acquire the flags about the oppositions pawns.<br>
+     * <b>Post-Condition:</b> Calls some windows from gameGUI and makes moves accordingly.
+     * @class controller
+     */
     private void SwapCardChoice(boolean op1, boolean op2){
         if (op1 && op2){
-            Object[] choice = { "Pawn1" , "Pawn2" };
-            int selection = JOptionPane.showOptionDialog(null, "Choose an Opposition Pawn",
-                    "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
-                    null ,choice, choice[0]);
-            if (selection == -1) {
-                JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
-                        , JOptionPane.ERROR_MESSAGE);
-                System.exit(-1);
-            }
+            int selection = gameGUI.chooseOpPawn();
             if (getCurrentCard() instanceof SorryCard)
                 ((SorryCard)currCard).setChoice(selection);
             else if (getCurrentCard() instanceof NumberElevenCard)
                 ((NumberElevenCard)currCard).setPawnChoice(selection);
         }
         else if(op1){
-            JOptionPane.showMessageDialog(null, "You can only move to opposition's Pawn1",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.opPawn1Popup();
             if (getCurrentCard() instanceof SorryCard)
                 ((SorryCard)currCard).setChoice(0);
             else if (getCurrentCard() instanceof NumberElevenCard)
                 ((NumberElevenCard)currCard).setPawnChoice(0);
         }
         else if(op2) {
-            JOptionPane.showMessageDialog(null, "You can only move to opposition's Pawn1",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.opPawn2Popup();
             if (getCurrentCard() instanceof SorryCard)
                 ((SorryCard)currCard).setChoice(1);
             else if (getCurrentCard() instanceof NumberElevenCard)
@@ -622,9 +591,15 @@ public class controller {
         }
     }
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Pre-Condition:</b> Must have already run some calculations correctly to acquire the flags.<br>
+     * <b>Post-Condition:</b> Calls some windows from gameGUI and makes moves accordingly
+     * @class controller
+     */
     private void MultiChoiceWindow(boolean flag1, boolean flag2, boolean flag3, boolean flag4){
         if ((flag1 || flag3) && (flag2 || flag4)){
-            int selection = PawnChoice();
+            int selection = gameGUI.PawnChoice();
             if (selection == 0) {    //Chose pawn1
                 MoveChoice(flag1, flag3);
                 getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
@@ -635,20 +610,17 @@ public class controller {
             }
         }
         else if (flag1 || flag3) {
-            JOptionPane.showMessageDialog(null, "You can only move Pawn1",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.movePawn1();
             MoveChoice(flag1, flag3);
             getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
         }
         else if (flag2 || flag4) {
-            JOptionPane.showMessageDialog(null, "You can only move Pawn2",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
+            gameGUI.movePawn2();
             MoveChoice(flag2, flag4);
             getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
         }
         else {
-            JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
-                    "you have to press the FOLD button!");
+            gameGUI.foldWindow();
             setHasPlayerFold(true);
         }
         if (!hasPlayerFold()){
@@ -657,31 +629,33 @@ public class controller {
         }
     }
 
-    private void MoveChoice(boolean flag1, boolean flag2) {
+    /**
+     * Transformer method of {@code controller} Class.<br>
+     * <b>Pre-Condition:</b> Must have already run some calculations correctly to acquire the flags.<br>
+     * <b>Post-Condition:</b> Calls some windows from gameGUI and makes changes the card's choice accordingly.
+     * @class controller
+     */
+    public void MoveChoice(boolean flag1, boolean flag2) {
         if (flag1 && flag2){
-            Object[] choices = { "Move 10 forward" , "Move 1 backward" };
-            int choice = JOptionPane.showOptionDialog(null, "Choose a Pawn",
-                    "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
-                    null ,choices, choices[0]);
-            if (choice == -1) {
-                JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
-                        , JOptionPane.ERROR_MESSAGE);
-                System.exit(-1);
-            }
-            ((NumberTenCard)currCard).setChoice(choice);
+            int choice = gameGUI.TenChoice();
+            ((NumberTenCard)getCurrentCard()).setChoice(choice);
         }
         else if (flag1) {
-            JOptionPane.showMessageDialog(null, "You can only move 10 forward",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
-            ((NumberTenCard)currCard).setChoice(0);
+            gameGUI.TenMove();
+            ((NumberTenCard)getCurrentCard()).setChoice(0);
         }
         else {
-            JOptionPane.showMessageDialog(null, "You can only move 1 backward",
-                    "Information Window", JOptionPane.INFORMATION_MESSAGE);
-            ((NumberTenCard)currCard).setChoice(1);
+            gameGUI.OneMove();
+            ((NumberTenCard)getCurrentCard()).setChoice(1);
         }
     }
 
+    /**
+     * Observer method of {@code controller} Class.<br>
+     * <b>Pre-Condition:</b> Runs Calculations to check if moving from the start is possible when card (1 or 2) is drawn.<br>
+     * <b>Post-Condition:</b> Returns a boolean value that corresponds if the player can
+     * move from the start or not.
+     */
     private boolean CheckStart(boolean flag) {
         if (getCurrentCard() instanceof NumberOneCard || getCurrentCard() instanceof NumberTwoCard){
             if (getBoard().getStart(getPlayer()).hasPawn()){
@@ -708,12 +682,27 @@ public class controller {
      */
     public boolean hasPlayerFold(){return hasPlayerFold;}
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Post-Condition:</b> Updates the status on whether the player can fold
+     * @class controller
+     */
     public void setHasPlayerFold(boolean hasPlayerFold) {this.hasPlayerFold = hasPlayerFold;}
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Post-Condition:</b> Updates the window using the corresponding method of class {@code GameWindow}.
+     * @class controller
+     */
     public void updateWindow(){
         gameGUI.updateWindow();
     }
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Post-Condition:</b> Updates the content of the textBox accordingly.
+     * @class controller
+     */
     public void updateTextBox(){
         String turnString = "";
         if (getTurn() == 0) turnString = "Turn: " + getPlayer().getName() + "(Yellow)";
@@ -726,13 +715,11 @@ public class controller {
      * <b>Pre-Condition:</b> The Player must first get the available moves and then make a
      * choice and according to that.<br>
      * <b>Post-Condition:</b> Changes the GUI along with the position of the Pawn(s) of the
-     * Player Playing according to the card drawn using {@code setCard} method.
+     * Player Playing according to the card drawn using {@code movePawn} method.
      * @class controller
      * @param pawn the pawn that was selected
      */
     public void makeMove(Pawn pawn){
-        //Handle making the move on the designated pawn the player chose
-        //Always check at the end if the game has finished and if so then call gameEnd()
         if (!(getCurrentCard() instanceof NumberTwoCard)) {
             getCurrentCard().movePawn(pawn, getBoard());
             ChangeTurn();
@@ -745,8 +732,8 @@ public class controller {
     }
 
     /**
-     * Accessor method of {@code controller} class.<br>
-     * <b>Post-Condition:</b> Returns the Top Card of the Deck.
+     * Transformer method of {@code controller} class.<br>
+     * <b>Post-Condition:</b> Updates the current card of the board
      * @class controller
      */
     public void setCard(){
@@ -787,10 +774,27 @@ public class controller {
         else turn = 0;
     }
 
+    /**
+     * Observer method of {@code controller} Class.<br>
+     * <b>Post-Condition:</b> Returns a boolean value that corresponds if the player
+     * has taken the drawn card or not
+     * @class controller
+     */
     public boolean isCardTaken() {return cardTaken;}
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Post-Condition:</b> Updates the status on whether the card that was drawn has been taken.
+     * @class controller
+     */
     public void setCardTaken(boolean cardTaken) {this.cardTaken = cardTaken;}
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Post-Condition:</b> Updates the card that was drawn and sets up the
+     * rest of the GUI accordingly.
+     * @class controller
+     */
     public void updateCard(){
         if (!isCardTaken()){
             setHasPlayerFold(false);
@@ -803,17 +807,44 @@ public class controller {
         }
     }
 
+    /**
+     * Accessor method of {@code controller} Class.
+     * <b>Post-Condition:</b> Returns the remaining number of cards.
+     * @class controller
+     */
     public int getCardsRemaining() {return cardsRemaining;}
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Post-Condition:</b> Updates the number of cards remaining in the deck used by the textBox.
+     * @class controller
+     */
     public void setCardsRemaining(int cardsRemaining) {
         if (cardsRemaining == -1) this.cardsRemaining = 44;
         else this.cardsRemaining = cardsRemaining;
     }
 
+    /**
+     * Observer method of {@code controller} Class.<br>
+     * <b>Post-Condition:</b> Returns a boolean value that corresponds if the player
+     * has played the drawn card or not.
+     * @class controller
+     */
     public boolean isHasPlayedCard() {return hasPlayedCard;}
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Post-Condition:</b> Updates the status on whether the card that was drawn ahs been played.
+     * @class controller
+     */
     public void setHasPlayedCard(boolean hasPlayedCard) {this.hasPlayedCard = hasPlayedCard;}
 
+    /**
+     * Transformer method of {@code controller} class.<br>
+     * <b>Pre-Condition:</b> One of the players must have both pawns in their homeSquare
+     * <b>Post-Condition:</b> Returns whether the game has finished or not
+     * @class controller
+     */
     public void setHasGameFinished(boolean hasGameFinished) {this.hasGameFinished = hasGameFinished;}
 
     public static void main(String[] args){

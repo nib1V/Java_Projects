@@ -9,6 +9,7 @@ import java.net.URL;
 public class CardButton extends JButton{
     private final controller controller;
     private final ClassLoader cldr;
+
     /**
      * Constructor of {@code CardButton} Class.<br>
      * <b>Post-Condition:</b> Creates a button with the image of the front of the drawn card.

@@ -28,10 +28,30 @@ public class Pawn {
         this.isActive = false;
     }
 
+    /**
+     * Accessor Method of {@code Pawn} Class.<br>
+     * <b>Post-Condition:</b> Returns the Current position of the {@code Pawn}.
+     * @class Pawn
+     */
     public int getPosition() {return position;}
 
+    /**
+     * Transformer Method of {@code Pawn} Class.<br>
+     * <b>Pre-Condition:</b> The given position must be correct according to the state of the game.<br>
+     * <b>Post-Condition:</b> Updates the position of the Pawn correctly.
+     * @class Pawn
+     * @param position the new position of the pawn
+     */
     public void setExactPosition(int position){this.position = position;}
 
+    /**
+     * Transformer Method of {@code Pawn} Class.<br>
+     * <b>Pre-Condition:</b> The given offset must be correct according to the card the player drew.<br>
+     * <b>Post-Condition:</b> Updates the position of the Pawn correctly.
+     * @class Pawn
+     * @param offset the amount of travel the pawn has to do
+     * @param board the board of the game on which the pawn is going to be moving
+     */
     public boolean setPosition(int offset, Board board) {
         boolean flag = false;               //If the move is possible
         int oldPosition = position;
@@ -111,6 +131,11 @@ public class Pawn {
         return flag;
     }
 
+    /**
+     * Accessor Method of {@code Pawn} Class.<br>
+     * <b>Post-Condition:</b> Returns the Safety position of the {@code Pawn}.
+     * @class Pawn
+     */
     public int getSafetyPosition(){return safetyPosition;}
 
     /**

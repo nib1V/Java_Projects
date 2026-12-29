@@ -37,6 +37,11 @@ public class PlayBoard extends JLayeredPane{
         setOpaque(false);
     }
 
+    /**
+     * Transformer method of {@code PlayBoard} class.<br>
+     * <b>Post-Condition:</b> Updates the board pane according to the Components given when initializing
+     * @class PlayBoard
+     */
     public void UpdateBoard(){
         addStarts();
         addSquares();
@@ -46,6 +51,11 @@ public class PlayBoard extends JLayeredPane{
         repaint();
     }
 
+    /**
+     * Transformer method of {@code PlayBoard} class.<br>
+     * <b>Post-Condition:</b> Adds the Logo of the Game in the middle of the board.
+     * @class PlayBoard
+     */
     public void addLogo() {
         URL logoImageURL = cldr.getResource("SorryBoardGame/Assets/sorryImage.png");
         assert logoImageURL != null;
@@ -82,6 +92,11 @@ public class PlayBoard extends JLayeredPane{
         add(panel, JLayeredPane.DEFAULT_LAYER);
     }
 
+    /**
+     * Accessor method of {@code PlayBoard} class.<br>
+     * <b>Post-Condition:</b> Returns the height where the pawn must be added according to the safetyZones
+     * @class PlayBoard
+     */
     public int getPawnHeight1(int i){
         switch(i){
             case 0:
@@ -98,6 +113,11 @@ public class PlayBoard extends JLayeredPane{
         return 0;       //False Value for debugging
     }
 
+    /**
+     * Accessor method of {@code PlayBoard} class.<br>
+     * <b>Post-Condition:</b> Returns the height where the pawn must be added according to the safetyZones
+     * @class PlayBoard
+     */
     public int getPawnHeight2(int i){
         switch(i){
             case 0:

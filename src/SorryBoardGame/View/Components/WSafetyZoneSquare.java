@@ -27,5 +27,10 @@ public class WSafetyZoneSquare extends JLabel {
         setBorder(BorderFactory.createLineBorder(java.awt.Color.BLACK, 2));
     }
 
+    /**
+     * Accessor method of {@code WSafetyZoneSquare} class.<br>
+     * <b>Post-Condition:</b> Returns the SafetyZoneSquare that the WSafetyZoneSquare represents.
+     * @class WSafetyZoneSquare
+     */
     public SafetyZoneSquare getSquare(){return square;}
 }

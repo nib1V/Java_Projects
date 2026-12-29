@@ -42,5 +42,10 @@ public class WPawn extends JButton {
         }
     }
 
+    /**
+     * Accessor method of {@code WPawn} class.<br>
+     * <b>Post-Condition:</b> Returns the Pawn that the WPawn represents.
+     * @class WPawn
+     */
     public Pawn getPawn() {return pawn;}
 }

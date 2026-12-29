@@ -9,6 +9,7 @@ import SorryBoardGame.View.Components.*;
 import javax.swing.*;
 import java.awt.*;
 import java.net.URL;
+import java.util.ArrayList;
 
 public class GameWindow extends JFrame {
     private final controller controller;
@@ -101,6 +102,11 @@ public class GameWindow extends JFrame {
         pack();
     }
 
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Repaints and Revalidates the front panel to show the newly drawn card.
+     * @class GameWindow
+     */
     public void updateCard(Card c) {
         cardButton.setCard(c);
         front.revalidate();
@@ -109,8 +115,298 @@ public class GameWindow extends JFrame {
         layeredPane.repaint();
     }
 
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Makes the Previously Drawn card disappear.
+     * @class GameWindow
+     */
     public void disposeCard(){
         cardButton.setVisible(false);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void OneMove(){
+        JOptionPane.showMessageDialog(null, "You can only move 1 backward",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void TenMove(){
+        JOptionPane.showMessageDialog(null, "You can only move 10 forward",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void drawAgain(){
+        JOptionPane.showMessageDialog(null, "You can draw again\n");
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void drawAgain2(){
+        JOptionPane.showMessageDialog(null, "You have no legal moves so you must draw again\n");
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void sevenPawn1Popup(){
+        JOptionPane.showMessageDialog(null, "You can only move Pawn1 Seven squares forward",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void sevenPawn2Popup(){
+        JOptionPane.showMessageDialog(null, "You can only move Pawn2 Seven squares forward",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void movePawn1(){
+        JOptionPane.showMessageDialog(null, "You can only move Pawn1",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void movePawn2(){
+        JOptionPane.showMessageDialog(null, "You can only move Pawn2",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void foldWindow(){
+        JOptionPane.showMessageDialog(null, "You have no legal moves and therefore\n" +
+                "you have to press the FOLD button!");
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void opPawn1Popup(){
+        JOptionPane.showMessageDialog(null, "You can only move to opposition's Pawn1",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void opPawn2Popup(){
+        JOptionPane.showMessageDialog(null, "You can only move to opposition's Pawn2",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void pawnReplacePopup(){
+        JOptionPane.showMessageDialog(null, "You can only replace an opponent's pawn",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     */
+    public void ElevenMove(){
+        JOptionPane.showMessageDialog(null, "You can only move 11 forward",
+                "Information Window", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
+     * @class GameWindow
+     * @param name the name of the winning player
+     */
+    public void winnerMessagePopup(String name){
+        JOptionPane.showMessageDialog(null, "Congratulations you won: " + name);
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to ask the user on what move to make after drawing NumberSevenCard.
+     * Also, it returns the users choice.
+     * @class GameWindow
+     */
+    public int SevenMove(int selection, boolean[] choices){
+        ArrayList<String> select = new ArrayList<>();
+        int start, finish;
+        if (selection == 0){
+            start = 0;
+            finish = 4;
+        }
+        else {
+            start = 4;
+            finish = 8;
+        }
+        for (int i = start; i < finish; i++) {
+            if (choices[i]) {
+                if (i == 4)
+                    select.add(" 7 - 0 ");
+                else if (i == 5)
+                    select.add(" 6 - 1 ");
+                else if (i == 6)
+                    select.add(" 5 - 2 ");
+                else if (i == 7)
+                    select.add(" 4 - 3 ");
+            }
+        }
+        Object[] ch = select.toArray();
+        int choice = JOptionPane.showOptionDialog(null, "Choose how to split the move",
+                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                null , ch, ch[0]);
+        if (choice == -1) {
+            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                    , JOptionPane.ERROR_MESSAGE);
+            System.exit(-1);
+        }
+        return choice;
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to ask the user on which one of pawns to move.
+     * Also, it returns the choice of the user.
+     * @class GameWindow
+     */
+    public int PawnChoice(){
+        Object[] choice = { "Pawn1" , "Pawn2" };
+        int selection = JOptionPane.showOptionDialog(null, "Choose Pawn",
+                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                null ,choice, choice[0]);
+        if (selection == -1) {
+            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                    , JOptionPane.ERROR_MESSAGE);
+            System.exit(-1);
+        }
+        return selection;
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to ask the user on which one of the opponent's pawns to
+     * move to. Also, it returns the choice of the user.
+     * @class GameWindow
+     */
+    public int chooseOpPawn(){
+        Object[] choice = { "Pawn1" , "Pawn2" };
+        int selection = JOptionPane.showOptionDialog(null, "Choose an Opposition Pawn",
+                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                null ,choice, choice[0]);
+        if (selection == -1) {
+            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                    , JOptionPane.ERROR_MESSAGE);
+            System.exit(-1);
+        }
+        return selection;
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to ask the user on what move to make after
+     * drawing NumberTenCard or NumberEightCard. Also returns the choice of the user.
+     * @class GameWindow
+     */
+    public int drawOrMoveChoice(){
+        Object[] choice1 = { "Move Pawn" , "Draw Again" };
+        int selection = JOptionPane.showOptionDialog(null, "Choose What you want to do:",
+                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                null ,choice1, choice1[0]);
+        if (selection == -1) {
+            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                    , JOptionPane.ERROR_MESSAGE);
+            System.exit(-1);
+        }
+        return selection;
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to ask the user on what move to make after drawing NumberTenCard.
+     * Also returns the choice of the user.
+     * @class GameWindow
+     */
+    public int TenChoice(){
+        Object[] choices = { "Move 10 forward" , "Move 1 backward" };
+        int choice = JOptionPane.showOptionDialog(null, "Choose a Pawn",
+                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                null ,choices, choices[0]);
+        if (choice == -1) {
+            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                    , JOptionPane.ERROR_MESSAGE);
+            System.exit(-1);
+        }
+        return choice;
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to ask the user on what move to make after drawing NumberElevenCard.
+     * Also returns the choice of the user.
+     * @class GameWindow
+     */
+    public int ElevenChoice(){
+        Object[] choices = { "Move 11 forward" , "Replace an opponent Pawn" };
+        int choice = JOptionPane.showOptionDialog(null, "Choose Move",
+                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                null ,choices, choices[0]);
+        if (choice == -1) {
+            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                    , JOptionPane.ERROR_MESSAGE);
+            System.exit(-1);
+        }
+        return choice;
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays two popups to get the names of the two users, and then returns them.
+     * @class GameWindow
+     */
+    public static String[] nameInputPopup(){
+        String name1 = JOptionPane.showInputDialog(null, "Enter the name of the 1st Player:");
+        String name2 = JOptionPane.showInputDialog(null, "Enter the name of the 2nd Player:");
+        return new String[]{name1, name2};
     }
 
     /**
@@ -147,18 +443,6 @@ public class GameWindow extends JFrame {
         layeredPane.repaint();
     }
 
-    /**
-     * Transformer method of {@code GameWindow} Class.<br>
-     * <b>Pre-Condition:</b> The given playBoard is correct.<br>
-     * <b>Post-Condition:</b> Adds the playBoard to the correct spot on the window.
-     * @class GameWindow
-     * @param playBoard the Board of the Game
-     */
-    public void updatePane(PlayBoard playBoard) {
-
-    }
-
-    //This method may be removed and the Squares of the board may be initialized in another way
     /**
      * Accessor method of {@code GameWindow} Class.<br>
      * <b>Pre-Condition:</b> The Array of Squares given is from the Board.<br>

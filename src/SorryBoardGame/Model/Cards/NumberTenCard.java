@@ -16,8 +16,21 @@ public class NumberTenCard extends NumberCard{
      */
     public NumberTenCard(){super(10);}
 
+    /**
+     * Accessor method of {@code NumberTenCard} Class.<br>
+     * <b>Pre-Condition:</b> The Choice was already set by the controller.<br>
+     * <b>Post-Condition:</b> Returns choice of the user.
+     * @class NumberTenCard
+     */
     public int getChoice() {return choice;}
 
+    /**
+     * Transformer method of {@code NumberTenCard} Class.<br>
+     * <b>Pre-Condition:</b> The Choice must have been given from the user on the controller class.<br>
+     * <b>Post-Condition:</b> Sets the choice.
+     * @class NumberTenCard
+     * @param choice the choice for which of the two possible moves is going to be made
+     */
     public void setChoice(int choice) {this.choice = choice;}
 
     /**

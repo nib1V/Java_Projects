@@ -21,6 +21,12 @@ public class StartSquare extends Square{
         setColor(Color);
     }
 
+    /**
+     * Transformer method of {@code StartSquare} Class.<br>
+     * <b>Pre-Condition:</b> The Player has been initialized and so have the pawns.<br>
+     * <b>Post-Condition:</b> Adds the pawns of the player to the startSquare at the start of the game.
+     * @class StartSquare
+     */
     public void initializePawns(Player player){
         pawnStack.push(player.getPawn(0));
         pawnStack.push(player.getPawn(1));
@@ -30,8 +36,7 @@ public class StartSquare extends Square{
     /**
      * Transformer method of {@code StartSquare} Class.<br>
      * <b>Pre-Condition:</b> The StartSquare must not be empty.<br>
-     * <b>Post-Condition:</b> Removes the pawn in the StartSquare or the first one
-     * if there are two pawns in there.
+     * <b>Post-Condition:</b> Removes the pawn in the StartSquare.
      * @class StartSquare
      */
     public void removePawn(Pawn pawn){     //FIX THIS!!
@@ -55,8 +60,8 @@ public class StartSquare extends Square{
 
     /**
      * Transformer method of {@code StartSquare} Class.<br>
-     * <b>Post-Condition:</b> Sets the hasPawn field of Square based on the capacity of the
-     * StartSquare.
+     * <b>Post-Condition:</b> Sets the hasPawn field of Square based on the isEmpty() method
+     * of the pawnStack of the StartSquare.
      * @class StartSquare
      * @param val Here becomes unused since capacity does the same thing
      */
@@ -68,8 +73,7 @@ public class StartSquare extends Square{
     /**
      * Accessor method of {@code StartSquare} Class.<br>
      * <b>Pre-Condition:</b> The StartSquare must not be empty.<br>
-     * <b>Post-Condition:</b> Returns the pawn in the StartSquare or the first one
-     * if there are two pawns in there.
+     * <b>Post-Condition:</b> Returns the pawn that was last entered and on top of the pawnStack
      * @class StartSquare
      */
     @Override
@@ -77,11 +81,15 @@ public class StartSquare extends Square{
         return pawnStack.peek();
     }
 
+    /**
+     * Accessor method of {@code StartSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns the pawnStack.
+     * @class StartSquare
+     */
     public Stack<Pawn> getPawns() {return pawnStack;}
 
     /**
      * Transformer method of {@code StartSquare} Class.<br>
-     * <b>Pre-Condition:</b> The capacity isn't zero.<br>
      * <b>Post-Condition:</b> Inserts a Pawn into the StartSquare.
      * @class StartSquare
      * @param pawn the pawn to be placed in the StartSquare
@@ -93,18 +101,38 @@ public class StartSquare extends Square{
         setHasPawn(true);
     }
 
+    /**
+     * Observer method of {@code StartSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns a boolean value on whether there is a second pawn in the start square.
+     * @class StartSquare
+     */
     public boolean hasPawn2(){
         return pawnStack.size() == 2;
     }
 
+    /**
+     * Observer method of {@code StartSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns a boolean value on whether there is a pawn in the start square.
+     * @class StartSquare
+     */
     public boolean hasPawn1(){
         return !pawnStack.isEmpty();
     }
 
+    /**
+     * Observer method of {@code StartSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns a boolean value on whether there is any pawn in the start square.
+     * @class StartSquare
+     */
     public boolean hasPawns(){
         return hasPawn1() || hasPawn2();
     }
 
+    /**
+     * Observer method of {@code StartSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns the same value as the hasPawns() method.
+     * @class StartSquare
+     */
     @Override
     public boolean hasPawn(){
         return hasPawns();
