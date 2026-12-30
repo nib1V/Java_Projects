@@ -34,47 +34,46 @@ public class StartSlideSquare extends SlideSquare{
      */
     @Override
     public void setPawn(Pawn pawn, Board board) {
-        Player player;
-        if (board.getPlayers()[0].getPawn(0) == pawn ||
-                board.getPlayers()[0].getPawn(1) == pawn) player = board.getPlayers()[1];
-        else player = board.getPlayers()[0];
-
         if (getColor() == pawn.getColor()){
             if (hasPawn()){
                 Pawn p = getPawn();
-                Square start = board.getStart(player);
-                p.setCurrSquare(start);
-                p.setExactPosition(0);
-                p.setStatus(false);
+                Square start;
+                if (p.getColor() == RED)
+                    start = board.getRedStart();
+                else
+                    start = board.getYellowStart();
                 start.setPawn(p, board);
-                setHasPawn(false);
             }
             super.setPawn(pawn, board);
             setHasPawn(true);
+            pawn.setExactPosition(getPosition());
             pawn.setStatus(true);   //Don't know if it's needed here
+            pawn.setCurrSquare(this);
         }
         else {
             Square s = this;
-            int pos = pawn.getPosition();
+            int pos = s.getPosition();
 
             while (!(s instanceof EndSlideSquare)){
                 if (s.hasPawn()){
                     Pawn p = s.getPawn();
                     Square start;
-                    if (player.getColor() == RED)
+                    if (p.getColor() == RED)
                         start = board.getRedStart();
                     else
                         start = board.getYellowStart();
                     //Check so that you don't delete your own pawns
                     if (p.getColor() != pawn.getColor()){
-                        p.setCurrSquare(start);
-                        p.setExactPosition(0);
-                        p.setStatus(false);
                         start.setPawn(p, board);
                         s.setHasPawn(false);
                     }
                 }
-                pos++;
+
+                if (pos + 1 == 61)
+                    pos = 1;
+                else
+                    pos++;
+
                 for (int i = 0; i < 16; i++) {
                     for (int j = 0; j < 16; j++) {
                         if (board.getSquares()[i][j].getPosition() == pos){
@@ -85,11 +84,23 @@ public class StartSlideSquare extends SlideSquare{
                 }
             }
 
-            if (!s.hasPawn() || s.getPawn().getColor() != pawn.getColor()){
+            if (s.hasPawn() && s.getPawn().getColor() != pawn.getColor()){
+                Pawn p = s.getPawn();
+                Square start;
+                if (p.getColor() == RED)
+                    start = board.getRedStart();
+                else
+                    start = board.getYellowStart();
+                start.setPawn(p, board);
+
+                Square temp = pawn.getCurrSquare();
+                temp.setHasPawn(false);
                 s.setPawn(pawn, board);
-                pawn.setCurrSquare(s);                      //Something is wrong here
-                pawn.setExactPosition(s.getPosition());
-                pawn.setStatus(true);   //Don't know if it's needed here
+            }
+            else if (!s.hasPawn()) {
+                Square temp = pawn.getCurrSquare();
+                temp.setHasPawn(false);
+                s.setPawn(pawn, board);
             }
             //Maybe something is needed here
         }

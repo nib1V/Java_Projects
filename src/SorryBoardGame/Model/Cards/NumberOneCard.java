@@ -67,9 +67,14 @@ public class NumberOneCard extends NumberCard{
      * @param player the player whose pawn is going to be moved
      */
     static boolean MoveFromStart(Pawn p, Board b, boolean flag, Player player) {
-        if (b.getStart(player).hasPawn()){
+       StartSquare startSquare;
+        if (p.getColor() == RED)
+            startSquare = b.getRedStart();
+        else
+            startSquare = b.getYellowStart();
+        if (startSquare.hasPawn()){
             EndSlideSquare start;
-            if (player.getColor() == RED)
+            if (p.getColor() == RED)
                 start = (EndSlideSquare) b.getSquares()[0][4];
             else
                 start = (EndSlideSquare) b.getSquares()[15][11];
@@ -81,7 +86,7 @@ public class NumberOneCard extends NumberCard{
 
             p.setCurrSquare(start);
             start.setPawn(p, b);
-            if (player.getColor() == RED)
+            if (p.getColor() == RED)
                 p.setExactPosition(5);
             else
                 p.setExactPosition(35);
@@ -114,7 +119,6 @@ public class NumberOneCard extends NumberCard{
                 for (int j = 0; j < 16; j++) {
                     if (b.getSquares()[i][j].getPosition() == p.getPosition()){
                         b.getSquares()[i][j].setPawn(p, b);
-                        p.setCurrSquare(b.getSquares()[i][j]);
                         safe = false;
                         break;
                     }
@@ -125,24 +129,20 @@ public class NumberOneCard extends NumberCard{
                     if (player.getColor() == RED){
                         if (b.getRedSafetyZoneSquares()[i].getPosition() == p.getPosition()){
                             b.getRedSafetyZoneSquares()[i].setPawn(p, b);
-                            p.setCurrSquare(b.getRedSafetyZoneSquares()[i]);
                         }
                     }
                     else{
                         if (b.getYellowSafetyZoneSquares()[i].getPosition() == p.getPosition()){
                             b.getYellowSafetyZoneSquares()[i].setPawn(p, b);
-                            p.setCurrSquare(b.getYellowSafetyZoneSquares()[i]);
                         }
                     }
                 }
                 if (p.getPosition() == 66){         //Checking in Home Square
                     if (player.getColor() == RED){
                         b.getRedHomeSquare().setPawn(p, b);
-                        p.setCurrSquare(b.getRedHomeSquare());
                     }
                     else {
                         b.getYellowHomeSquare().setPawn(p, b);
-                        p.setCurrSquare(b.getYellowHomeSquare());
                     }
                 }
             }

@@ -52,10 +52,12 @@ public class HomeSquare extends Square{
      */
     @Override
     public void setPawn(Pawn pawn, Board board) {
-        pawn.setStatus(false);
         if (pawnStack.size() != 2)
             pawnStack.push(pawn);
         setHasPawn(true);
+        pawn.setStatus(false);
+        pawn.setCurrSquare(this);
+        pawn.setExactPosition(66);
     }
 
     /**

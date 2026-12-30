@@ -69,7 +69,7 @@ public class NumberSevenCard extends NumberCard{
                 flag = true;
             }
             else if (getChoice() == 1) {     //  6 - 1
-                boolean flag1 = false;
+                boolean flag1;
                 Square oldSquare1 = p.getCurrSquare();
                 Square oldSquare2 = p1.getCurrSquare();
 
@@ -82,7 +82,7 @@ public class NumberSevenCard extends NumberCard{
                 flag = true;
             }
             else if (getChoice() == 2) {    //  5 - 2
-                boolean flag1 = false;
+                boolean flag1;
                 Square oldSquare1 = p.getCurrSquare();
                 Square oldSquare2 = p1.getCurrSquare();
 
@@ -95,7 +95,7 @@ public class NumberSevenCard extends NumberCard{
                 flag = true;
             }
             else {                          //  4 - 3
-                boolean flag1 = false;
+                boolean flag1;
                 Square oldSquare1 = p.getCurrSquare();
                 Square oldSquare2 = p1.getCurrSquare();
 

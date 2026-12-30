@@ -138,14 +138,13 @@ public class NumberElevenCard extends NumberCard{
                     else
                         start = b.getRedStart();
 
+                    Square temp = p.getCurrSquare();
+                    temp.setHasPawn(false);
+
                     p.setExactPosition(opPawn.getPosition());
                     start.setPawn(opPawn, b);
-                    opPawn.setCurrSquare(start);
-                    opPawn.setStatus(false);
-                    opPawn.setExactPosition(0);
-                    p.setCurrSquare(newSquare);
+
                     newSquare.setPawn(p, b);
-                    p.setStatus(true);          //Not needed here
                     flag = true;
                 }
             }

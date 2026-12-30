@@ -98,7 +98,6 @@ public class controller {
      * @class controller
      */
     public void getMoves(){
-        if (hasGameFinished()) gameEnd(getWinner());
         if (isHasPlayedCard()) return;
         boolean flag1 = false;               //Boolean value used if no move can be made for the first pawn
         boolean flag2 = false;              //Boolean value used if no move can be made for the second pawn
@@ -202,13 +201,13 @@ public class controller {
                 if (getPlayer().getPawn(0).getStatus()){
                     flag1 = CheckCards(false, 0);
                 }
-                else
+                else if(!getPlayer().getPawn(0).getStatus() && !(getPlayer().getPawn(0).getCurrSquare() instanceof HomeSquare))
                     flag1 = CheckStart(false);      //If the Card is a NumberOne or Two Card on start
 
                 if (getPlayer().getPawn(1).getStatus()){
                     flag2 = CheckCards(false, 1);
                 }
-                else
+                else if(!getPlayer().getPawn(1).getStatus() && !(getPlayer().getPawn(1).getCurrSquare() instanceof HomeSquare))
                     flag2 = CheckStart(false);      //If the Card is a NumberOne or Two Card on start
             }
         }
@@ -222,14 +221,14 @@ public class controller {
                 Player opposition = getPlayers()[1];
                 if (opposition.getPawn(0).getStatus()){
                     Square square = opposition.getPawn(0).getCurrSquare();
-                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||     //Here it cant be active and in a homeSquare
                             square instanceof StartSquare)){
                         op1 = true;
                     }
                 }
                 if (opposition.getPawn(1).getStatus()) {
                     Square square = opposition.getPawn(1).getCurrSquare();
-                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||     //Here it cant be active and in a homeSquare
                             square instanceof StartSquare)){
                         op2 = true;
                     }
@@ -238,27 +237,28 @@ public class controller {
                 Player opposition = getPlayers()[0];
                 if (opposition.getPawn(0).getStatus()){
                     Square square = opposition.getPawn(0).getCurrSquare();
-                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||      //Here it cant be active and in a homeSquare
                             square instanceof StartSquare)){
                         op1 = true;
                     }
                 }
                 if (opposition.getPawn(1).getStatus()) {
                     Square square = opposition.getPawn(1).getCurrSquare();
-                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||
+                    if (!((square instanceof SafetyZoneSquare) || (square instanceof HomeSquare) ||     //Here it cant be active and in a homeSquare
                             square instanceof StartSquare)){
                         op2 = true;
                     }
                 }
             }
             if ((op1 || op2) && getCurrentCard() instanceof SorryCard){
-                if (!getPlayer().getPawn(0).getStatus() && !getPlayer().getPawn(1).getStatus()){
+                if ((!getPlayer().getPawn(0).getStatus() && !(getPlayer().getPawn(0).getCurrSquare() instanceof HomeSquare))
+                        && (!getPlayer().getPawn(1).getStatus() && !(getPlayer().getPawn(1).getCurrSquare() instanceof HomeSquare))){
                     flag1 = true;
                     flag2 = true;
-                } else if (!getPlayer().getPawn(0).getStatus()) {
+                } else if (!getPlayer().getPawn(0).getStatus() && !(getPlayer().getPawn(0).getCurrSquare() instanceof HomeSquare)) {
                     flag1 = true;
                 }
-                else if (!getPlayer().getPawn(1).getStatus()){
+                else if (!getPlayer().getPawn(1).getStatus() && !(getPlayer().getPawn(1).getCurrSquare() instanceof HomeSquare)){
                     flag2 = true;
                 }
                 else
@@ -356,19 +356,6 @@ public class controller {
         gameGUI.disposeCard();
         setHasPlayedCard(true);
         updateWindow();
-
-        if (getPlayer().getColor() == RED){
-            if (getBoard().getRedHomeSquare().hasPawn2()){
-                setHasGameFinished(true);
-                setWinner(getPlayer().getName());
-            }
-        }
-        else {
-            if (getBoard().getYellowHomeSquare().hasPawn2()){
-                setHasGameFinished(true);
-                setWinner(getPlayer().getName());
-            }
-        }
     }
 
     /**
@@ -481,13 +468,13 @@ public class controller {
             ((NumberElevenCard)currCard).setChoice(choice);
         }
         else if (flag1) {
-            gameGUI.ElevenMove();
-            ((NumberElevenCard)currCard).setChoice(0);
-        }
-        else if (flag2){
             gameGUI.pawnReplacePopup();
             SwapCardChoice(op1, op2);
             ((NumberElevenCard)currCard).setChoice(1);
+        }
+        else if (flag2){
+            gameGUI.ElevenMove();
+            ((NumberElevenCard)currCard).setChoice(0);
         }
     }
 
@@ -696,6 +683,19 @@ public class controller {
      */
     public void updateWindow(){
         gameGUI.updateWindow();
+        if (getPlayer().getColor() == RED){
+            if (getBoard().getRedHomeSquare().hasPawn2()){
+                setHasGameFinished(true);
+                setWinner(getPlayer().getName());
+            }
+        }
+        else {
+            if (getBoard().getYellowHomeSquare().hasPawn2()){
+                setHasGameFinished(true);
+                setWinner(getPlayer().getName());
+            }
+        }
+        if (hasGameFinished()) gameEnd(getWinner());
     }
 
     /**

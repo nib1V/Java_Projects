@@ -99,6 +99,9 @@ public class StartSquare extends Square{
         if (pawnStack.size() != 2)
             pawnStack.push(pawn);
         setHasPawn(true);
+        pawn.setCurrSquare(this);
+        pawn.setStatus(false);
+        pawn.setExactPosition(0);
     }
 
     /**

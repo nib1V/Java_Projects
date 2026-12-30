@@ -35,24 +35,18 @@ public class InternalSlideSquare extends SlideSquare{
     @Override
     public void setPawn(Pawn pawn, Board board) {
         if (hasPawn()){
-            Player player;
-            if (board.getPlayers()[0].getPawn(0) == pawn ||
-                    board.getPlayers()[0].getPawn(1) == pawn) player = board.getPlayers()[0];
-            else player = board.getPlayers()[1];
-
             Pawn p = getPawn();
             Square start;
             if (p.getColor() == RED)
                 start = board.getRedStart();
             else
                 start = board.getYellowStart();
-            p.setCurrSquare(start);
-            p.setExactPosition(0);
-            p.setStatus(false);
             start.setPawn(p, board);
         }
         super.setPawn(pawn, board);
         setHasPawn(true);
-        pawn.setStatus(true);   //Don't know if it's needed here
+        pawn.setExactPosition(getPosition());       //Check this later
+        pawn.setStatus(true);
+        pawn.setCurrSquare(this);
     }
 }

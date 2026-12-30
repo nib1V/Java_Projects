@@ -28,7 +28,9 @@ public class SafetyZoneSquare extends Square{
         if (!hasPawn()){
             super.setPawn(pawn, board);
             setHasPawn(true);
-            pawn.setStatus(true);   //Don't know if it's needed here
+            pawn.setExactPosition(getPosition());       //Check this later
+            pawn.setStatus(true);
+            pawn.setCurrSquare(this);
         }
     }
 }
