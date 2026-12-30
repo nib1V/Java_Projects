@@ -120,15 +120,15 @@ public class PlayBoard extends JLayeredPane{
      */
     public int getPawnHeight2(int i){
         switch(i){
-            case 0:
+            case 5:
                 return 53;
-            case 1:
+            case 6:
                 return 103;
-            case 2:
+            case 7:
                 return 153;
-            case 3:
+            case 8:
                 return 203;
-            case 4:
+            case 9:
                 return 253;
         }
         return 0;       //False Value for debugging
