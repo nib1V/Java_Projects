@@ -425,22 +425,26 @@ public class controller {
             int selection = gameGUI.PawnChoice();
             if (selection == 0){
                 ElevenMoveChoice(flag1, flag3, op1, op2);
-                getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
+                if (!hasPlayerFold())
+                    getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
             }
             else if (selection == 1){
                 ElevenMoveChoice(flag2, flag4, op1, op2);
-                getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
+                if (!hasPlayerFold())
+                    getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
             }
         }
         else if (flag1 || flag3){
             gameGUI.movePawn1();
             ElevenMoveChoice(flag1, flag3, op1, op2);
-            getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
+            if (!hasPlayerFold())
+                getCurrentCard().movePawn(getPlayer().getPawn(0), getBoard());
         }
         else if (flag2 || flag4) {
             gameGUI.movePawn2();
             ElevenMoveChoice(flag2, flag4, op1, op2);
-            getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
+            if (!hasPlayerFold())
+                getCurrentCard().movePawn(getPlayer().getPawn(1), getBoard());
         }
         else {
             gameGUI.foldWindow();
@@ -467,14 +471,18 @@ public class controller {
                 SwapCardChoice(op1, op2);
             ((NumberElevenCard)currCard).setChoice(choice);
         }
-        else if (flag1) {
-            gameGUI.pawnReplacePopup();
-            SwapCardChoice(op1, op2);
-            ((NumberElevenCard)currCard).setChoice(1);
-        }
-        else if (flag2){
+        else if (flag2){                //Flag3 or flag4 goes here about the 11 forward move
             gameGUI.ElevenMove();
             ((NumberElevenCard)currCard).setChoice(0);
+        }
+        else if (flag1) {
+            int choice  = gameGUI.pawnReplacePopup();
+            if (choice == 0){
+                SwapCardChoice(op1, op2);
+                ((NumberElevenCard)currCard).setChoice(1);
+            }
+            else
+                setHasPlayerFold(true);
         }
     }
 
@@ -682,7 +690,6 @@ public class controller {
      * @class controller
      */
     public void updateWindow(){
-        gameGUI.updateWindow();
         if (getPlayer().getColor() == RED){
             if (getBoard().getRedHomeSquare().hasPawn2()){
                 setHasGameFinished(true);
@@ -696,6 +703,7 @@ public class controller {
             }
         }
         if (hasGameFinished()) gameEnd(getWinner());
+        gameGUI.updateWindow();
     }
 
     /**

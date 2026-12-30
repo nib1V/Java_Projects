@@ -2,8 +2,6 @@ package SorryBoardGame.Model.Square;
 
 import SorryBoardGame.Model.Board;
 import SorryBoardGame.Model.Pawn;
-import SorryBoardGame.Model.Player;
-
 import static SorryBoardGame.Model.Resources.RED;
 
 public class StartSlideSquare extends SlideSquare{

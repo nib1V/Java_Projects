@@ -237,16 +237,6 @@ public class GameWindow extends JFrame {
      * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
      * @class GameWindow
      */
-    public void pawnReplacePopup(){
-        JOptionPane.showMessageDialog(null, "You can only replace an opponent's pawn",
-                "Information Window", JOptionPane.INFORMATION_MESSAGE);
-    }
-
-    /**
-     * Transformer method of {@code GameWindow} Class.<br>
-     * <b>Post-Condition:</b> Displays a popup to inform the user accordingly
-     * @class GameWindow
-     */
     public void ElevenMove(){
         JOptionPane.showMessageDialog(null, "You can only move 11 forward",
                 "Information Window", JOptionPane.INFORMATION_MESSAGE);
@@ -281,13 +271,13 @@ public class GameWindow extends JFrame {
         }
         for (int i = start; i < finish; i++) {
             if (choices[i]) {
-                if (i == 4)
+                if (i == 4 || i == 0)
                     select.add(" 7 - 0 ");
-                else if (i == 5)
+                else if (i == 5 || i == 1)
                     select.add(" 6 - 1 ");
-                else if (i == 6)
+                else if (i == 6 || i == 2)
                     select.add(" 5 - 2 ");
-                else if (i == 7)
+                else if (i == 7 || i == 3)
                     select.add(" 4 - 3 ");
             }
         }
@@ -301,6 +291,25 @@ public class GameWindow extends JFrame {
             System.exit(-1);
         }
         return choice;
+    }
+
+    /**
+     * Transformer method of {@code GameWindow} Class.<br>
+     * <b>Post-Condition:</b> Displays a popup to ask the user on what move to make.
+     * Also, it returns the choice of the user.
+     * @class GameWindow
+     */
+    public int pawnReplacePopup(){
+        Object[] choice = { "Replace an opponent pawn" , "FOLD" };
+        int selection = JOptionPane.showOptionDialog(null, "Choose what you want to do",
+                "Choice Window", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE,
+                null ,choice, choice[0]);
+        if (selection == -1) {
+            JOptionPane.showMessageDialog(null, "Wrong Input!", "Error Window"
+                    , JOptionPane.ERROR_MESSAGE);
+            System.exit(-1);
+        }
+        return selection;
     }
 
     /**
