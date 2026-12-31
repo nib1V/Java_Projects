@@ -125,7 +125,6 @@ public class NumberElevenCard extends NumberCard{
             else if (getChoice() == 1 && !(p.getCurrSquare() instanceof SafetyZoneSquare ||
                     p.getCurrSquare() instanceof HomeSquare) || p.getCurrSquare() instanceof StartSquare){
                 if (op1 || op2){
-                    //Maybe something here is wrong
                     if (b.getPlayers()[0].getPawn(0) == p || b.getPlayers()[0].getPawn(1) == p) opposition = b.getPlayers()[1];
                     else opposition = b.getPlayers()[0];
 

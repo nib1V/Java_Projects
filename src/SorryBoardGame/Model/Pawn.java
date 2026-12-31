@@ -93,8 +93,6 @@ public class Pawn {
                 }
                 else
                     flag = false;
-                //I think something is wrong here when calculating backwards movement
-                //Check if anything else is needed here
             }
         }
 
@@ -102,9 +100,6 @@ public class Pawn {
             position = oldPosition;
             return false;
         }
-
-//        if (position == 66)         //If you have reached the end then the pawn must no longer be accessible
-//            setStatus(false);
 
         //Checking collision with friendly pawn
         boolean safe = true;

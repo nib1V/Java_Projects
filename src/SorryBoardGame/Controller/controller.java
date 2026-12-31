@@ -163,10 +163,10 @@ public class controller {
                 }
                 else if (getPlayer().getPawn(1).getStatus()) {
                     //Moving 11 squares forward
-                    int oldPosition = getPlayer().getPawn(0).getPosition();
-                    flag4 = getPlayer().getPawn(0).setPosition(11, getBoard());
+                    int oldPosition = getPlayer().getPawn(1).getPosition();
+                    flag4 = getPlayer().getPawn(1).setPosition(11, getBoard());
                     if (flag4)
-                        getPlayer().getPawn(0).setExactPosition(oldPosition);
+                        getPlayer().getPawn(1).setExactPosition(oldPosition);
                 }
             }
             else if (getCurrentCard() instanceof NumberTenCard){
@@ -690,6 +690,7 @@ public class controller {
      * @class controller
      */
     public void updateWindow(){
+        gameGUI.updateWindow();
         if (getPlayer().getColor() == RED){
             if (getBoard().getRedHomeSquare().hasPawn2()){
                 setHasGameFinished(true);
@@ -703,7 +704,6 @@ public class controller {
             }
         }
         if (hasGameFinished()) gameEnd(getWinner());
-        gameGUI.updateWindow();
     }
 
     /**

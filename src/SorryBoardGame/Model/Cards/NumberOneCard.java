@@ -112,8 +112,6 @@ public class NumberOneCard extends NumberCard{
     static void CheckMove(Pawn p, Board b, boolean flag, Player player, Square oldSquare) {
         if (flag){
             oldSquare.setHasPawn(false);
-            //Maybe I have to remove the pawn here
-            //oldSquare.setPawn(null, b);       Maybe giving null to the old square
             boolean safe = true;
             for (int i = 0; i < 16; i++) {
                 for (int j = 0; j < 16; j++) {
