@@ -39,7 +39,7 @@ public class StartSquare extends Square{
      * <b>Post-Condition:</b> Removes the pawn in the StartSquare.
      * @class StartSquare
      */
-    public void removePawn(Pawn pawn){     //FIX THIS!!
+    public void removePawn(Pawn pawn){
         if (!pawnStack.isEmpty()){
             if (pawnStack.size() == 2){
                 if (pawnStack.get(0) == pawn){
@@ -95,7 +95,7 @@ public class StartSquare extends Square{
      * @param pawn the pawn to be placed in the StartSquare
      */
     @Override
-    public void setPawn(Pawn pawn, Board board) {   //FIX THIS!!
+    public void setPawn(Pawn pawn, Board board) {
         if (pawnStack.size() != 2)
             pawnStack.push(pawn);
         setHasPawn(true);

@@ -45,7 +45,7 @@ public class InternalSlideSquare extends SlideSquare{
         }
         super.setPawn(pawn, board);
         setHasPawn(true);
-        pawn.setExactPosition(getPosition());       //Check this later
+        pawn.setExactPosition(getPosition());
         pawn.setStatus(true);
         pawn.setCurrSquare(this);
     }

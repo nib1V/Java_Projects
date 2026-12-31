@@ -45,7 +45,7 @@ public class StartSlideSquare extends SlideSquare{
             super.setPawn(pawn, board);
             setHasPawn(true);
             pawn.setExactPosition(getPosition());
-            pawn.setStatus(true);   //Don't know if it's needed here
+            pawn.setStatus(true);
             pawn.setCurrSquare(this);
         }
         else {
@@ -100,7 +100,6 @@ public class StartSlideSquare extends SlideSquare{
                 temp.setHasPawn(false);
                 s.setPawn(pawn, board);
             }
-            //Maybe something is needed here
         }
     }
 }

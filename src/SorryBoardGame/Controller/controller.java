@@ -627,7 +627,7 @@ public class controller {
     /**
      * Transformer method of {@code controller} Class.<br>
      * <b>Pre-Condition:</b> Must have already run some calculations correctly to acquire the flags.<br>
-     * <b>Post-Condition:</b> Calls some windows from gameGUI and makes changes the card's choice accordingly.
+     * <b>Post-Condition:</b> Calls some windows from gameGUI and sets the card's choice accordingly.
      * @class controller
      */
     public void MoveChoice(boolean flag1, boolean flag2) {
@@ -712,7 +712,7 @@ public class controller {
      * @class controller
      */
     public void updateTextBox(){
-        String turnString = "";
+        String turnString;
         if (getTurn() == 0) turnString = "Turn: " + getPlayer().getName() + "(Yellow)";
         else turnString = "Turn: " + getPlayer().getName() + "(Red)";
         gameGUI.updateText(turnString, "Cards Left: " + getCardsRemaining());
@@ -850,7 +850,7 @@ public class controller {
     /**
      * Transformer method of {@code controller} class.<br>
      * <b>Pre-Condition:</b> One of the players must have both pawns in their homeSquare
-     * <b>Post-Condition:</b> Returns whether the game has finished or not
+     * <b>Post-Condition:</b> Sets a value whether the game has finished or not
      * @class controller
      */
     public void setHasGameFinished(boolean hasGameFinished) {this.hasGameFinished = hasGameFinished;}

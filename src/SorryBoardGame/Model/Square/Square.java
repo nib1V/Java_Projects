@@ -22,6 +22,11 @@ public abstract class Square {
         pawn = null;
     }
 
+    /**
+     * Accessor Method of {@code Square} Class.<br>
+     * <b>Post-Condition:</b> Returns the Current position of the {@code Square}.
+     * @class Square
+     */
     public int getPosition() {return position;}
 
     /**

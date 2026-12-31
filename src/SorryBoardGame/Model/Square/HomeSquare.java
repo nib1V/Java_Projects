@@ -34,13 +34,17 @@ public class HomeSquare extends Square{
     /**
      * Accessor method of {@code HomeSquare} Class.<br>
      * <b>Pre-Condition:</b> The HomeSquare must not be empty<br>
-     * <b>Post-Condition:</b> Returns the pawn in the HomeSquare or the first one
-     * if there are two pawns in there.
+     * <b>Post-Condition:</b> Returns the pawn in top of the Stack
      * @class HomeSquare
      */
     @Override
     public Pawn getPawn(){return pawnStack.peek();}
 
+    /**
+     * Accessor method of {@code HomeSquare} Class.<br>
+     * <b>Post-Condition:</b> Returns the pawnStack.
+     * @class HomeSquare
+     */
     public Stack<Pawn> getPawns() {return pawnStack;}
 
     /**

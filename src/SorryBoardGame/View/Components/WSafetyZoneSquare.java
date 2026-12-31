@@ -2,11 +2,11 @@ package SorryBoardGame.View.Components;
 
 import SorryBoardGame.Model.Square.SafetyZoneSquare;
 import javax.swing.*;
-
 import static SorryBoardGame.Model.Resources.YELLOW;
 
 public class WSafetyZoneSquare extends JLabel {
     private final SafetyZoneSquare square;
+
     /**
      * Constructor of {@code WSafetyZoneSquare} Class.<br>
      * <b>Pre-Condition:</b> The given color is either YELLOW or RED.
